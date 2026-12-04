@@ -7,28 +7,35 @@
 <title>Navidad de Los Saravias</title>
 
 <style>
+:root {
+    --dorado: #ffdf83;
+    --azul: #06172d;
+    --rojo: #c5162e;
+    --verde: #087047;
+}
+
 * {
     box-sizing: border-box;
 }
 
-html, body {
-    margin: 0;
+html {
     min-height: 100%;
-    width: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
+    margin: 0;
     min-height: 100vh;
     overflow-x: hidden;
-    overflow-y: auto;
     font-family: Georgia, serif;
     color: white;
     background:
-        radial-gradient(circle at 75% 15%, #315d88 0%, transparent 25%),
-        linear-gradient(to bottom, #020817, #061a35 60%, #0b2c43);
+        radial-gradient(ellipse at 78% 15%, #315b82 0%, transparent 32%),
+        linear-gradient(180deg, #020817 0%, #071c36 58%, #123650 100%);
 }
 
-/* CIELO Y ESTRELLAS */
+/* FONDO Y DECORACIÓN */
+
 .cielo {
     position: fixed;
     inset: 0;
@@ -51,25 +58,25 @@ body {
     to { opacity: 1; }
 }
 
-/* LUNA */
 .luna {
     position: fixed;
-    right: 8%;
     top: 7%;
-    width: clamp(75px, 11vw, 145px);
-    height: clamp(75px, 11vw, 145px);
+    right: 8%;
+    width: clamp(65px, 9vw, 125px);
+    aspect-ratio: 1;
     border-radius: 50%;
     z-index: 2;
-    background: radial-gradient(circle at 35% 30%, #fff, #f7f3d8 45%, #d4d5c5 75%, #aaa);
-    box-shadow: 0 0 25px white, 0 0 70px rgba(210,235,255,.7);
+    background: radial-gradient(circle at 35% 30%, #fff, #f7f3d8 48%, #c8cbbd 80%);
+    box-shadow: 0 0 25px white, 0 0 65px rgba(210,235,255,.55);
+    pointer-events: none;
 }
 
-/* NIEVE */
 .nieve {
     position: fixed;
     inset: 0;
     z-index: 40;
     pointer-events: none;
+    overflow: hidden;
 }
 
 .copo {
@@ -82,31 +89,33 @@ body {
 
 @keyframes nevar {
     0% { transform: translateY(-30px) translateX(0); }
-    50% { transform: translateY(50vh) translateX(35px); }
-    100% { transform: translateY(110vh) translateX(-25px); }
+    50% { transform: translateY(50vh) translateX(30px); }
+    100% { transform: translateY(110vh) translateX(-20px); }
 }
 
 /* MONTAÑAS */
+
 .montanas {
     position: fixed;
-    bottom: 65px;
+    bottom: 48px;
     left: 0;
     width: 100%;
-    height: 220px;
+    height: 190px;
     z-index: 3;
-    background:
-        linear-gradient(135deg, transparent 49%, #102d49 50%) 0 0/430px 220px,
-        linear-gradient(45deg, transparent 49%, #0b2741 50%) 180px 0/430px 220px;
     pointer-events: none;
+    background:
+        linear-gradient(135deg, transparent 49%, #102d49 50%) 0 0/430px 190px,
+        linear-gradient(45deg, transparent 49%, #0b2741 50%) 180px 0/430px 190px;
 }
 
-/* PINOS */
+/* ÁRBOLES */
+
 .pinos {
     position: fixed;
-    bottom: 35px;
+    bottom: 25px;
     left: 0;
     width: 100%;
-    height: 200px;
+    height: 155px;
     z-index: 5;
     pointer-events: none;
 }
@@ -116,179 +125,201 @@ body {
     bottom: 0;
     width: 0;
     height: 0;
-    border-left: 40px solid transparent;
-    border-right: 40px solid transparent;
-    border-bottom: 150px solid #075238;
-    filter: drop-shadow(0 8px 5px rgba(0,0,0,.45));
+    border-left: 35px solid transparent;
+    border-right: 35px solid transparent;
+    border-bottom: 130px solid #075238;
+    filter: drop-shadow(0 7px 5px rgba(0,0,0,.4));
 }
 
 .pino:before {
     content: "";
     position: absolute;
-    left: -32px;
-    top: 48px;
-    border-left: 32px solid transparent;
-    border-right: 32px solid transparent;
-    border-bottom: 105px solid #0b6846;
+    left: -28px;
+    top: 42px;
+    border-left: 28px solid transparent;
+    border-right: 28px solid transparent;
+    border-bottom: 90px solid #0b6846;
 }
 
 .pino:after {
     content: "";
     position: absolute;
-    left: -25px;
-    top: 82px;
-    border-left: 25px solid transparent;
-    border-right: 25px solid transparent;
-    border-bottom: 78px solid #08704a;
+    left: -21px;
+    top: 75px;
+    border-left: 21px solid transparent;
+    border-right: 21px solid transparent;
+    border-bottom: 65px solid #08704a;
 }
 
-.pino:nth-child(1) { left: 2%; transform: scale(1.1); }
-.pino:nth-child(2) { left: 13%; transform: scale(.8); }
-.pino:nth-child(3) { left: 25%; transform: scale(1.2); }
-.pino:nth-child(4) { right: 22%; transform: scale(.8); }
-.pino:nth-child(5) { right: 9%; transform: scale(1.2); }
-.pino:nth-child(6) { right: 0; transform: scale(.9); }
+.pino:nth-child(1) { left: 2%; transform: scale(1.05); }
+.pino:nth-child(2) { left: 14%; transform: scale(.75); }
+.pino:nth-child(3) { left: 26%; transform: scale(1.05); }
+.pino:nth-child(4) { right: 23%; transform: scale(.75); }
+.pino:nth-child(5) { right: 10%; transform: scale(1.05); }
+.pino:nth-child(6) { right: 0; transform: scale(.85); }
 
 .nieve-pino {
     position: absolute;
-    left: -35px;
-    top: 35px;
-    width: 70px;
-    height: 12px;
+    left: -31px;
+    top: 30px;
+    width: 62px;
+    height: 10px;
     background: white;
     border-radius: 50%;
 }
 
 /* SUELO */
+
 .suelo {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 75px;
+    height: 52px;
     z-index: 6;
     background: linear-gradient(#fff, #dcecf5);
     border-radius: 50% 50% 0 0 / 25px 25px 0 0;
-    box-shadow: 0 -10px 35px rgba(255,255,255,.35);
+    box-shadow: 0 -10px 30px rgba(255,255,255,.3);
+    pointer-events: none;
 }
 
-/* CONTENIDO PRINCIPAL */
+/* ESTRUCTURA PRINCIPAL */
+
 .contenedor {
     position: relative;
     z-index: 15;
-    width: min(100%, 1000px);
+    width: min(100% - 32px, 1050px);
     min-height: 100vh;
     margin: 0 auto;
-    padding: 22px 18px 100px;
+    padding: 22px 0 85px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0;
 }
 
-/* TITULO */
+/* ENCABEZADO */
+
+.etiqueta {
+    display: inline-block;
+    padding: 7px 24px;
+    border: 1px solid rgba(255,215,120,.7);
+    border-radius: 30px;
+    color: var(--dorado);
+    background: rgba(8,28,49,.65);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
 .titulo {
     margin: 0;
     text-align: center;
-    font-size: clamp(27px, 3.2vw, 39px);
-    line-height: 1.08;
-    letter-spacing: 2px;
-    color: #fff4cf;
-    text-shadow: 0 3px 7px #000, 0 0 18px rgba(255,255,255,.45);
+    font-size: clamp(30px, 4.2vw, 49px);
+    line-height: 1.04;
+    letter-spacing: 1.5px;
+    color: #ffdc80;
+    text-shadow: 0 3px 5px #000, 0 0 16px rgba(255,218,130,.3);
 }
 
 .subtitulo {
-    margin-top: 8px;
-    font-size: clamp(13px, 1.4vw, 17px);
-    color: #ffe49a;
+    margin: 10px 0 0;
+    font-size: clamp(14px, 1.7vw, 19px);
+    color: #fff4dc;
     text-align: center;
-    text-shadow: 0 2px 4px #000;
+    text-shadow: 0 2px 5px #000;
+    letter-spacing: .5px;
 }
 
-/* CALENDARIO Y FOTO */
+/* CONTENIDO CENTRAL */
+
 .zona {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(22px, 4vw, 38px);
-    margin-top: 20px;
+    gap: clamp(22px, 4vw, 45px);
+    width: 100%;
+    margin-top: 24px;
 }
 
-/* CALENDARIO */
+/* CONTADOR */
+
 .calendario {
-    width: 165px;
-    height: 190px;
-    padding-top: 10px;
+    width: clamp(140px, 17vw, 180px);
+    height: clamp(165px, 20vw, 190px);
+    flex: 0 0 auto;
+    padding: 12px 8px;
     text-align: center;
-    flex-shrink: 0;
-    background: linear-gradient(145deg, #b30c1d, #e12435);
-    border: 6px solid #087044;
-    border-radius: 17px;
-    box-shadow: 0 10px 25px rgba(0,0,0,.5), 0 0 20px rgba(255,255,255,.2);
+    background: linear-gradient(145deg, #d51b35, #a90924);
+    border: 5px solid #087044;
+    border-radius: 22px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.45), 0 0 18px rgba(255,255,255,.13);
 }
 
 .calendario h2 {
     margin: 0;
-    font-size: 18px;
-    text-shadow: 0 2px 3px #550000;
+    font-size: clamp(15px, 1.8vw, 20px);
+    text-shadow: 0 2px 4px #550000;
 }
 
 .adornos {
-    margin: 5px;
-    color: #ffd75a;
-    font-size: 16px;
+    margin: 8px 0;
+    color: #ffdf63;
+    font-size: 17px;
 }
 
 .numero {
-    font-size: clamp(60px, 6vw, 75px);
+    font-size: clamp(58px, 6.5vw, 75px);
     line-height: 1;
     font-weight: bold;
+    color: white;
     text-shadow: 3px 3px 0 #087044, 0 0 12px white;
 }
 
 .falta {
-    font-size: 14px;
+    margin-top: 8px;
+    font-size: 13px;
     font-weight: bold;
+    letter-spacing: 3px;
 }
 
 /* FOTOGRAFÍA */
+
 .foto {
-    width: 260px;
-    height: 190px;
-    padding: 7px;
-    flex-shrink: 0;
-    background: white;
-    border: 3px solid #d9edf9;
-    border-radius: 17px;
-    box-shadow: 0 10px 28px rgba(0,0,0,.5), 0 0 20px rgba(255,255,255,.35);
+    width: clamp(220px, 33vw, 370px);
+    height: clamp(165px, 24vw, 235px);
+    flex: 0 1 auto;
+    padding: 8px;
+    background: #fffdf2;
+    border: 4px solid #f2d47c;
+    border-radius: 23px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.48), 0 0 20px rgba(255,230,150,.2);
     overflow: hidden;
 }
 
 .foto img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: block;
-    border-radius: 10px;
+    border-radius: 13px;
 }
 
-/* MENSAJE */
+/* MENSAJE FAMILIAR */
+
 .frase {
-    position: relative;
-    z-index: 20;
-    width: fit-content;
-    max-width: min(92vw, 650px);
-    margin-top: 18px;
-    padding: 12px 22px;
+    width: min(100%, 690px);
+    margin-top: 20px;
+    padding: 13px 20px;
     text-align: center;
-    font-size: clamp(15px, 1.5vw, 19px);
-    line-height: 1.35;
+    font-size: clamp(14px, 1.5vw, 17px);
+    line-height: 1.45;
     color: white;
-    background: rgba(2,15,30,.86);
-    border: 2px solid rgba(255,215,90,.85);
+    background: rgba(2,15,30,.85);
+    border: 1px solid rgba(255,215,120,.8);
     border-radius: 17px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.45), 0 0 18px rgba(255,215,90,.22);
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
     text-shadow: 0 2px 5px #000;
 }
 
@@ -296,19 +327,29 @@ body {
     display: block;
     margin-top: 5px;
     font-family: "Brush Script MT", "Segoe Script", cursive;
-    font-size: clamp(34px, 3.5vw, 44px);
-    line-height: 1.1;
+    font-size: clamp(30px, 3.5vw, 40px);
+    line-height: 1.15;
     font-weight: bold;
-    letter-spacing: 1px;
     color: #ffe28a;
-    text-shadow: 0 0 5px #fff, 0 0 12px #ffd75a, 0 0 22px #d29e20;
+    text-shadow: 0 0 6px white, 0 0 14px #ffd75a;
 }
 
-/* TRINEO */
+.pie {
+    margin-top: 12px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #dce9f4;
+    text-shadow: 0 2px 4px #000;
+}
+
+/* PAPÁ NOEL */
+
 .trineo {
     position: fixed;
     z-index: 35;
-    width: clamp(190px, 27vw, 340px);
+    width: clamp(150px, 22vw, 280px);
     left: -400px;
     top: 70vh;
     pointer-events: none;
@@ -316,13 +357,14 @@ body {
 }
 
 .trineo img {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
-    filter: drop-shadow(0 0 10px rgba(255,255,255,.9)) drop-shadow(0 5px 10px rgba(0,0,0,.5));
+    filter: drop-shadow(0 0 9px rgba(255,255,255,.8));
 }
 
 /* CHISPAS */
+
 .chispas {
     position: fixed;
     inset: 0;
@@ -332,12 +374,9 @@ body {
 
 .chispa {
     position: absolute;
-    width: 6px;
-    height: 6px;
     border-radius: 50%;
     background: white;
     box-shadow: 0 0 6px white, 0 0 14px #ffe36b;
-    opacity: 0;
     animation: desaparecer 1.3s ease-out forwards;
 }
 
@@ -347,11 +386,11 @@ body {
 }
 
 /* CAMPANITAS */
+
 .campana {
     position: fixed;
     z-index: 36;
-    font-size: 25px;
-    opacity: 0;
+    font-size: 23px;
     pointer-events: none;
     animation: campanear 1.5s ease-out forwards;
     filter: drop-shadow(0 0 8px #ffd75a);
@@ -363,160 +402,257 @@ body {
     100% { opacity: 0; transform: scale(.8) translateY(-25px); }
 }
 
-/* PANTALLAS BAJAS: LAPTOPS */
-@media (max-height: 760px) and (min-width: 801px) {
-    .contenedor {
-        padding-top: 12px;
-        padding-bottom: 80px;
-    }
-
-    .titulo {
-        font-size: 28px;
-    }
-
-    .subtitulo {
-        margin-top: 5px;
-        font-size: 14px;
-    }
-
-    .zona {
-        margin-top: 12px;
-    }
-
-    .calendario {
-        width: 150px;
-        height: 165px;
-        padding-top: 7px;
-    }
-
-    .calendario h2 { font-size: 16px; }
-    .adornos { margin: 3px; font-size: 14px; }
-    .numero { font-size: 62px; }
-    .falta { font-size: 12px; }
-
-    .foto {
-        width: 230px;
-        height: 165px;
-    }
-
-    .frase {
-        margin-top: 12px;
-        padding: 8px 17px;
-        font-size: 16px;
-    }
-
-    .firma { font-size: 36px; }
-}
-
 /* TABLETAS */
+
 @media (max-width: 800px) {
     .contenedor {
-        min-height: 100vh;
-        padding: 25px 12px 100px;
+        width: min(100% - 28px, 680px);
+        padding: 35px 0 90px;
         justify-content: flex-start;
     }
 
     .titulo {
-        font-size: clamp(24px, 5vw, 32px);
-        line-height: 1.12;
+        font-size: clamp(29px, 5.5vw, 40px);
     }
 
     .subtitulo {
-        font-size: 14px;
+        font-size: 15px;
     }
 
     .zona {
-        flex-wrap: wrap;
-        gap: 15px;
-        margin-top: 18px;
+        gap: 18px;
+        margin-top: 24px;
     }
 
     .calendario {
-        width: 145px;
+        width: clamp(135px, 22vw, 165px);
         height: 170px;
     }
 
-    .calendario h2 { font-size: 16px; }
-    .numero { font-size: 65px; }
-
     .foto {
-        width: min(260px, 75vw);
-        height: 180px;
-    }
-
-    .frase {
-        width: min(94vw, 520px);
-        max-width: 94vw;
-        margin-top: 17px;
-        padding: 10px 14px;
-        font-size: 16px;
-    }
-
-    .firma { font-size: 37px; }
-
-    .luna {
-        width: 90px;
-        height: 90px;
-    }
-
-    .montanas {
-        height: 170px;
-        bottom: 50px;
-    }
-
-    .pinos {
-        height: 150px;
-        bottom: 25px;
-    }
-
-    .suelo { height: 55px; }
-}
-
-/* CELULARES */
-@media (max-width: 480px) {
-    .contenedor {
-        padding: 24px 10px 90px;
-    }
-
-    .titulo {
-        font-size: 25px;
-        letter-spacing: 1px;
-    }
-
-    .subtitulo {
-        font-size: 13px;
-    }
-
-    .zona {
-        flex-direction: column;
-        gap: 14px;
-    }
-
-    .calendario {
-        width: 140px;
-        height: 165px;
-    }
-
-    .foto {
-        width: min(86vw, 300px);
+        width: clamp(210px, 42vw, 310px);
         height: 185px;
     }
 
     .frase {
-        margin-top: 15px;
-        font-size: 15px;
-        line-height: 1.35;
+        font-size: 16px;
     }
 
-    .firma { font-size: 35px; }
+    .montanas {
+        height: 145px;
+        bottom: 45px;
+    }
 
-    .trineo { width: 190px; }
+    .pinos {
+        height: 125px;
+    }
+
+    .suelo {
+        height: 45px;
+    }
 }
 
-/* MOVIMIENTO REDUCIDO */
+/* CELULARES */
+
+@media (max-width: 520px) {
+    .contenedor {
+        width: calc(100% - 24px);
+        padding: 28px 0 85px;
+    }
+
+    .etiqueta {
+        padding: 6px 15px;
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .titulo {
+        font-size: clamp(27px, 8vw, 35px);
+        line-height: 1.08;
+        letter-spacing: 1px;
+    }
+
+    .subtitulo {
+        max-width: 330px;
+        margin-top: 9px;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .zona {
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 22px;
+    }
+
+    .calendario {
+        width: 145px;
+        height: 165px;
+        padding: 10px 7px;
+    }
+
+    .calendario h2 {
+        font-size: 16px;
+    }
+
+    .numero {
+        font-size: 64px;
+    }
+
+    .foto {
+        width: min(88vw, 330px);
+        height: 205px;
+    }
+
+    .frase {
+        margin-top: 18px;
+        padding: 12px 12px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .firma {
+        font-size: 34px;
+    }
+
+    .pie {
+        font-size: 9px;
+        line-height: 1.5;
+    }
+
+    .luna {
+        width: 65px;
+        top: 4%;
+        right: 4%;
+        opacity: .75;
+    }
+
+    .montanas {
+        height: 100px;
+        bottom: 30px;
+    }
+
+    .pinos {
+        height: 95px;
+        bottom: 15px;
+    }
+
+    .pino {
+        border-left-width: 23px;
+        border-right-width: 23px;
+        border-bottom-width: 85px;
+    }
+
+    .pino:before {
+        left: -18px;
+        top: 28px;
+        border-left-width: 18px;
+        border-right-width: 18px;
+        border-bottom-width: 58px;
+    }
+
+    .pino:after {
+        left: -14px;
+        top: 50px;
+        border-left-width: 14px;
+        border-right-width: 14px;
+        border-bottom-width: 42px;
+    }
+
+    .nieve-pino {
+        left: -20px;
+        top: 22px;
+        width: 40px;
+        height: 7px;
+    }
+
+    .suelo {
+        height: 30px;
+    }
+
+    .trineo {
+        width: 155px;
+    }
+}
+
+/* PANTALLAS MUY PEQUEÑAS */
+
+@media (max-width: 360px) {
+    .titulo {
+        font-size: 25px;
+    }
+
+    .foto {
+        height: 185px;
+    }
+
+    .frase {
+        font-size: 13px;
+    }
+}
+
+/* LAPTOPS CON POCA ALTURA */
+
+@media (min-width: 801px) and (max-height: 760px) {
+    .contenedor {
+        padding-top: 12px;
+        padding-bottom: 70px;
+    }
+
+    .etiqueta {
+        padding: 5px 20px;
+        margin-bottom: 8px;
+    }
+
+    .titulo {
+        font-size: clamp(27px, 3.4vw, 39px);
+    }
+
+    .subtitulo {
+        margin-top: 6px;
+    }
+
+    .zona {
+        margin-top: 15px;
+    }
+
+    .calendario {
+        width: 150px;
+        height: 158px;
+        padding: 8px;
+    }
+
+    .numero {
+        font-size: 61px;
+    }
+
+    .foto {
+        width: 275px;
+        height: 170px;
+    }
+
+    .frase {
+        margin-top: 13px;
+        padding: 9px 17px;
+        font-size: 14px;
+    }
+
+    .firma {
+        font-size: 32px;
+    }
+
+    .pie {
+        margin-top: 7px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
 @media (prefers-reduced-motion: reduce) {
-    .est, .copo {
-        animation-duration: 20s;
+    *, *::before, *::after {
+        animation-duration: 20s !important;
+        scroll-behavior: auto !important;
     }
 }
 </style>
@@ -534,6 +670,8 @@ body {
     <span class="est" style="left:65%;top:27%"></span>
     <span class="est" style="left:78%;top:6%"></span>
     <span class="est" style="left:91%;top:31%"></span>
+    <span class="est" style="left:12%;top:48%"></span>
+    <span class="est" style="left:85%;top:43%"></span>
 </div>
 
 <!-- LUNA -->
@@ -571,8 +709,9 @@ body {
 
 <!-- PAPÁ NOEL -->
 <div class="trineo" id="trineo">
-    <img src="https://thumbs.wbm.im/pw/medium/fc045c3d1d27894975034aced3ccfb43.png"
-         alt="Papá Noel y renos">
+    <img
+        src="https://thumbs.wbm.im/pw/medium/fc045c3d1d27894975034aced3ccfb43.png"
+        alt="Papá Noel y sus renos">
 </div>
 
 <!-- CHISPAS -->
@@ -580,6 +719,10 @@ body {
 
 <!-- CONTENIDO -->
 <main class="contenedor">
+
+    <div class="etiqueta">
+        UNA NAVIDAD EN FAMILIA
+    </div>
 
     <h1 class="titulo">
         NAVIDAD DE<br>
@@ -590,7 +733,7 @@ body {
         ✨ La magia de compartir, amar y estar unidos ✨
     </div>
 
-    <div class="zona">
+    <section class="zona">
 
         <div class="calendario">
             <h2>🎄 NAVIDAD 🎄</h2>
@@ -603,7 +746,7 @@ body {
             <img src="IMAGEN1.jfif" alt="Familia Saravias">
         </div>
 
-    </div>
+    </section>
 
     <div class="frase">
         Con el corazón lleno de ilusión,<br>
@@ -614,10 +757,16 @@ body {
         <span class="firma">Los Saravias ❤️</span>
     </div>
 
+    <div class="pie">
+        QUE LA FE, EL AMOR Y LA UNIÓN NUNCA FALTEN EN NUESTRO HOGAR
+    </div>
+
 </main>
 
 <script>
+
 /* CUENTA REGRESIVA */
+
 function actualizar() {
     const navidad = new Date("2026-12-25T00:00:00");
     const ahora = new Date();
@@ -634,7 +783,8 @@ actualizar();
 setInterval(actualizar, 60000);
 
 
-/* VUELO DE PAPÁ NOEL */
+/* ANIMACIÓN DE PAPÁ NOEL */
+
 const trineo = document.getElementById("trineo");
 const contenedorChispas = document.getElementById("chispas");
 
@@ -706,7 +856,8 @@ function animar(tiempo) {
 requestAnimationFrame(animar);
 
 
-/* CREAR CHISPAS */
+/* CHISPAS */
+
 function crearChispa(x, y) {
     const chispa = document.createElement("span");
     chispa.className = "chispa";
@@ -726,6 +877,7 @@ function crearChispa(x, y) {
 
 
 /* CAMPANITAS */
+
 function crearCampana(x, y) {
     const campana = document.createElement("span");
     campana.className = "campana";
@@ -741,6 +893,7 @@ function crearCampana(x, y) {
 
     setTimeout(() => campana.remove(), 1500);
 }
+
 </script>
 
 </body>
