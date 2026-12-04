@@ -14,7 +14,9 @@
     --verde: #087047;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 html {
     min-height: 100%;
@@ -32,7 +34,7 @@ body {
         linear-gradient(180deg, #020817 0%, #071c36 58%, #123650 100%);
 }
 
-/* FONDO Y DECORACIÓN */
+/* CIELO Y ESTRELLAS */
 
 .cielo {
     position: fixed;
@@ -56,6 +58,8 @@ body {
     to { opacity: 1; }
 }
 
+/* LUNA */
+
 .luna {
     position: fixed;
     top: 7%;
@@ -68,6 +72,8 @@ body {
     box-shadow: 0 0 25px white, 0 0 65px rgba(210,235,255,.55);
     pointer-events: none;
 }
+
+/* NIEVE */
 
 .nieve {
     position: fixed;
@@ -106,7 +112,7 @@ body {
         linear-gradient(45deg, transparent 49%, #0b2741 50%) 180px 0/430px 190px;
 }
 
-/* ÁRBOLES */
+/* PINOS */
 
 .pinos {
     position: fixed;
@@ -181,7 +187,7 @@ body {
     pointer-events: none;
 }
 
-/* ESTRUCTURA PRINCIPAL */
+/* CONTENIDO */
 
 .contenedor {
     position: relative;
@@ -228,45 +234,6 @@ body {
     text-align: center;
     text-shadow: 0 2px 5px #000;
     letter-spacing: .5px;
-}
-
-/* REPRODUCTOR DE MÚSICA */
-
-.reproductor {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 16px auto 0;
-    position: relative;
-    z-index: 25;
-}
-
-.boton-musica {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 11px 23px;
-    border: 1px solid #ffdf83;
-    border-radius: 35px;
-    background: linear-gradient(135deg, #b30c1d, #087047);
-    color: white;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0,0,0,.4);
-    transition: transform .2s, box-shadow .2s;
-}
-
-.boton-musica:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 18px rgba(255,223,131,.45);
-}
-
-.icono-musica {
-    font-size: 17px;
 }
 
 /* CONTENIDO CENTRAL */
@@ -517,15 +484,6 @@ body {
         line-height: 1.4;
     }
 
-    .reproductor {
-        margin-top: 13px;
-    }
-
-    .boton-musica {
-        font-size: 11px;
-        padding: 10px 18px;
-    }
-
     .zona {
         flex-direction: column;
         gap: 16px;
@@ -553,7 +511,7 @@ body {
 
     .frase {
         margin-top: 18px;
-        padding: 12px 12px;
+        padding: 12px;
         font-size: 14px;
         line-height: 1.5;
     }
@@ -622,7 +580,7 @@ body {
     }
 }
 
-/* PANTALLAS MUY PEQUEÑAS */
+/* PANTALLAS PEQUEÑAS */
 
 @media (max-width: 360px) {
     .titulo {
@@ -659,14 +617,6 @@ body {
         margin-top: 6px;
     }
 
-    .reproductor {
-        margin-top: 10px;
-    }
-
-    .boton-musica {
-        padding: 9px 20px;
-    }
-
     .zona {
         margin-top: 15px;
     }
@@ -701,8 +651,6 @@ body {
     }
 }
 
-/* ACCESIBILIDAD */
-
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 20s !important;
@@ -714,6 +662,12 @@ body {
 
 <body>
 
+<!-- MÚSICA AUTOMÁTICA, SIN BOTÓN NI CONTROLES -->
+<audio id="musicaNavidad" autoplay loop preload="auto">
+    <source src="https://44672843-prog.github.io/NAVIDAD---SARAVIAS/nra-lab-christmas-640867.mp3" type="audio/mpeg">
+    Tu navegador no admite audio.
+</audio>
+
 <!-- ESTRELLAS -->
 <div class="cielo">
     <span class="est" style="left:7%;top:12%"></span>
@@ -723,298 +677,4 @@ body {
     <span class="est" style="left:52%;top:7%"></span>
     <span class="est" style="left:65%;top:27%"></span>
     <span class="est" style="left:78%;top:6%"></span>
-    <span class="est" style="left:91%;top:31%"></span>
-    <span class="est" style="left:12%;top:48%"></span>
-    <span class="est" style="left:85%;top:43%"></span>
-</div>
-
-<!-- LUNA -->
-<div class="luna"></div>
-
-<!-- NIEVE -->
-<div class="nieve">
-    <span class="copo" style="left:5%;font-size:18px;animation-duration:9s">❄</span>
-    <span class="copo" style="left:14%;font-size:13px;animation-duration:12s">❄</span>
-    <span class="copo" style="left:23%;font-size:21px;animation-duration:10s">❄</span>
-    <span class="copo" style="left:32%;font-size:15px;animation-duration:13s">❄</span>
-    <span class="copo" style="left:41%;font-size:20px;animation-duration:11s">❄</span>
-    <span class="copo" style="left:51%;font-size:14px;animation-duration:8s">❄</span>
-    <span class="copo" style="left:61%;font-size:22px;animation-duration:12s">❄</span>
-    <span class="copo" style="left:71%;font-size:16px;animation-duration:10s">❄</span>
-    <span class="copo" style="left:82%;font-size:20px;animation-duration:13s">❄</span>
-    <span class="copo" style="left:92%;font-size:14px;animation-duration:9s">❄</span>
-</div>
-
-<!-- MONTAÑAS -->
-<div class="montanas"></div>
-
-<!-- PINOS -->
-<div class="pinos">
-    <div class="pino"><div class="nieve-pino"></div></div>
-    <div class="pino"><div class="nieve-pino"></div></div>
-    <div class="pino"><div class="nieve-pino"></div></div>
-    <div class="pino"><div class="nieve-pino"></div></div>
-    <div class="pino"><div class="nieve-pino"></div></div>
-    <div class="pino"><div class="nieve-pino"></div></div>
-</div>
-
-<!-- SUELO -->
-<div class="suelo"></div>
-
-<!-- PAPÁ NOEL -->
-<div class="trineo" id="trineo">
-    <img
-        src="https://thumbs.wbm.im/pw/medium/fc045c3d1d27894975034aced3ccfb43.png"
-        alt="Papá Noel y sus renos">
-</div>
-
-<!-- CHISPAS -->
-<div class="chispas" id="chispas"></div>
-
-<!-- CONTENIDO -->
-<main class="contenedor">
-
-    <div class="etiqueta">
-        UNA NAVIDAD EN FAMILIA
-    </div>
-
-    <h1 class="titulo">
-        NAVIDAD DE<br>
-        LOS SARAVIAS ❤️
-    </h1>
-
-    <div class="subtitulo">
-        ✨ La magia de compartir, amar y estar unidos ✨
-    </div>
-
-    <!-- REPRODUCTOR DE MÚSICA -->
-    <div class="reproductor">
-        <button class="boton-musica" id="botonMusica" type="button" onclick="controlarMusica()">
-            <span class="icono-musica">♫</span>
-            <span id="textoBoton">ACTIVAR MÚSICA</span>
-        </button>
-
-        <audio
-            id="musicaNavidad"
-            autoplay
-            loop
-            preload="auto"
-            playsinline>
-            <source src="https://44672843-prog.github.io/NAVIDAD---SARAVIAS/nra-lab-christmas-640867.mp3" type="audio/mpeg">
-            Tu navegador no admite audio.
-        </audio>
-    </div>
-
-    <section class="zona">
-
-        <div class="calendario">
-            <h2>🎄 NAVIDAD 🎄</h2>
-            <div class="adornos">★ ✦ ★</div>
-            <div class="numero" id="numero">0</div>
-            <div class="falta">DÍAS</div>
-        </div>
-
-        <div class="foto">
-            <img src="IMAGEN1.jfif" alt="Familia Saravias">
-        </div>
-
-    </section>
-
-    <div class="frase">
-        Con el corazón lleno de ilusión,<br>
-        esperamos la llegada del Niño Jesús,<br>
-        para celebrar juntos el regalo más hermoso:<br>
-        estar unidos como familia. ❤️
-
-        <span class="firma">Los Saravias ❤️</span>
-    </div>
-
-    <div class="pie">
-        QUE LA FE, EL AMOR Y LA UNIÓN NUNCA FALTEN EN NUESTRO HOGAR
-    </div>
-
-</main>
-
-<script>
-
-/* CONTROL DE MÚSICA NAVIDEÑA */
-
-const musica = document.getElementById("musicaNavidad");
-const textoBoton = document.getElementById("textoBoton");
-
-function actualizarBoton() {
-    textoBoton.textContent = musica.paused
-        ? "ACTIVAR MÚSICA"
-        : "PAUSAR MÚSICA";
-}
-
-function controlarMusica() {
-
-    if (musica.paused) {
-
-        musica.play()
-            .then(actualizarBoton)
-            .catch((error) => {
-                console.log("No se pudo iniciar la música:", error);
-                textoBoton.textContent = "INTENTAR DE NUEVO";
-            });
-
-    } else {
-
-        musica.pause();
-        actualizarBoton();
-
-    }
-}
-
-/* INTENTO DE REPRODUCCIÓN AUTOMÁTICA */
-
-window.addEventListener("load", () => {
-
-    musica.play()
-        .then(() => {
-            actualizarBoton();
-        })
-        .catch(() => {
-            textoBoton.textContent = "ACTIVAR MÚSICA";
-        });
-
-});
-
-musica.addEventListener("play", actualizarBoton);
-musica.addEventListener("pause", actualizarBoton);
-
-
-/* CUENTA REGRESIVA */
-
-function actualizar() {
-    const navidad = new Date("2026-12-25T00:00:00");
-    const ahora = new Date();
-    const diferencia = navidad.getTime() - ahora.getTime();
-
-    let dias = Math.ceil(diferencia / (1000 * 60 * 60 * 24));
-
-    if (dias < 0) dias = 0;
-
-    document.getElementById("numero").textContent = dias;
-}
-
-actualizar();
-setInterval(actualizar, 60000);
-
-
-/* ANIMACIÓN DE PAPÁ NOEL */
-
-const trineo = document.getElementById("trineo");
-const contenedorChispas = document.getElementById("chispas");
-
-let inicio = null;
-const duracion = 15000;
-
-const puntos = [
-    {x:-35,y:75,r:-12,s:.70},
-    {x:0,y:62,r:-15,s:.78},
-    {x:16,y:42,r:-20,s:.86},
-    {x:30,y:20,r:-12,s:.94},
-    {x:45,y:8,r:2,s:1},
-    {x:59,y:5,r:10,s:1.02},
-    {x:70,y:13,r:16,s:.94},
-    {x:77,y:25,r:8,s:.84},
-    {x:81,y:12,r:-4,s:.72},
-    {x:105,y:0,r:-12,s:.55}
-];
-
-function interpolar(a, b, t) {
-    return a + (b - a) * t;
-}
-
-function animar(tiempo) {
-    if (!inicio) inicio = tiempo;
-
-    let progreso = (tiempo - inicio) / duracion;
-
-    if (progreso >= 1) {
-        inicio = tiempo;
-        progreso = 0;
-    }
-
-    const curva = progreso < .5
-        ? 2 * progreso * progreso
-        : 1 - Math.pow(-2 * progreso + 2, 2) / 2;
-
-    const posicion = curva * (puntos.length - 1);
-    const indice = Math.floor(posicion);
-    const siguiente = Math.min(indice + 1, puntos.length - 1);
-    const t = posicion - indice;
-
-    const p1 = puntos[indice];
-    const p2 = puntos[siguiente];
-
-    const x = interpolar(p1.x, p2.x, t);
-    const y = interpolar(p1.y, p2.y, t);
-    const rot = interpolar(p1.r, p2.r, t);
-    const escala = interpolar(p1.s, p2.s, t);
-
-    const balanceo = Math.sin(tiempo / 350) * 3;
-
-    trineo.style.left = x + "vw";
-    trineo.style.top = y + "vh";
-    trineo.style.transform =
-        "rotate(" + (rot + balanceo) + "deg) scale(" + escala + ")";
-
-    if (Math.random() < .22) {
-        crearChispa(x, y);
-    }
-
-    if (Math.random() < .006) {
-        crearCampana(x, y);
-    }
-
-    requestAnimationFrame(animar);
-}
-
-requestAnimationFrame(animar);
-
-
-/* CHISPAS */
-
-function crearChispa(x, y) {
-    const chispa = document.createElement("span");
-    chispa.className = "chispa";
-
-    const variacionX = Math.random() * 120 - 60;
-    const variacionY = Math.random() * 70 - 35;
-
-    chispa.style.left = "calc(" + x + "vw + " + variacionX + "px)";
-    chispa.style.top = "calc(" + y + "vh + " + variacionY + "px)";
-    chispa.style.width = (3 + Math.random() * 6) + "px";
-    chispa.style.height = chispa.style.width;
-
-    contenedorChispas.appendChild(chispa);
-
-    setTimeout(() => chispa.remove(), 1400);
-}
-
-
-/* CAMPANITAS */
-
-function crearCampana(x, y) {
-    const campana = document.createElement("span");
-    campana.className = "campana";
-    campana.textContent = "🔔";
-
-    campana.style.left =
-        "calc(" + x + "vw + " + (Math.random() * 80 - 40) + "px)";
-
-    campana.style.top =
-        "calc(" + y + "vh + " + (Math.random() * 60 - 30) + "px)";
-
-    document.body.appendChild(campana);
-
-    setTimeout(() => campana.remove(), 1500);
-}
-
-</script>
-
-</body>
-</html>
+    <span class="est" style="left:91%;
