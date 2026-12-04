@@ -4,725 +4,744 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#06172d">
-<title>A la espera de Navidad | Los Saravias</title>
+<title>A la espera de Navidad</title>
 
 <style>
 :root {
-    --azul: #06172d;
-    --azul2: #102f50;
-    --dorado: #ffdf83;
-    --blanco: #f7f4ec;
+    --gold: #ffda75;
+    --blue: #06152d;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Georgia, serif;
+}
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--blue);
     color: white;
-    background: var(--azul);
+    overflow-x: hidden;
 }
 
-/* ESCENARIO COMPARTIDO */
+/* ESCENARIO NAVIDEÑO */
 
-.escenario {
+.scene {
     position: fixed;
     inset: 0;
-    z-index: 0;
     overflow: hidden;
+    z-index: 0;
     background:
-        radial-gradient(ellipse at 50% 35%, rgba(44,105,155,.42), transparent 48%),
-        linear-gradient(180deg, #020817 0%, #092744 65%, #173d5b 100%);
+        radial-gradient(ellipse at 50% 42%, #193d67 0%, #0b2344 42%, #030b1b 100%);
 }
 
-.estrellas {
+.moon {
+    position: absolute;
+    top: 7%;
+    left: 45%;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #fff4d5;
+    box-shadow: 0 0 35px 12px #ffe9ae88;
+    animation: moonGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow {
+    from { box-shadow: 0 0 25px 8px #ffe9ae55; }
+    to { box-shadow: 0 0 50px 18px #ffe9ae99; }
+}
+
+.stars {
     position: absolute;
     inset: 0;
     background-image:
-        radial-gradient(2px 2px at 10% 15%, white 50%, transparent 100%),
-        radial-gradient(2px 2px at 25% 30%, #fff1bb 50%, transparent 100%),
-        radial-gradient(1px 1px at 45% 12%, white 50%, transparent 100%),
-        radial-gradient(2px 2px at 70% 25%, white 50%, transparent 100%),
-        radial-gradient(2px 2px at 88% 14%, #fff1bb 50%, transparent 100%),
-        radial-gradient(2px 2px at 60% 42%, white 50%, transparent 100%);
-    background-size: 300px 240px;
-    animation: brillar 4s ease-in-out infinite alternate;
+        radial-gradient(2px 2px at 10% 20%, white 90%, transparent),
+        radial-gradient(2px 2px at 25% 12%, white 90%, transparent),
+        radial-gradient(2px 2px at 70% 18%, white 90%, transparent),
+        radial-gradient(2px 2px at 88% 27%, white 90%, transparent),
+        radial-gradient(2px 2px at 56% 30%, white 90%, transparent),
+        radial-gradient(2px 2px at 35% 40%, white 90%, transparent),
+        radial-gradient(2px 2px at 92% 52%, white 90%, transparent),
+        radial-gradient(2px 2px at 15% 55%, white 90%, transparent),
+        radial-gradient(2px 2px at 76% 65%, white 90%, transparent);
+    animation: twinkle 3s ease-in-out infinite alternate;
 }
 
-@keyframes brillar {
+@keyframes twinkle {
     from { opacity: .45; }
     to { opacity: 1; }
 }
 
-.luna {
+/* MONTAÑAS Y BOSQUE */
+
+.mountains {
     position: absolute;
-    top: 9%;
-    right: 14%;
-    width: 75px;
-    height: 75px;
-    border-radius: 50%;
-    background: #fff5d6;
-    box-shadow: 0 0 25px #ffe9a6, 0 0 75px rgba(255,226,150,.45);
+    bottom: 12%;
+    width: 100%;
+    height: 38%;
+    background: #102c4b;
+    clip-path: polygon(0 60%, 12% 25%, 24% 65%, 40% 15%,
+    55% 65%, 70% 22%, 84% 62%, 100% 20%, 100% 100%, 0 100%);
 }
 
-.montana {
+.mountains::after {
+    content: "";
+    position: absolute;
+    inset: 20% 0 0;
+    background: #071a31;
+    clip-path: polygon(0 55%, 18% 15%, 32% 60%, 48% 20%,
+    66% 65%, 80% 25%, 100% 55%, 100% 100%, 0 100%);
+}
+
+.ground {
     position: absolute;
     bottom: 0;
     width: 100%;
-    height: 34%;
-    background:
-        linear-gradient(145deg, transparent 35%, #dceaf4 35.5%, #173b5b 36%) 0 0 / 50% 100% no-repeat,
-        linear-gradient(220deg, transparent 35%, #eaf3fa 35.5%, #102f4e 36%) 40% 0 / 60% 100% no-repeat;
-    opacity: .8;
+    height: 19%;
+    background: linear-gradient(#f0f5ff, #b8cce4);
+    border-radius: 50% 50% 0 0 / 12% 12% 0 0;
 }
 
-.suelo {
+/* ÁRBOL BLANCO */
+
+.tree {
     position: absolute;
-    bottom: -35px;
-    width: 100%;
-    height: 95px;
-    border-radius: 50% 50% 0 0;
-    background: linear-gradient(#f5fbff, #b9d5e9);
+    bottom: 13%;
+    left: 11%;
+    width: 290px;
+    height: 480px;
+    transform-origin: bottom center;
+    animation: treeSway 5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 15px #fff6);
 }
 
-/* PINOS DEL PAISAJE */
-
-.pino {
-    position: absolute;
-    bottom: 55px;
-    width: 0;
-    height: 0;
-    border-left: 65px solid transparent;
-    border-right: 65px solid transparent;
-    border-bottom: 180px solid #064232;
-    filter: drop-shadow(0 0 10px rgba(0,0,0,.35));
+@keyframes treeSway {
+    from { transform: rotate(-1deg); }
+    to { transform: rotate(1deg); }
 }
 
-.pino::before {
-    content: "";
-    position: absolute;
-    left: -48px;
-    top: 48px;
-    border-left: 48px solid transparent;
-    border-right: 48px solid transparent;
-    border-bottom: 130px solid #075641;
-}
-
-.pino::after {
-    content: "";
-    position: absolute;
-    left: -7px;
-    top: 175px;
-    width: 14px;
-    height: 28px;
-    background: #553a27;
-}
-
-.pino.p1 { left: 4%; transform: scale(.75); }
-.pino.p2 { left: 22%; transform: scale(.48); }
-.pino.p3 { right: 5%; transform: scale(.9); }
-.pino.p4 { right: 25%; transform: scale(.55); }
-
-/* ÁRBOL PRINCIPAL */
-
-.arbol-central {
-    position: absolute;
-    bottom: 55px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 270px;
-    height: 390px;
-    z-index: 2;
-    filter: drop-shadow(0 0 18px rgba(255,211,105,.18));
-}
-
-.copa {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 115px solid transparent;
-    border-right: 115px solid transparent;
-    border-bottom: 215px solid #07523d;
-}
-
-.copa.c1 { top: 45px; transform: translateX(-50%) scale(.68); }
-.copa.c2 { top: 105px; transform: translateX(-50%) scale(.85); }
-.copa.c3 { top: 175px; transform: translateX(-50%) scale(1); }
-
-.copa::after {
-    content: "";
-    position: absolute;
-    left: -115px;
-    top: 0;
-    border-left: 115px solid transparent;
-    border-right: 115px solid transparent;
-    border-bottom: 215px solid rgba(20,105,67,.5);
-}
-
-.tronco {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 34px;
-    height: 60px;
-    transform: translateX(-50%);
-    background: #583b25;
-}
-
-.estrella-arbol {
+.tree-top {
     position: absolute;
     top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 4;
-    color: #ffe49a;
-    font-size: 39px;
-    text-shadow: 0 0 12px #ffdb73, 0 0 32px #ffc94b;
-    animation: estrella 2s infinite alternate;
-}
-
-@keyframes estrella {
-    from { text-shadow: 0 0 10px #ffdf83; transform: translateX(-50%) scale(.95); }
-    to { text-shadow: 0 0 28px #fff1ad, 0 0 55px #ffce55; transform: translateX(-50%) scale(1.12); }
-}
-
-.decoracion {
-    position: absolute;
+    left: 43%;
+    color: #ffe17c;
+    font-size: 55px;
+    text-shadow: 0 0 25px #ffda55;
     z-index: 5;
-    color: #ffdf83;
-    font-size: 17px;
-    letter-spacing: 18px;
-    white-space: nowrap;
-    text-shadow: 0 0 10px #ffdf83, 0 0 20px #ffbd48;
-    animation: luces 1.8s infinite alternate;
+    animation: starPulse 2s infinite alternate;
 }
 
-.d1 { top: 130px; left: 50%; transform: translateX(-50%); }
-.d2 { top: 205px; left: 50%; transform: translateX(-50%); }
-.d3 { top: 275px; left: 50%; transform: translateX(-50%); }
+@keyframes starPulse {
+    from { transform: scale(.9); }
+    to { transform: scale(1.12); }
+}
 
-@keyframes luces {
+.branch {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #fff 0%, #eaf1fa 55%, #b9cce1 100%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    filter: drop-shadow(0 4px 5px #d9e8f7);
+}
+
+.b1 { top: 55px; width: 100px; height: 115px; }
+.b2 { top: 105px; width: 165px; height: 145px; }
+.b3 { top: 165px; width: 225px; height: 155px; }
+.b4 { top: 235px; width: 275px; height: 165px; }
+.b5 { top: 305px; width: 310px; height: 155px; }
+
+.tree-trunk {
+    position: absolute;
+    bottom: 0;
+    left: 45%;
+    width: 32px;
+    height: 65px;
+    background: #68452e;
+    border-radius: 5px;
+}
+
+.ornament {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, white, #ffdb70 35%, #b87918);
+    box-shadow: 0 0 12px #ffdf80;
+    z-index: 3;
+    animation: ornamentGlow 2s infinite alternate;
+}
+
+@keyframes ornamentGlow {
+    from { filter: brightness(.8); }
+    to { filter: brightness(1.5); }
+}
+
+.o1 { top: 155px; left: 35%; }
+.o2 { top: 220px; left: 65%; }
+.o3 { top: 270px; left: 25%; }
+.o4 { top: 315px; left: 72%; }
+.o5 { top: 365px; left: 42%; }
+.o6 { top: 390px; left: 18%; }
+.o7 { top: 190px; left: 52%; }
+
+.tree-lights {
+    position: absolute;
+    inset: 50px 0 0;
+    z-index: 2;
+    background:
+        radial-gradient(circle at 45% 25%, #fff7c2 0 3px, transparent 5px),
+        radial-gradient(circle at 60% 40%, #ffe38b 0 3px, transparent 5px),
+        radial-gradient(circle at 35% 55%, #fff7c2 0 3px, transparent 5px),
+        radial-gradient(circle at 70% 65%, #ffe38b 0 3px, transparent 5px),
+        radial-gradient(circle at 48% 80%, #fff7c2 0 3px, transparent 5px);
+    filter: drop-shadow(0 0 7px #ffdc70);
+    animation: lightsBlink 1.5s infinite alternate;
+}
+
+@keyframes lightsBlink {
     from { opacity: .5; }
     to { opacity: 1; }
 }
 
-/* NIEVE EN PROFUNDIDAD */
+/* FARO NAVIDEÑO */
 
-.nieve {
-    position: fixed;
-    inset: -30px 0 0;
-    z-index: 8;
+.lighthouse {
+    position: absolute;
+    right: 10%;
+    bottom: 13%;
+    width: 115px;
+    height: 310px;
+    z-index: 2;
+}
+
+.lighthouse-body {
+    position: absolute;
+    bottom: 0;
+    left: 25px;
+    width: 65px;
+    height: 235px;
+    background: repeating-linear-gradient(
+        to bottom,
+        #f7f4e9 0 45px,
+        #b51e30 45px 90px
+    );
+    clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+    border: 2px solid #fff;
+}
+
+.lighthouse-top {
+    position: absolute;
+    top: 22px;
+    left: 14px;
+    width: 88px;
+    height: 55px;
+    background: linear-gradient(#ffe9a6, #8d4c17);
+    border: 5px solid #d9a84e;
+    border-radius: 12px 12px 4px 4px;
+    box-shadow: 0 0 25px #ffcc62;
+    z-index: 3;
+}
+
+.lighthouse-roof {
+    position: absolute;
+    top: 0;
+    left: 8px;
+    width: 100px;
+    height: 32px;
+    background: #b51e30;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    z-index: 4;
+}
+
+.lighthouse-light {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    width: 500px;
+    height: 75px;
+    transform: translateY(-50%);
+    transform-origin: left center;
+    background: linear-gradient(90deg, #ffe8a8aa, #ffe8a833, transparent);
+    clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
+    animation: lighthouseSweep 5s ease-in-out infinite alternate;
+    z-index: 1;
     pointer-events: none;
-    background-image:
-        radial-gradient(3px 3px at 20px 30px, white 50%, transparent 60%),
-        radial-gradient(2px 2px at 80px 100px, white 50%, transparent 60%),
-        radial-gradient(3px 3px at 150px 70px, white 50%, transparent 60%),
-        radial-gradient(2px 2px at 220px 140px, white 50%, transparent 60%);
-    background-size: 250px 200px;
-    animation: nevar 9s linear infinite;
 }
 
-.nieve-delante {
-    z-index: 15;
-    opacity: .7;
-    background-size: 180px 170px;
-    animation-duration: 6s;
+@keyframes lighthouseSweep {
+    from { transform: rotate(-18deg); opacity: .3; }
+    to { transform: rotate(18deg); opacity: .9; }
 }
 
-@keyframes nevar {
-    from { transform: translateY(-120px); }
-    to { transform: translateY(320px); }
+/* TRINEO */
+
+.sleigh {
+    position: absolute;
+    top: 18%;
+    left: -180px;
+    font-size: 55px;
+    z-index: 5;
+    white-space: nowrap;
+    animation: sleighRide 18s linear infinite;
+    filter: drop-shadow(0 0 12px #ffe6a0);
 }
 
-/* BRILLOS */
+@keyframes sleighRide {
+    0% { left: -180px; transform: translateY(0); }
+    45% { transform: translateY(-25px); }
+    100% { left: 110%; transform: translateY(0); }
+}
 
-.particulas {
+/* NIEVE */
+
+.snow {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-image:
-        radial-gradient(2px 2px at 20% 40%, #ffe6a0 50%, transparent 100%),
-        radial-gradient(2px 2px at 75% 60%, #fff 50%, transparent 100%),
-        radial-gradient(3px 3px at 55% 25%, #ffe6a0 50%, transparent 100%);
-    background-size: 330px 280px;
-    animation: brillar 3s infinite alternate;
+    z-index: 8;
+}
+
+.flake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    text-shadow: 0 0 8px white;
+    animation: snowfall linear infinite;
+    user-select: none;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
+    }
 }
 
 /* PORTADA */
 
-.bienvenida {
+.welcome {
     position: fixed;
     inset: 0;
-    z-index: 20;
+    z-index: 10;
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 25px;
-    text-align: center;
-    background: radial-gradient(ellipse at center, rgba(3,18,37,.32), rgba(1,8,20,.68));
+    justify-content: center;
+    padding: 20px;
+    background: #02091855;
     transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
-.bienvenida.ocultar {
+.welcome.hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
 
-.marco-portada {
-    position: relative;
-    width: min(650px, 100%);
-    padding: 48px 24px;
-    border: 1px solid rgba(255,223,131,.42);
+.welcome-content {
+    width: min(650px, 95%);
+    text-align: center;
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #07172bbd, #122e4b99);
+    border: 1px solid #f8d78399;
     border-radius: 25px;
-    background: linear-gradient(145deg, rgba(5,24,47,.73), rgba(5,19,38,.43));
-    box-shadow:
-        0 0 35px rgba(255,216,130,.13),
-        inset 0 0 35px rgba(255,255,255,.025);
-    backdrop-filter: blur(3px);
-    animation: aparecer 2s ease;
+    box-shadow: 0 0 50px #0009, inset 0 0 30px #fff1;
+    backdrop-filter: blur(8px);
+    animation: entrance 2s ease both;
 }
 
-.marco-portada::before {
-    content: "";
-    position: absolute;
-    inset: 9px;
-    border: 1px solid rgba(255,223,131,.18);
-    border-radius: 18px;
-    pointer-events: none;
-}
-
-@keyframes aparecer {
-    from { opacity: 0; transform: translateY(20px) scale(.97); }
+@keyframes entrance {
+    from { opacity: 0; transform: translateY(35px) scale(.95); }
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.portada-etiqueta {
-    color: var(--dorado);
-    letter-spacing: 6px;
+.welcome-content .small {
+    color: #f9dc9a;
+    letter-spacing: 5px;
     font-size: 13px;
     text-transform: uppercase;
 }
 
-.marco-portada h1 {
-    margin: 22px 0 14px;
-    color: var(--dorado);
-    font-size: clamp(36px, 7vw, 65px);
-    line-height: 1.08;
-    text-shadow: 0 0 20px rgba(255,215,120,.45), 2px 3px 6px #000;
+.welcome h1 {
+    color: var(--gold);
+    font-size: clamp(35px, 6vw, 64px);
+    font-weight: normal;
+    font-style: italic;
+    line-height: 1.1;
+    text-shadow: 0 0 20px #ffc84c99;
+    margin: 18px 0;
 }
 
-.linea-dorada {
-    width: 90px;
-    height: 2px;
-    margin: 20px auto;
-    background: linear-gradient(90deg, transparent, var(--dorado), transparent);
-    box-shadow: 0 0 10px var(--dorado);
+.welcome p {
+    color: #f2e9d5;
+    font-size: clamp(15px, 2vw, 19px);
+    line-height: 1.7;
 }
 
-.marco-portada p {
-    color: #f4f2eb;
-    font-size: clamp(16px, 2.8vw, 21px);
-    line-height: 1.65;
-    text-shadow: 1px 2px 5px #000;
-}
-
-.boton-entrada {
-    margin-top: 22px;
-    padding: 16px 30px;
-    border: 1px solid #fff0b4;
-    border-radius: 40px;
-    color: #1a2940;
-    background: linear-gradient(135deg, #fff0b4, #d9aa4d);
-    font-size: 14px;
+.discover {
+    margin-top: 20px;
+    padding: 16px 32px;
+    border: 1px solid #fff0b0;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #fff0ad, #d99a35);
+    color: #38210a;
+    font-size: 16px;
     font-weight: bold;
-    letter-spacing: 1.4px;
+    letter-spacing: 1px;
     cursor: pointer;
-    box-shadow: 0 0 22px rgba(255,218,125,.35);
-    transition: transform .3s, box-shadow .3s;
+    box-shadow: 0 0 25px #ffda75aa;
+    transition: .3s;
 }
 
-.boton-entrada:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 35px rgba(255,218,125,.7);
+.discover:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #ffda75;
 }
 
-.portada-firma {
-    margin-top: 25px;
-    color: var(--dorado);
-    font-size: 19px;
-}
+/* CONTENIDO FAMILIAR */
 
-/* CONTENIDO PRINCIPAL */
-
-.contenido {
+.main-content {
     position: relative;
     z-index: 4;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
     min-height: 100vh;
-    padding: 65px 18px 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 18px;
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 1.7s ease, transform 1.7s ease;
+    visibility: hidden;
+    transform: translateY(25px);
+    transition: opacity 1.5s ease, transform 1.5s ease, visibility 1.5s;
 }
 
-.contenido.visible {
+.main-content.visible {
     opacity: 1;
+    visibility: visible;
     transform: translateY(0);
 }
 
-.etiqueta {
-    color: var(--dorado);
-    letter-spacing: 5px;
-    font-size: 14px;
+.family-card {
+    width: min(700px, 100%);
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #ffda7588;
+    border-radius: 25px;
+    background: #06172bd9;
+    box-shadow: 0 0 50px #0009;
+    backdrop-filter: blur(8px);
 }
 
-.titulo {
-    margin: 17px 0;
-    color: var(--dorado);
-    font-size: clamp(40px, 8vw, 76px);
-    line-height: 1.05;
-    text-shadow: 0 0 18px rgba(255,218,125,.55), 3px 4px 7px #000;
+.family-card h2 {
+    color: var(--gold);
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: normal;
+    margin: 0 0 12px;
 }
 
-.subtitulo {
-    max-width: 650px;
-    font-size: clamp(17px, 3vw, 23px);
-    line-height: 1.6;
-    color: #f4f4ef;
-    text-shadow: 2px 2px 5px #000;
+.family-card .message {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #f6e9d2;
 }
 
-/* CONTADOR */
+.family-photo {
+    display: block;
+    width: min(450px, 100%);
+    max-height: 370px;
+    object-fit: cover;
+    margin: 25px auto;
+    border: 4px solid #f6d58b;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #f8d78355;
+}
 
-.cuenta {
+.countdown {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin: 30px 0;
+    margin: 25px 0;
 }
 
-.tiempo {
-    min-width: 80px;
+.time-box {
+    min-width: 75px;
     padding: 13px 10px;
-    border: 1px solid rgba(255,223,131,.6);
-    border-radius: 13px;
-    background: rgba(3,18,37,.76);
-    box-shadow: 0 0 15px rgba(255,223,131,.12);
-    backdrop-filter: blur(4px);
+    border-radius: 12px;
+    background: #ffffff12;
+    border: 1px solid #f5d58a88;
 }
 
-.tiempo strong {
+.time-box strong {
     display: block;
-    color: var(--dorado);
-    font-size: 29px;
+    color: var(--gold);
+    font-size: 28px;
 }
 
-.tiempo span {
-    display: block;
-    margin-top: 5px;
+.time-box span {
     font-size: 11px;
     letter-spacing: 1px;
+    color: #eee;
 }
 
-/* FOTOGRAFÍA */
-
-.marco-foto {
-    width: min(390px, 88vw);
-    padding: 10px;
-    margin: 20px auto 27px;
-    border-radius: 15px;
-    background: linear-gradient(135deg, #fff0b4, #b9852e, #ffe6a0);
-    box-shadow: 0 0 30px rgba(255,220,140,.35), 0 12px 30px rgba(0,0,0,.4);
-    transform: rotate(-1deg);
+.signature {
+    color: var(--gold);
+    font-size: 32px;
+    font-style: italic;
+    margin-top: 20px;
 }
 
-.marco-foto img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 440px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.mensaje {
-    max-width: 650px;
-    margin: 10px auto;
-    font-size: clamp(18px, 3vw, 23px);
-    line-height: 1.8;
-    color: #fff6e4;
-    text-shadow: 2px 2px 5px #000;
-}
-
-.firma {
-    margin-top: 22px;
-    color: var(--dorado);
-    font-size: clamp(30px, 5vw, 42px);
-    font-weight: bold;
-    text-shadow: 0 0 15px rgba(255,220,130,.65);
-}
-
-/* TRINEO */
-
-.trineo {
-    position: fixed;
-    top: 17%;
-    left: -250px;
-    z-index: 12;
-    white-space: nowrap;
-    font-size: 43px;
-    pointer-events: none;
-    filter: drop-shadow(0 0 9px rgba(255,255,255,.6));
-    animation: volar 22s linear infinite;
-}
-
-@keyframes volar {
-    0% { transform: translateX(0) translateY(0); }
-    50% { transform: translateX(65vw) translateY(-25px); }
-    100% { transform: translateX(150vw) translateY(10px); }
-}
-
-.credito {
-    position: relative;
-    z-index: 4;
-    padding: 15px;
-    color: #dceaff;
-    text-align: center;
-    font-size: 13px;
-}
-
-/* CELULARES */
-
-@media(max-width:600px) {
-    .luna {
-        width: 55px;
-        height: 55px;
-        top: 7%;
-        right: 9%;
+@media (max-width: 650px) {
+    .tree {
+        left: -5%;
+        transform: scale(.72);
+        transform-origin: bottom left;
     }
 
-    .arbol-central {
-        transform: translateX(-50%) scale(.75);
-        transform-origin: bottom center;
+    .lighthouse {
+        right: 3%;
+        transform: scale(.7);
+        transform-origin: bottom right;
     }
 
-    .pino.p1 { left: -35px; }
-    .pino.p2 { left: 15%; }
-    .pino.p3 { right: -35px; }
-    .pino.p4 { right: 15%; }
-
-    .marco-portada {
-        padding: 38px 17px;
+    .moon {
+        left: 45%;
+        width: 60px;
+        height: 60px;
     }
 
-    .contenido {
-        padding-top: 48px;
+    .welcome-content {
+        padding: 28px 18px;
     }
 
-    .tiempo {
-        min-width: 68px;
-        padding: 10px 7px;
+    .family-card {
+        padding: 23px 15px;
     }
 
-    .tiempo strong { font-size: 24px; }
+    .sleigh {
+        font-size: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- UN SOLO PAISAJE PARA TODA LA EXPERIENCIA -->
+<!-- MÚSICA -->
+<audio id="christmasMusic" loop preload="auto">
+    <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
+</audio>
 
-<div class="escenario">
-    <div class="estrellas"></div>
-    <div class="luna"></div>
-    <div class="montana"></div>
+<!-- ESCENARIO COMPARTIDO -->
+<div class="scene" id="scene">
+    <div class="stars"></div>
+    <div class="moon"></div>
+    <div class="mountains"></div>
 
-    <div class="pino p1"></div>
-    <div class="pino p2"></div>
-    <div class="pino p3"></div>
-    <div class="pino p4"></div>
-
-    <div class="arbol-central">
-        <div class="estrella-arbol">★</div>
-        <div class="copa c1"></div>
-        <div class="copa c2"></div>
-        <div class="copa c3"></div>
-        <div class="decoracion d1">✦ ✧ ✦</div>
-        <div class="decoracion d2">✧ ✦ ✧</div>
-        <div class="decoracion d3">✦ ✧ ✦</div>
-        <div class="tronco"></div>
+    <!-- ÁRBOL BLANCO -->
+    <div class="tree">
+        <div class="tree-top">★</div>
+        <div class="branch b1"></div>
+        <div class="branch b2"></div>
+        <div class="branch b3"></div>
+        <div class="branch b4"></div>
+        <div class="branch b5"></div>
+        <div class="tree-lights"></div>
+        <div class="ornament o1"></div>
+        <div class="ornament o2"></div>
+        <div class="ornament o3"></div>
+        <div class="ornament o4"></div>
+        <div class="ornament o5"></div>
+        <div class="ornament o6"></div>
+        <div class="ornament o7"></div>
+        <div class="tree-trunk"></div>
     </div>
 
-    <div class="suelo"></div>
-    <div class="particulas"></div>
+    <!-- FARO -->
+    <div class="lighthouse">
+        <div class="lighthouse-light"></div>
+        <div class="lighthouse-roof"></div>
+        <div class="lighthouse-top"></div>
+        <div class="lighthouse-body"></div>
+    </div>
+
+    <!-- TRINEO -->
+    <div class="sleigh">🦌 🦌 🛷</div>
+
+    <div class="ground"></div>
 </div>
 
-<!-- NIEVE -->
-
-<div class="nieve"></div>
-<div class="nieve nieve-delante"></div>
-
-<!-- TRINEO -->
-
-<div class="trineo">🛷 🎅 🦌</div>
+<!-- NIEVE ANIMADA -->
+<div class="snow" id="snow"></div>
 
 <!-- PORTADA DE BIENVENIDA -->
+<section class="welcome" id="welcome">
+    <div class="welcome-content">
+        <div class="small">Una noche especial · Un momento en familia</div>
 
-<section class="bienvenida" id="bienvenida">
-    <div class="marco-portada">
-
-        <div class="portada-etiqueta">✦ Una noche especial ✦</div>
-
-        <h1>A LA ESPERA<br>DE NAVIDAD</h1>
-
-        <div class="linea-dorada"></div>
+        <h1>A la espera<br>de Navidad</h1>
 
         <p>
             Hay momentos que esperamos todo el año...
-            <br>
-            y los mejores se viven en familia.
+            y los más hermosos se viven en familia.
         </p>
 
-        <button class="boton-entrada" id="entrarNavidad">
+        <button class="discover" id="discover">
             DESCUBRIR LA MAGIA ✨
         </button>
-
-        <div class="portada-firma">Los Saravias ❤️</div>
-
     </div>
 </section>
 
-<!-- PÁGINA PRINCIPAL -->
+<!-- PÁGINA FAMILIAR -->
+<main class="main-content" id="mainContent">
+    <div class="family-card">
 
-<main class="contenido" id="contenido">
+        <h2>La Navidad nos une</h2>
 
-    <div class="etiqueta">✦ UNA NAVIDAD EN FAMILIA ✦</div>
+        <p class="message">
+            Que la magia de esta Navidad ilumine nuestros hogares,
+            llene nuestros corazones de alegría y nos regale
+            momentos inolvidables junto a quienes más amamos.
+        </p>
 
-    <h1 class="titulo">A LA ESPERA<br>DE NAVIDAD</h1>
+        <img
+            src="IMAGEN1.jfif"
+            alt="Nuestra familia"
+            class="family-photo"
+        >
 
-    <p class="subtitulo">
-        La magia de la Navidad se acerca.
-        <br>
-        Un momento para compartir, agradecer y estar en familia.
-    </p>
+        <h2>Faltan...</h2>
 
-    <div class="cuenta">
-        <div class="tiempo">
-            <strong id="dias">00</strong>
-            <span>DÍAS</span>
+        <div class="countdown">
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <span>DÍAS</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>HORAS</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>MINUTOS</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>SEGUNDOS</span>
+            </div>
         </div>
 
-        <div class="tiempo">
-            <strong id="horas">00</strong>
-            <span>HORAS</span>
-        </div>
+        <p class="message">
+            Que nunca nos falten motivos para sonreír,
+            abrazarnos y agradecer por estar juntos.
+        </p>
 
-        <div class="tiempo">
-            <strong id="minutos">00</strong>
-            <span>MINUTOS</span>
-        </div>
+        <div class="signature">Los Saravias ❤️</div>
 
-        <div class="tiempo">
-            <strong id="segundos">00</strong>
-            <span>SEGUNDOS</span>
-        </div>
     </div>
-
-    <div class="marco-foto">
-        <img src="IMAGEN1.jfif" alt="Fotografía de la familia Los Saravias">
-    </div>
-
-    <p class="mensaje">
-        La Navidad no se cuenta en días,
-        se vive en familia.
-        <br><br>
-        Que nunca falten los abrazos,
-        las sonrisas y la bendición
-        de compartir juntos.
-    </p>
-
-    <div class="firma">Los Saravias ❤️</div>
-
 </main>
 
-<div class="credito">
-    Hecho con cariño para nuestra familia ✨
-</div>
-
-<!-- MÚSICA -->
-
-<audio id="musicaNavidad" loop preload="auto">
-    <source src="https://44672843-prog.github.io/NAVIDAD---SARAVIAS/nra-lab-christmas-640867.mp3" type="audio/mpeg">
-</audio>
-
 <script>
-/* ENTRADA A LA EXPERIENCIA */
+/* NIEVE: CREACIÓN DE COPOS */
+const snow = document.getElementById("snow");
 
-const musica = document.getElementById("musicaNavidad");
-const bienvenida = document.getElementById("bienvenida");
-const boton = document.getElementById("entrarNavidad");
-const contenido = document.getElementById("contenido");
+for (let i = 0; i < 85; i++) {
+    const flake = document.createElement("span");
+    flake.className = "flake";
+    flake.textContent = "❄";
 
-musica.volume = 0.8;
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.fontSize = (8 + Math.random() * 13) + "px";
+    flake.style.opacity = 0.3 + Math.random() * 0.7;
+    flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+    flake.style.animationDelay = (-Math.random() * 15) + "s";
+    flake.style.setProperty("--drift", (Math.random() * 140 - 70) + "px");
 
-boton.addEventListener("click", function() {
+    snow.appendChild(flake);
+}
 
-    musica.play().then(function() {
+/* BOTÓN: INICIAR MÚSICA Y DESCUBRIR LA PÁGINA */
+const discover = document.getElementById("discover");
+const welcome = document.getElementById("welcome");
+const mainContent = document.getElementById("mainContent");
+const music = document.getElementById("christmasMusic");
 
-        bienvenida.classList.add("ocultar");
+discover.addEventListener("click", async () => {
+    try {
+        await music.play();
+    } catch (error) {
+        console.log("No se pudo iniciar la música:", error);
+    }
 
-        setTimeout(function() {
-            contenido.classList.add("visible");
-        }, 450);
+    welcome.classList.add("hidden");
 
-    }).catch(function(error) {
-        console.log("Error al reproducir la música:", error);
-        alert("No se pudo iniciar la música. Vuelve a pulsar el botón.");
-    });
-
+    setTimeout(() => {
+        mainContent.classList.add("visible");
+    }, 500);
 });
 
-/* CUENTA REGRESIVA */
+/* CUENTA REGRESIVA AL 25 DE DICIEMBRE DE 2026 */
+function updateCountdown() {
+    const target = new Date(2026, 11, 25, 0, 0, 0).getTime();
+    const now = new Date().getTime();
+    const difference = target - now;
 
-function actualizarCuenta() {
-
-    const navidad = new Date("2026-12-25T00:00:00").getTime();
-    const ahora = new Date().getTime();
-    const diferencia = navidad - ahora;
-
-    if (diferencia <= 0) {
-        ["dias", "horas", "minutos", "segundos"].forEach(function(id) {
-            document.getElementById(id).textContent = "00";
-        });
+    if (difference <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
         return;
     }
 
-    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
-    const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
-    const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
-    const segundos = Math.floor((diferencia / 1000) % 60);
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
 
-    document.getElementById("dias").textContent = String(dias).padStart(2, "0");
-    document.getElementById("horas").textContent = String(horas).padStart(2, "0");
-    document.getElementById("minutos").textContent = String(minutos).padStart(2, "0");
-    document.getElementById("segundos").textContent = String(segundos).padStart(2, "0");
+    document.getElementById("days").textContent = String(days).padStart(2, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 }
 
-actualizarCuenta();
-setInterval(actualizarCuenta, 1000);
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* EFECTO INTERACTIVO CON EL MOVIMIENTO DEL RATÓN */
+const scene = document.getElementById("scene");
+
+document.addEventListener("mousemove", (event) => {
+    const x = (event.clientX / window.innerWidth - 0.5);
+    const y = (event.clientY / window.innerHeight - 0.5);
+
+    scene.style.backgroundPosition =
+        `${50 + x * 2}% ${50 + y * 2}%`;
+});
+
+/* MOVIMIENTO SUAVE AL TOCAR LA PANTALLA */
+document.addEventListener("touchmove", (event) => {
+    const touch = event.touches[0];
+    const x = touch.clientX / window.innerWidth;
+    const tree = document.querySelector(".tree");
+
+    tree.style.filter = `drop-shadow(0 0 ${12 + x * 12}px #fff9)`;
+}, { passive: true });
+
 </script>
 
 </body>
