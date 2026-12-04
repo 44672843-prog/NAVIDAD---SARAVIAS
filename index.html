@@ -8,8 +8,8 @@
 
 <style>
 :root {
-    --gold: #ffda75;
-    --blue: #06152d;
+    --gold: #ffdf91;
+    --blue: #06172d;
 }
 
 * {
@@ -23,297 +23,81 @@ html, body {
 }
 
 body {
-    background: var(--blue);
+    background: #06172d;
     color: white;
     overflow-x: hidden;
 }
 
-/* ESCENARIO NAVIDEÑO */
-
+/* ESCENARIO PRINCIPAL */
 .scene {
     position: fixed;
     inset: 0;
-    overflow: hidden;
     z-index: 0;
-    background:
-        radial-gradient(ellipse at 50% 42%, #193d67 0%, #0b2344 42%, #030b1b 100%);
+    overflow: hidden;
+    background: #06172d;
 }
 
-.moon {
-    position: absolute;
-    top: 7%;
-    left: 45%;
-    width: 85px;
-    height: 85px;
-    border-radius: 50%;
-    background: #fff4d5;
-    box-shadow: 0 0 35px 12px #ffe9ae88;
-    animation: moonGlow 4s ease-in-out infinite alternate;
+.scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    animation: imageAppear 2s ease both;
 }
 
-@keyframes moonGlow {
-    from { box-shadow: 0 0 25px 8px #ffe9ae55; }
-    to { box-shadow: 0 0 50px 18px #ffe9ae99; }
+@keyframes imageAppear {
+    from { opacity: 0; transform: scale(1.06); }
+    to { opacity: 1; transform: scale(1); }
 }
 
-.stars {
+/* BRILLO CINEMATOGRÁFICO */
+.scene::after {
+    content: "";
     position: absolute;
     inset: 0;
+    background:
+        linear-gradient(to bottom, #02081722, transparent 35%, #02081744),
+        radial-gradient(ellipse at center, transparent 45%, #02081755);
+    pointer-events: none;
+}
+
+/* ESTRELLAS */
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
     background-image:
-        radial-gradient(2px 2px at 10% 20%, white 90%, transparent),
-        radial-gradient(2px 2px at 25% 12%, white 90%, transparent),
-        radial-gradient(2px 2px at 70% 18%, white 90%, transparent),
-        radial-gradient(2px 2px at 88% 27%, white 90%, transparent),
-        radial-gradient(2px 2px at 56% 30%, white 90%, transparent),
-        radial-gradient(2px 2px at 35% 40%, white 90%, transparent),
-        radial-gradient(2px 2px at 92% 52%, white 90%, transparent),
-        radial-gradient(2px 2px at 15% 55%, white 90%, transparent),
-        radial-gradient(2px 2px at 76% 65%, white 90%, transparent);
+        radial-gradient(2px 2px at 12% 18%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 28% 35%, #fff5cf 90%, transparent),
+        radial-gradient(2px 2px at 73% 16%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 88% 42%, #fff5cf 90%, transparent),
+        radial-gradient(2px 2px at 62% 62%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 8% 68%, #fff 90%, transparent);
     animation: twinkle 3s ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
-    from { opacity: .45; }
+    from { opacity: .25; }
     to { opacity: 1; }
-}
-
-/* MONTAÑAS Y BOSQUE */
-
-.mountains {
-    position: absolute;
-    bottom: 12%;
-    width: 100%;
-    height: 38%;
-    background: #102c4b;
-    clip-path: polygon(0 60%, 12% 25%, 24% 65%, 40% 15%,
-    55% 65%, 70% 22%, 84% 62%, 100% 20%, 100% 100%, 0 100%);
-}
-
-.mountains::after {
-    content: "";
-    position: absolute;
-    inset: 20% 0 0;
-    background: #071a31;
-    clip-path: polygon(0 55%, 18% 15%, 32% 60%, 48% 20%,
-    66% 65%, 80% 25%, 100% 55%, 100% 100%, 0 100%);
-}
-
-.ground {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 19%;
-    background: linear-gradient(#f0f5ff, #b8cce4);
-    border-radius: 50% 50% 0 0 / 12% 12% 0 0;
-}
-
-/* ÁRBOL BLANCO */
-
-.tree {
-    position: absolute;
-    bottom: 13%;
-    left: 11%;
-    width: 290px;
-    height: 480px;
-    transform-origin: bottom center;
-    animation: treeSway 5s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 15px #fff6);
-}
-
-@keyframes treeSway {
-    from { transform: rotate(-1deg); }
-    to { transform: rotate(1deg); }
-}
-
-.tree-top {
-    position: absolute;
-    top: 0;
-    left: 43%;
-    color: #ffe17c;
-    font-size: 55px;
-    text-shadow: 0 0 25px #ffda55;
-    z-index: 5;
-    animation: starPulse 2s infinite alternate;
-}
-
-@keyframes starPulse {
-    from { transform: scale(.9); }
-    to { transform: scale(1.12); }
-}
-
-.branch {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    background: linear-gradient(135deg, #fff 0%, #eaf1fa 55%, #b9cce1 100%);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    filter: drop-shadow(0 4px 5px #d9e8f7);
-}
-
-.b1 { top: 55px; width: 100px; height: 115px; }
-.b2 { top: 105px; width: 165px; height: 145px; }
-.b3 { top: 165px; width: 225px; height: 155px; }
-.b4 { top: 235px; width: 275px; height: 165px; }
-.b5 { top: 305px; width: 310px; height: 155px; }
-
-.tree-trunk {
-    position: absolute;
-    bottom: 0;
-    left: 45%;
-    width: 32px;
-    height: 65px;
-    background: #68452e;
-    border-radius: 5px;
-}
-
-.ornament {
-    position: absolute;
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, white, #ffdb70 35%, #b87918);
-    box-shadow: 0 0 12px #ffdf80;
-    z-index: 3;
-    animation: ornamentGlow 2s infinite alternate;
-}
-
-@keyframes ornamentGlow {
-    from { filter: brightness(.8); }
-    to { filter: brightness(1.5); }
-}
-
-.o1 { top: 155px; left: 35%; }
-.o2 { top: 220px; left: 65%; }
-.o3 { top: 270px; left: 25%; }
-.o4 { top: 315px; left: 72%; }
-.o5 { top: 365px; left: 42%; }
-.o6 { top: 390px; left: 18%; }
-.o7 { top: 190px; left: 52%; }
-
-.tree-lights {
-    position: absolute;
-    inset: 50px 0 0;
-    z-index: 2;
-    background:
-        radial-gradient(circle at 45% 25%, #fff7c2 0 3px, transparent 5px),
-        radial-gradient(circle at 60% 40%, #ffe38b 0 3px, transparent 5px),
-        radial-gradient(circle at 35% 55%, #fff7c2 0 3px, transparent 5px),
-        radial-gradient(circle at 70% 65%, #ffe38b 0 3px, transparent 5px),
-        radial-gradient(circle at 48% 80%, #fff7c2 0 3px, transparent 5px);
-    filter: drop-shadow(0 0 7px #ffdc70);
-    animation: lightsBlink 1.5s infinite alternate;
-}
-
-@keyframes lightsBlink {
-    from { opacity: .5; }
-    to { opacity: 1; }
-}
-
-/* FARO NAVIDEÑO */
-
-.lighthouse {
-    position: absolute;
-    right: 10%;
-    bottom: 13%;
-    width: 115px;
-    height: 310px;
-    z-index: 2;
-}
-
-.lighthouse-body {
-    position: absolute;
-    bottom: 0;
-    left: 25px;
-    width: 65px;
-    height: 235px;
-    background: repeating-linear-gradient(
-        to bottom,
-        #f7f4e9 0 45px,
-        #b51e30 45px 90px
-    );
-    clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
-    border: 2px solid #fff;
-}
-
-.lighthouse-top {
-    position: absolute;
-    top: 22px;
-    left: 14px;
-    width: 88px;
-    height: 55px;
-    background: linear-gradient(#ffe9a6, #8d4c17);
-    border: 5px solid #d9a84e;
-    border-radius: 12px 12px 4px 4px;
-    box-shadow: 0 0 25px #ffcc62;
-    z-index: 3;
-}
-
-.lighthouse-roof {
-    position: absolute;
-    top: 0;
-    left: 8px;
-    width: 100px;
-    height: 32px;
-    background: #b51e30;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    z-index: 4;
-}
-
-.lighthouse-light {
-    position: absolute;
-    top: 40px;
-    left: 50%;
-    width: 500px;
-    height: 75px;
-    transform: translateY(-50%);
-    transform-origin: left center;
-    background: linear-gradient(90deg, #ffe8a8aa, #ffe8a833, transparent);
-    clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
-    animation: lighthouseSweep 5s ease-in-out infinite alternate;
-    z-index: 1;
-    pointer-events: none;
-}
-
-@keyframes lighthouseSweep {
-    from { transform: rotate(-18deg); opacity: .3; }
-    to { transform: rotate(18deg); opacity: .9; }
-}
-
-/* TRINEO */
-
-.sleigh {
-    position: absolute;
-    top: 18%;
-    left: -180px;
-    font-size: 55px;
-    z-index: 5;
-    white-space: nowrap;
-    animation: sleighRide 18s linear infinite;
-    filter: drop-shadow(0 0 12px #ffe6a0);
-}
-
-@keyframes sleighRide {
-    0% { left: -180px; transform: translateY(0); }
-    45% { transform: translateY(-25px); }
-    100% { left: 110%; transform: translateY(0); }
 }
 
 /* NIEVE */
-
 .snow {
-    position: absolute;
+    position: fixed;
     inset: 0;
+    z-index: 3;
     pointer-events: none;
-    z-index: 8;
+    overflow: hidden;
 }
 
 .flake {
     position: absolute;
-    top: -20px;
+    top: -30px;
     color: white;
     text-shadow: 0 0 8px white;
     animation: snowfall linear infinite;
-    user-select: none;
 }
 
 @keyframes snowfall {
@@ -322,17 +106,36 @@ body {
     }
 }
 
-/* PORTADA */
+/* DESTELLOS */
+.sparkle {
+    position: fixed;
+    z-index: 2;
+    color: #ffe8a6;
+    pointer-events: none;
+    animation: sparkle 2.5s ease-in-out infinite alternate;
+    text-shadow: 0 0 12px #ffe8a6;
+}
 
+@keyframes sparkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.35); }
+}
+
+/* PORTADA DE ENTRADA */
 .welcome {
     position: fixed;
     inset: 0;
     z-index: 10;
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 20px;
-    background: #02091855;
+    align-items: flex-end;
+    padding: 35px 18px 7vh;
+    background: linear-gradient(
+        to bottom,
+        transparent 45%,
+        #03112422 65%,
+        #03112499 100%
+    );
     transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
@@ -343,53 +146,46 @@ body {
 }
 
 .welcome-content {
-    width: min(650px, 95%);
+    width: min(560px, 94%);
+    padding: 20px 25px;
     text-align: center;
-    padding: 35px 25px;
-    background: linear-gradient(145deg, #07172bbd, #122e4b99);
-    border: 1px solid #f8d78399;
-    border-radius: 25px;
-    box-shadow: 0 0 50px #0009, inset 0 0 30px #fff1;
+    border: 1px solid #ffdf91aa;
+    border-radius: 22px;
+    background: #06172dbb;
     backdrop-filter: blur(8px);
-    animation: entrance 2s ease both;
+    box-shadow: 0 0 40px #0008, inset 0 0 20px #fff1;
+    animation: entrance 1.8s ease both;
 }
 
 @keyframes entrance {
-    from { opacity: 0; transform: translateY(35px) scale(.95); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.welcome-content .small {
-    color: #f9dc9a;
-    letter-spacing: 5px;
-    font-size: 13px;
-    text-transform: uppercase;
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .welcome h1 {
     color: var(--gold);
-    font-size: clamp(35px, 6vw, 64px);
+    font-size: clamp(32px, 6vw, 54px);
     font-weight: normal;
     font-style: italic;
-    line-height: 1.1;
-    text-shadow: 0 0 20px #ffc84c99;
-    margin: 18px 0;
+    margin: 4px 0 12px;
+    text-shadow: 0 0 22px #ffda75aa;
 }
 
 .welcome p {
-    color: #f2e9d5;
-    font-size: clamp(15px, 2vw, 19px);
-    line-height: 1.7;
+    color: #fff5df;
+    font-size: clamp(14px, 2.2vw, 18px);
+    line-height: 1.5;
+    margin: 8px 0;
 }
 
 .discover {
-    margin-top: 20px;
-    padding: 16px 32px;
-    border: 1px solid #fff0b0;
+    margin-top: 13px;
+    padding: 15px 30px;
+    border: 1px solid #fff2bd;
     border-radius: 50px;
-    background: linear-gradient(135deg, #fff0ad, #d99a35);
+    background: linear-gradient(135deg, #fff0b4, #d89a37);
     color: #38210a;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     letter-spacing: 1px;
     cursor: pointer;
@@ -403,15 +199,14 @@ body {
 }
 
 /* CONTENIDO FAMILIAR */
-
 .main-content {
     position: relative;
-    z-index: 4;
+    z-index: 5;
     min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 70px 18px;
+    justify-content: center;
+    padding: 55px 16px;
     opacity: 0;
     visibility: hidden;
     transform: translateY(25px);
@@ -425,38 +220,38 @@ body {
 }
 
 .family-card {
-    width: min(700px, 100%);
+    width: min(720px, 100%);
     padding: 30px;
     text-align: center;
-    border: 1px solid #ffda7588;
+    border: 1px solid #ffdf91aa;
     border-radius: 25px;
-    background: #06172bd9;
-    box-shadow: 0 0 50px #0009;
-    backdrop-filter: blur(8px);
+    background: #06172de8;
+    box-shadow: 0 0 45px #0009;
+    backdrop-filter: blur(9px);
 }
 
 .family-card h2 {
     color: var(--gold);
-    font-size: clamp(30px, 5vw, 45px);
+    font-size: clamp(30px, 5vw, 44px);
     font-weight: normal;
-    margin: 0 0 12px;
+    margin: 0 0 14px;
 }
 
-.family-card .message {
+.message {
+    color: #f7ebd8;
     font-size: 18px;
     line-height: 1.7;
-    color: #f6e9d2;
 }
 
 .family-photo {
     display: block;
-    width: min(450px, 100%);
-    max-height: 370px;
+    width: min(460px, 100%);
+    max-height: 380px;
     object-fit: cover;
     margin: 25px auto;
-    border: 4px solid #f6d58b;
+    border: 4px solid #f5d58b;
     border-radius: 18px;
-    box-shadow: 0 0 25px #f8d78355;
+    box-shadow: 0 0 28px #f8d78366;
 }
 
 .countdown {
@@ -468,7 +263,7 @@ body {
 }
 
 .time-box {
-    min-width: 75px;
+    min-width: 78px;
     padding: 13px 10px;
     border-radius: 12px;
     background: #ffffff12;
@@ -484,45 +279,53 @@ body {
 .time-box span {
     font-size: 11px;
     letter-spacing: 1px;
-    color: #eee;
 }
 
 .signature {
     color: var(--gold);
-    font-size: 32px;
+    font-size: 35px;
     font-style: italic;
-    margin-top: 20px;
+    margin-top: 25px;
+}
+
+/* CONTROL DE MÚSICA */
+.music-note {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+    display: none;
+    padding: 12px 16px;
+    border: 1px solid #ffdf91;
+    border-radius: 30px;
+    background: #06172ddd;
+    color: var(--gold);
+    cursor: pointer;
+}
+
+.music-note.show {
+    display: block;
 }
 
 @media (max-width: 650px) {
-    .tree {
-        left: -5%;
-        transform: scale(.72);
-        transform-origin: bottom left;
+    .scene img {
+        object-position: center;
     }
 
-    .lighthouse {
-        right: 3%;
-        transform: scale(.7);
-        transform-origin: bottom right;
-    }
-
-    .moon {
-        left: 45%;
-        width: 60px;
-        height: 60px;
+    .welcome {
+        padding-bottom: 5vh;
     }
 
     .welcome-content {
-        padding: 28px 18px;
+        padding: 17px;
     }
 
     .family-card {
-        padding: 23px 15px;
+        padding: 22px 15px;
     }
 
-    .sleigh {
-        font-size: 38px;
+    .message {
+        font-size: 16px;
     }
 }
 
@@ -530,7 +333,6 @@ body {
     *, *::before, *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
     }
 }
 </style>
@@ -538,59 +340,32 @@ body {
 
 <body>
 
-<!-- MÚSICA -->
 <audio id="christmasMusic" loop preload="auto">
     <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
 </audio>
 
-<!-- ESCENARIO COMPARTIDO -->
-<div class="scene" id="scene">
-    <div class="stars"></div>
-    <div class="moon"></div>
-    <div class="mountains"></div>
-
-    <!-- ÁRBOL BLANCO -->
-    <div class="tree">
-        <div class="tree-top">★</div>
-        <div class="branch b1"></div>
-        <div class="branch b2"></div>
-        <div class="branch b3"></div>
-        <div class="branch b4"></div>
-        <div class="branch b5"></div>
-        <div class="tree-lights"></div>
-        <div class="ornament o1"></div>
-        <div class="ornament o2"></div>
-        <div class="ornament o3"></div>
-        <div class="ornament o4"></div>
-        <div class="ornament o5"></div>
-        <div class="ornament o6"></div>
-        <div class="ornament o7"></div>
-        <div class="tree-trunk"></div>
-    </div>
-
-    <!-- FARO -->
-    <div class="lighthouse">
-        <div class="lighthouse-light"></div>
-        <div class="lighthouse-roof"></div>
-        <div class="lighthouse-top"></div>
-        <div class="lighthouse-body"></div>
-    </div>
-
-    <!-- TRINEO -->
-    <div class="sleigh">🦌 🦌 🛷</div>
-
-    <div class="ground"></div>
+<!-- IMAGEN COMPLETA DE LA PORTADA -->
+<div class="scene">
+    <img
+        src="a_magical_winter_night_christmas_scene_highly_det%20(2).png"
+        alt="Escenario mágico de Navidad con árbol blanco y faro"
+    >
 </div>
 
-<!-- NIEVE ANIMADA -->
+<div class="stars"></div>
 <div class="snow" id="snow"></div>
 
-<!-- PORTADA DE BIENVENIDA -->
+<!-- DESTELLOS -->
+<div class="sparkle" style="top:18%;left:15%">✦</div>
+<div class="sparkle" style="top:32%;left:78%;animation-delay:.8s">✧</div>
+<div class="sparkle" style="top:65%;left:48%;animation-delay:1.2s">✦</div>
+<div class="sparkle" style="top:12%;left:60%;animation-delay:1.6s">✧</div>
+
+<!-- PORTADA -->
 <section class="welcome" id="welcome">
     <div class="welcome-content">
-        <div class="small">Una noche especial · Un momento en familia</div>
 
-        <h1>A la espera<br>de Navidad</h1>
+        <h1>A la espera de Navidad</h1>
 
         <p>
             Hay momentos que esperamos todo el año...
@@ -600,11 +375,13 @@ body {
         <button class="discover" id="discover">
             DESCUBRIR LA MAGIA ✨
         </button>
+
     </div>
 </section>
 
-<!-- PÁGINA FAMILIAR -->
+<!-- CONTENIDO PRINCIPAL -->
 <main class="main-content" id="mainContent">
+
     <div class="family-card">
 
         <h2>La Navidad nos une</h2>
@@ -655,63 +432,81 @@ body {
     </div>
 </main>
 
+<button class="music-note" id="musicToggle">
+    ♫ Música
+</button>
+
 <script>
-/* NIEVE: CREACIÓN DE COPOS */
+/* NIEVE ANIMADA */
 const snow = document.getElementById("snow");
 
-for (let i = 0; i < 85; i++) {
+for (let i = 0; i < 100; i++) {
     const flake = document.createElement("span");
     flake.className = "flake";
     flake.textContent = "❄";
-
     flake.style.left = Math.random() * 100 + "%";
     flake.style.fontSize = (8 + Math.random() * 13) + "px";
-    flake.style.opacity = 0.3 + Math.random() * 0.7;
-    flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+    flake.style.opacity = .3 + Math.random() * .7;
+    flake.style.animationDuration = (7 + Math.random() * 13) + "s";
     flake.style.animationDelay = (-Math.random() * 15) + "s";
     flake.style.setProperty("--drift", (Math.random() * 140 - 70) + "px");
-
     snow.appendChild(flake);
 }
 
-/* BOTÓN: INICIAR MÚSICA Y DESCUBRIR LA PÁGINA */
-const discover = document.getElementById("discover");
+/* INICIO DE LA EXPERIENCIA */
+const music = document.getElementById("christmasMusic");
 const welcome = document.getElementById("welcome");
 const mainContent = document.getElementById("mainContent");
-const music = document.getElementById("christmasMusic");
+const musicToggle = document.getElementById("musicToggle");
 
-discover.addEventListener("click", async () => {
+document.getElementById("discover").addEventListener("click", async () => {
     try {
         await music.play();
     } catch (error) {
-        console.log("No se pudo iniciar la música:", error);
+        console.log("El navegador no permitió iniciar la música:", error);
     }
 
     welcome.classList.add("hidden");
 
     setTimeout(() => {
         mainContent.classList.add("visible");
-    }, 500);
+    }, 450);
+
+    musicToggle.classList.add("show");
 });
 
-/* CUENTA REGRESIVA AL 25 DE DICIEMBRE DE 2026 */
+/* CONTROL DE MÚSICA */
+musicToggle.addEventListener("click", async () => {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicToggle.textContent = "♫ Música";
+        } catch (error) {
+            console.log(error);
+        }
+    } else {
+        music.pause();
+        musicToggle.textContent = "♫ Reanudar";
+    }
+});
+
+/* CUENTA REGRESIVA */
 function updateCountdown() {
     const target = new Date(2026, 11, 25, 0, 0, 0).getTime();
-    const now = new Date().getTime();
+    const now = Date.now();
     const difference = target - now;
 
     if (difference <= 0) {
-        document.getElementById("days").textContent = "00";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
+        ["days", "hours", "minutes", "seconds"].forEach(id => {
+            document.getElementById(id).textContent = "00";
+        });
         return;
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference % 86400000) / 3600000);
+    const minutes = Math.floor((difference % 3600000) / 60000);
+    const seconds = Math.floor((difference % 60000) / 1000);
 
     document.getElementById("days").textContent = String(days).padStart(2, "0");
     document.getElementById("hours").textContent = String(hours).padStart(2, "0");
@@ -722,26 +517,14 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* EFECTO INTERACTIVO CON EL MOVIMIENTO DEL RATÓN */
-const scene = document.getElementById("scene");
+/* MOVIMIENTO DE PROFUNDIDAD CON EL RATÓN */
+document.addEventListener("mousemove", event => {
+    const x = (event.clientX / window.innerWidth - .5) * 5;
+    const y = (event.clientY / window.innerHeight - .5) * 5;
 
-document.addEventListener("mousemove", (event) => {
-    const x = (event.clientX / window.innerWidth - 0.5);
-    const y = (event.clientY / window.innerHeight - 0.5);
-
-    scene.style.backgroundPosition =
-        `${50 + x * 2}% ${50 + y * 2}%`;
+    const image = document.querySelector(".scene img");
+    image.style.transform = `scale(1.04) translate(${x}px, ${y}px)`;
 });
-
-/* MOVIMIENTO SUAVE AL TOCAR LA PANTALLA */
-document.addEventListener("touchmove", (event) => {
-    const touch = event.touches[0];
-    const x = touch.clientX / window.innerWidth;
-    const tree = document.querySelector(".tree");
-
-    tree.style.filter = `drop-shadow(0 0 ${12 + x * 12}px #fff9)`;
-}, { passive: true });
-
 </script>
 
 </body>
