@@ -14,9 +14,7 @@
     --verde: #087047;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
     min-height: 100%;
@@ -413,13 +411,8 @@ body {
         justify-content: flex-start;
     }
 
-    .titulo {
-        font-size: clamp(29px, 5.5vw, 40px);
-    }
-
-    .subtitulo {
-        font-size: 15px;
-    }
+    .titulo { font-size: clamp(29px, 5.5vw, 40px); }
+    .subtitulo { font-size: 15px; }
 
     .zona {
         gap: 18px;
@@ -436,22 +429,10 @@ body {
         height: 185px;
     }
 
-    .frase {
-        font-size: 16px;
-    }
-
-    .montanas {
-        height: 145px;
-        bottom: 45px;
-    }
-
-    .pinos {
-        height: 125px;
-    }
-
-    .suelo {
-        height: 45px;
-    }
+    .frase { font-size: 16px; }
+    .montanas { height: 145px; bottom: 45px; }
+    .pinos { height: 125px; }
+    .suelo { height: 45px; }
 }
 
 /* CELULARES */
@@ -494,13 +475,8 @@ body {
         padding: 10px 7px;
     }
 
-    .calendario h2 {
-        font-size: 16px;
-    }
-
-    .numero {
-        font-size: 64px;
-    }
+    .calendario h2 { font-size: 16px; }
+    .numero { font-size: 64px; }
 
     .foto {
         width: min(88vw, 330px);
@@ -514,9 +490,7 @@ body {
         line-height: 1.5;
     }
 
-    .firma {
-        font-size: 34px;
-    }
+    .firma { font-size: 34px; }
 
     .pie {
         font-size: 9px;
@@ -530,15 +504,8 @@ body {
         opacity: .75;
     }
 
-    .montanas {
-        height: 100px;
-        bottom: 30px;
-    }
-
-    .pinos {
-        height: 95px;
-        bottom: 15px;
-    }
+    .montanas { height: 100px; bottom: 30px; }
+    .pinos { height: 95px; bottom: 15px; }
 
     .pino {
         border-left-width: 23px;
@@ -569,29 +536,16 @@ body {
         height: 7px;
     }
 
-    .suelo {
-        height: 30px;
-    }
-
-    .trineo {
-        width: 155px;
-    }
+    .suelo { height: 30px; }
+    .trineo { width: 155px; }
 }
 
 /* PANTALLAS PEQUEÑAS */
 
 @media (max-width: 360px) {
-    .titulo {
-        font-size: 25px;
-    }
-
-    .foto {
-        height: 185px;
-    }
-
-    .frase {
-        font-size: 13px;
-    }
+    .titulo { font-size: 25px; }
+    .foto { height: 185px; }
+    .frase { font-size: 13px; }
 }
 
 /* LAPTOPS CON POCA ALTURA */
@@ -607,17 +561,9 @@ body {
         margin-bottom: 8px;
     }
 
-    .titulo {
-        font-size: clamp(27px, 3.4vw, 39px);
-    }
-
-    .subtitulo {
-        margin-top: 6px;
-    }
-
-    .zona {
-        margin-top: 15px;
-    }
+    .titulo { font-size: clamp(27px, 3.4vw, 39px); }
+    .subtitulo { margin-top: 6px; }
+    .zona { margin-top: 15px; }
 
     .calendario {
         width: 150px;
@@ -625,9 +571,7 @@ body {
         padding: 8px;
     }
 
-    .numero {
-        font-size: 61px;
-    }
+    .numero { font-size: 61px; }
 
     .foto {
         width: 275px;
@@ -640,13 +584,8 @@ body {
         font-size: 14px;
     }
 
-    .firma {
-        font-size: 32px;
-    }
-
-    .pie {
-        margin-top: 7px;
-    }
+    .firma { font-size: 32px; }
+    .pie { margin-top: 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -660,7 +599,7 @@ body {
 
 <body>
 
-<!-- AUDIO OCULTO: SIN BOTÓN NI CONTROLES -->
+<!-- MUSICA NAVIDEÑA: SIN BOTONES NI CONTROLES -->
 <audio id="musicaNavidad" autoplay loop preload="auto">
     <source src="https://44672843-prog.github.io/NAVIDAD---SARAVIAS/nra-lab-christmas-640867.mp3" type="audio/mpeg">
     Tu navegador no admite audio.
@@ -771,18 +710,35 @@ body {
 
 <script>
 
-/* REPRODUCCIÓN AUTOMÁTICA SIN BOTÓN */
+/* MUSICA: INTENTO AUTOMATICO Y PRIMERA INTERACCION */
 
 const musica = document.getElementById("musicaNavidad");
 
-function intentarReproducir() {
-    musica.play().catch(function(error) {
-        console.log("El navegador ha bloqueado la reproducción automática:", error);
-    });
+musica.volume = 1;
+
+let musicaIniciada = false;
+
+function iniciarMusica() {
+    if (musicaIniciada) return;
+
+    musica.play()
+        .then(function() {
+            musicaIniciada = true;
+            console.log("Música navideña reproduciéndose correctamente");
+        })
+        .catch(function(error) {
+            console.log("Chrome espera la interacción del visitante:", error);
+        });
 }
 
-document.addEventListener("DOMContentLoaded", intentarReproducir);
-window.addEventListener("load", intentarReproducir);
+// Intentar al cargar la página
+window.addEventListener("load", iniciarMusica);
+
+// Si Chrome bloquea el audio, iniciar al primer clic
+document.addEventListener("click", iniciarMusica, { once: true });
+
+// Compatibilidad con pantallas táctiles
+document.addEventListener("touchstart", iniciarMusica, { once: true, passive: true });
 
 /* CUENTA REGRESIVA */
 
