@@ -791,10 +791,15 @@ body {
     <div class="reproductor">
         <button class="boton-musica" id="botonMusica" type="button" onclick="controlarMusica()">
             <span class="icono-musica">♫</span>
-            <span id="textoBoton">ESCUCHAR MÚSICA NAVIDEÑA</span>
+            <span id="textoBoton">ACTIVAR MÚSICA</span>
         </button>
 
-        <audio id="musicaNavidad" loop preload="auto">
+        <audio
+            id="musicaNavidad"
+            autoplay
+            loop
+            preload="auto"
+            playsinline>
             <source src="https://44672843-prog.github.io/NAVIDAD---SARAVIAS/nra-lab-christmas-640867.mp3" type="audio/mpeg">
             Tu navegador no admite audio.
         </audio>
@@ -836,43 +841,48 @@ body {
 
 const musica = document.getElementById("musicaNavidad");
 const textoBoton = document.getElementById("textoBoton");
-const botonMusica = document.getElementById("botonMusica");
+
+function actualizarBoton() {
+    textoBoton.textContent = musica.paused
+        ? "ACTIVAR MÚSICA"
+        : "PAUSAR MÚSICA";
+}
 
 function controlarMusica() {
 
     if (musica.paused) {
 
-        textoBoton.textContent = "CARGANDO MÚSICA...";
-
         musica.play()
-            .then(() => {
-                textoBoton.textContent = "PAUSAR MÚSICA";
-            })
+            .then(actualizarBoton)
             .catch((error) => {
-                console.error("Error al reproducir:", error);
-                textoBoton.textContent = "VOLVER A INTENTAR";
-                alert("No se pudo reproducir la música. Comprueba tu conexión a Internet e inténtalo nuevamente.");
+                console.log("No se pudo iniciar la música:", error);
+                textoBoton.textContent = "INTENTAR DE NUEVO";
             });
 
     } else {
 
         musica.pause();
-        textoBoton.textContent = "ESCUCHAR MÚSICA NAVIDEÑA";
+        actualizarBoton();
 
     }
 }
 
-/* ACTUALIZAR TEXTO SI LA MÚSICA TERMINA O SE PAUSA */
+/* INTENTO DE REPRODUCCIÓN AUTOMÁTICA */
 
-musica.addEventListener("pause", () => {
-    if (!musica.ended) {
-        textoBoton.textContent = "ESCUCHAR MÚSICA NAVIDEÑA";
-    }
+window.addEventListener("load", () => {
+
+    musica.play()
+        .then(() => {
+            actualizarBoton();
+        })
+        .catch(() => {
+            textoBoton.textContent = "ACTIVAR MÚSICA";
+        });
+
 });
 
-musica.addEventListener("playing", () => {
-    textoBoton.textContent = "PAUSAR MÚSICA";
-});
+musica.addEventListener("play", actualizarBoton);
+musica.addEventListener("pause", actualizarBoton);
 
 
 /* CUENTA REGRESIVA */
