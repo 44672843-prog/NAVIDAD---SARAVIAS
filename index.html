@@ -789,13 +789,13 @@ body {
 
     <!-- REPRODUCTOR DE MÚSICA -->
     <div class="reproductor">
-        <button class="boton-musica" id="botonMusica" onclick="controlarMusica()">
+        <button class="boton-musica" id="botonMusica" type="button" onclick="controlarMusica()">
             <span class="icono-musica">♫</span>
             <span id="textoBoton">ESCUCHAR MÚSICA NAVIDEÑA</span>
         </button>
 
-        <audio id="musicaNavidad" loop preload="metadata">
-            <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
+        <audio id="musicaNavidad" loop preload="auto">
+            <source src="https://44672843-prog.github.io/NAVIDAD---SARAVIAS/nra-lab-christmas-640867.mp3" type="audio/mpeg">
             Tu navegador no admite audio.
         </audio>
     </div>
@@ -834,24 +834,46 @@ body {
 
 /* CONTROL DE MÚSICA NAVIDEÑA */
 
+const musica = document.getElementById("musicaNavidad");
+const textoBoton = document.getElementById("textoBoton");
+const botonMusica = document.getElementById("botonMusica");
+
 function controlarMusica() {
-    const musica = document.getElementById("musicaNavidad");
-    const texto = document.getElementById("textoBoton");
-    const boton = document.getElementById("botonMusica");
 
     if (musica.paused) {
-        musica.play().then(() => {
-            texto.textContent = "PAUSAR MÚSICA";
-            boton.querySelector(".icono-musica").textContent = "♫";
-        }).catch(() => {
-            texto.textContent = "INTENTAR DE NUEVO";
-            alert("No se pudo reproducir la música. Comprueba que el archivo MP3 esté en la misma carpeta que index.html.");
-        });
+
+        textoBoton.textContent = "CARGANDO MÚSICA...";
+
+        musica.play()
+            .then(() => {
+                textoBoton.textContent = "PAUSAR MÚSICA";
+            })
+            .catch((error) => {
+                console.error("Error al reproducir:", error);
+                textoBoton.textContent = "VOLVER A INTENTAR";
+                alert("No se pudo reproducir la música. Comprueba tu conexión a Internet e inténtalo nuevamente.");
+            });
+
     } else {
+
         musica.pause();
-        texto.textContent = "ESCUCHAR MÚSICA NAVIDEÑA";
+        textoBoton.textContent = "ESCUCHAR MÚSICA NAVIDEÑA";
+
     }
 }
+
+/* ACTUALIZAR TEXTO SI LA MÚSICA TERMINA O SE PAUSA */
+
+musica.addEventListener("pause", () => {
+    if (!musica.ended) {
+        textoBoton.textContent = "ESCUCHAR MÚSICA NAVIDEÑA";
+    }
+});
+
+musica.addEventListener("playing", () => {
+    textoBoton.textContent = "PAUSAR MÚSICA";
+});
+
 
 /* CUENTA REGRESIVA */
 
