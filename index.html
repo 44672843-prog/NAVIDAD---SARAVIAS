@@ -28,7 +28,7 @@ body {
     overflow-x: hidden;
 }
 
-/* IMAGEN DE PORTADA */
+/* PORTADA NAVIDEÑA */
 
 .scene {
     position: fixed;
@@ -126,7 +126,7 @@ body {
     }
 }
 
-/* PORTADA */
+/* CAPA DE PORTADA */
 
 .welcome {
     position: fixed;
@@ -141,7 +141,7 @@ body {
     visibility: hidden;
 }
 
-/* BOTÓN INVISIBLE SOBRE EL BOTÓN DE LA IMAGEN */
+/* ÚNICO BOTÓN VISIBLE */
 
 .discover {
     position: absolute;
@@ -150,21 +150,27 @@ body {
     transform: translate(-50%, -50%);
     width: 230px;
     height: 55px;
-    padding: 0;
-    border: none;
+    border: 2px solid #ffe6a3;
     border-radius: 50px;
-    background: transparent;
-    color: transparent;
-    font-size: 0;
+    background: linear-gradient(135deg, #fff0b4, #d89a37);
+    color: #38210a;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
     cursor: pointer;
-    box-shadow: none;
+    box-shadow: 0 0 25px #ffda75aa;
     pointer-events: auto;
-    animation: none;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.discover::after {
+    content: "DESCUBRE LA MAGIA ✨";
 }
 
 .discover:hover {
-    transform: translate(-50%, -50%);
-    box-shadow: none;
+    transform: translate(-50%, -50%) scale(1.06);
+    box-shadow: 0 0 40px #ffda75;
 }
 
 /* CONTENIDO FAMILIAR */
@@ -258,7 +264,7 @@ body {
     margin-top: 25px;
 }
 
-/* CONTROL DE MÚSICA */
+/* MÚSICA */
 
 .music-note {
     position: fixed;
@@ -278,7 +284,7 @@ body {
     display: block;
 }
 
-/* CELULARES */
+/* RESPONSIVE */
 
 @media (max-width: 650px) {
     .scene img {
@@ -287,8 +293,9 @@ body {
 
     .discover {
         top: 82%;
-        width: 190px;
-        height: 48px;
+        width: 200px;
+        height: 50px;
+        font-size: 12px;
     }
 
     .family-card {
@@ -311,13 +318,13 @@ body {
 
 <body>
 
-<!-- MÚSICA -->
+<!-- MÚSICA NAVIDEÑA -->
 
 <audio id="christmasMusic" loop preload="auto">
     <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
 </audio>
 
-<!-- IMAGEN ORIGINAL DE PORTADA -->
+<!-- IMAGEN DE PORTADA -->
 
 <div class="scene">
     <img
@@ -337,20 +344,20 @@ body {
 <div class="sparkle" style="top:12%;left:60%;animation-delay:1.6s">✧</div>
 <div class="sparkle" style="top:75%;left:85%;animation-delay:.5s">✦</div>
 
-<!-- PORTADA: BOTÓN INVISIBLE SOBRE EL BOTÓN DIBUJADO -->
+<!-- PORTADA CON UN SOLO BOTÓN -->
 
 <section class="welcome" id="welcome">
 
     <button
         class="discover"
         id="discover"
-        aria-label="Descubrir la magia"
-        title="Descubrir la magia">
+        aria-label="Descubre la magia"
+        title="Descubre la magia">
     </button>
 
 </section>
 
-<!-- CONTENIDO PRINCIPAL -->
+<!-- PÁGINA PRINCIPAL -->
 
 <main class="main-content" id="mainContent">
 
@@ -407,7 +414,7 @@ body {
 
 </main>
 
-<!-- BOTÓN PARA CONTROLAR LA MÚSICA -->
+<!-- CONTROL DE MÚSICA -->
 
 <button class="music-note" id="musicToggle">
     ♫ Música
@@ -415,7 +422,7 @@ body {
 
 <script>
 
-/* NIEVE ANIMADA */
+/* NIEVE */
 
 const snow = document.getElementById("snow");
 
@@ -440,7 +447,7 @@ for (let i = 0; i < 100; i++) {
     snow.appendChild(flake);
 }
 
-/* INICIAR EXPERIENCIA NAVIDEÑA */
+/* INICIO DE LA EXPERIENCIA */
 
 const music = document.getElementById("christmasMusic");
 const welcome = document.getElementById("welcome");
@@ -487,7 +494,7 @@ musicToggle.addEventListener("click", async () => {
 
 });
 
-/* CUENTA REGRESIVA AL 25 DE DICIEMBRE DE 2026 */
+/* CUENTA REGRESIVA */
 
 function updateCountdown() {
 
@@ -525,7 +532,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* MOVIMIENTO SUAVE DE LA PORTADA */
+/* MOVIMIENTO SUAVE DE LA IMAGEN */
 
 document.addEventListener("mousemove", event => {
 
