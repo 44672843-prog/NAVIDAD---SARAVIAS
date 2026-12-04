@@ -28,34 +28,61 @@ body {
     overflow-x: hidden;
 }
 
-/* PORTADA NAVIDEÑA */
+/* PORTADA */
 
-.scene {
+.cover {
     position: fixed;
     inset: 0;
-    z-index: 0;
-    overflow: hidden;
+    z-index: 10;
     background: #06172d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
-.scene img {
+.cover.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.cover-art {
+    position: relative;
+    width: min(100vw, 177.62vh);
+    height: min(100vh, 56.3vw);
+    aspect-ratio: 1000 / 563;
+}
+
+.cover-art img {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    transform: scale(1);
-    transition: transform .3s ease;
+    object-fit: contain;
 }
 
-.scene::after {
-    content: "";
+/* ÁREA CLICABLE SOBRE EL BOTÓN ORIGINAL DE LA IMAGEN */
+
+.discover {
     position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(to bottom, #02081715, transparent 45%, #02081722),
-        radial-gradient(ellipse at center, transparent 55%, #02081735);
-    pointer-events: none;
+    left: 67.2%;
+    top: 69.3%;
+    width: 24%;
+    height: 9%;
+    transform: translate(-50%, -50%);
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 50px;
+    background: transparent;
+    cursor: pointer;
+    z-index: 5;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.discover:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
 /* ESTRELLAS */
@@ -124,53 +151,6 @@ body {
         opacity: 1;
         transform: scale(1.35);
     }
-}
-
-/* CAPA DE PORTADA */
-
-.welcome {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    pointer-events: none;
-    transition: opacity 1.5s ease, visibility 1.5s ease;
-}
-
-.welcome.hidden {
-    opacity: 0;
-    visibility: hidden;
-}
-
-/* ÚNICO BOTÓN VISIBLE */
-
-.discover {
-    position: absolute;
-    left: 50%;
-    top: 82%;
-    transform: translate(-50%, -50%);
-    width: 230px;
-    height: 55px;
-    border: 2px solid #ffe6a3;
-    border-radius: 50px;
-    background: linear-gradient(135deg, #fff0b4, #d89a37);
-    color: #38210a;
-    font-family: Georgia, serif;
-    font-size: 14px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: 0 0 25px #ffda75aa;
-    pointer-events: auto;
-    transition: transform .3s, box-shadow .3s;
-}
-
-.discover::after {
-    content: "DESCUBRE LA MAGIA ✨";
-}
-
-.discover:hover {
-    transform: translate(-50%, -50%) scale(1.06);
-    box-shadow: 0 0 40px #ffda75;
 }
 
 /* CONTENIDO FAMILIAR */
@@ -264,7 +244,7 @@ body {
     margin-top: 25px;
 }
 
-/* MÚSICA */
+/* CONTROL DE MÚSICA */
 
 .music-note {
     position: fixed;
@@ -284,26 +264,23 @@ body {
     display: block;
 }
 
-/* RESPONSIVE */
+/* CELULARES */
 
 @media (max-width: 650px) {
-    .scene img {
-        object-position: center;
-    }
-
-    .discover {
-        top: 82%;
-        width: 200px;
-        height: 50px;
-        font-size: 12px;
-    }
-
     .family-card {
         padding: 22px 15px;
     }
 
     .message {
         font-size: 16px;
+    }
+
+    .time-box {
+        min-width: 68px;
+    }
+
+    .time-box strong {
+        font-size: 24px;
     }
 }
 
@@ -318,25 +295,38 @@ body {
 
 <body>
 
-<!-- MÚSICA NAVIDEÑA -->
+<!-- MÚSICA -->
 
 <audio id="christmasMusic" loop preload="auto">
     <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
 </audio>
 
-<!-- IMAGEN DE PORTADA -->
+<!-- PORTADA ORIGINAL CON BOTÓN CLICABLE -->
 
-<div class="scene">
-    <img
-        src="a_magical_winter_night_christmas_scene_highly_det%20(2).png"
-        alt="A la espera de Navidad"
-    >
-</div>
+<section class="cover" id="cover">
+
+    <div class="cover-art">
+
+        <img
+            src="a_magical_winter_night_christmas_scene_highly_det%20(2).png"
+            alt="A la espera de Navidad"
+        >
+
+        <button
+            class="discover"
+            id="discover"
+            aria-label="Descubrir la magia"
+            title="Descubrir la magia">
+        </button>
+
+    </div>
+
+</section>
+
+<!-- EFECTOS NAVIDEÑOS -->
 
 <div class="stars"></div>
 <div class="snow" id="snow"></div>
-
-<!-- DESTELLOS -->
 
 <div class="sparkle" style="top:18%;left:15%">✦</div>
 <div class="sparkle" style="top:32%;left:78%;animation-delay:.8s">✧</div>
@@ -344,20 +334,7 @@ body {
 <div class="sparkle" style="top:12%;left:60%;animation-delay:1.6s">✧</div>
 <div class="sparkle" style="top:75%;left:85%;animation-delay:.5s">✦</div>
 
-<!-- PORTADA CON UN SOLO BOTÓN -->
-
-<section class="welcome" id="welcome">
-
-    <button
-        class="discover"
-        id="discover"
-        aria-label="Descubre la magia"
-        title="Descubre la magia">
-    </button>
-
-</section>
-
-<!-- PÁGINA PRINCIPAL -->
+<!-- CONTENIDO PRINCIPAL -->
 
 <main class="main-content" id="mainContent">
 
@@ -422,7 +399,7 @@ body {
 
 <script>
 
-/* NIEVE */
+/* NIEVE ANIMADA */
 
 const snow = document.getElementById("snow");
 
@@ -447,10 +424,10 @@ for (let i = 0; i < 100; i++) {
     snow.appendChild(flake);
 }
 
-/* INICIO DE LA EXPERIENCIA */
+/* INICIAR EXPERIENCIA NAVIDEÑA */
 
 const music = document.getElementById("christmasMusic");
-const welcome = document.getElementById("welcome");
+const cover = document.getElementById("cover");
 const mainContent = document.getElementById("mainContent");
 const musicToggle = document.getElementById("musicToggle");
 
@@ -462,7 +439,7 @@ document.getElementById("discover").addEventListener("click", async () => {
         console.log("No se pudo iniciar la música:", error);
     }
 
-    welcome.classList.add("hidden");
+    cover.classList.add("hidden");
 
     setTimeout(() => {
         mainContent.classList.add("visible");
@@ -494,7 +471,7 @@ musicToggle.addEventListener("click", async () => {
 
 });
 
-/* CUENTA REGRESIVA */
+/* CUENTA REGRESIVA AL 25 DE DICIEMBRE DE 2026 */
 
 function updateCountdown() {
 
@@ -531,20 +508,6 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-
-/* MOVIMIENTO SUAVE DE LA IMAGEN */
-
-document.addEventListener("mousemove", event => {
-
-    const x = (event.clientX / window.innerWidth - .5) * 5;
-    const y = (event.clientY / window.innerHeight - .5) * 5;
-
-    const image = document.querySelector(".scene img");
-
-    image.style.transform =
-        `scale(1.04) translate(${x}px, ${y}px)`;
-
-});
 
 </script>
 
