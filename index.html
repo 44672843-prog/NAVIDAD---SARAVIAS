@@ -4,45 +4,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06172d">
 <title>A la espera de Navidad | Los Saravias</title>
 
 <style>
 :root {
-    --dorado: #ffdf83;
     --azul: #06172d;
-    --rojo: #c5162e;
-    --verde: #087047;
+    --azul2: #102f50;
+    --dorado: #ffdf83;
+    --blanco: #f7f4ec;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html, body {
-    margin: 0;
-    min-height: 100%;
-    width: 100%;
-}
+html { scroll-behavior: smooth; }
 
 body {
+    margin: 0;
     min-height: 100vh;
     overflow-x: hidden;
     font-family: Georgia, 'Times New Roman', serif;
     color: white;
-    background: linear-gradient(180deg, #020b1b 0%, #08264a 55%, #16416a 100%);
+    background: var(--azul);
 }
 
-/* CIELO Y ESTRELLAS */
+/* ESCENARIO COMPARTIDO */
 
-.cielo {
+.escenario {
     position: fixed;
     inset: 0;
-    overflow: hidden;
-    pointer-events: none;
     z-index: 0;
+    overflow: hidden;
     background:
-        radial-gradient(circle at 50% 18%, rgba(51,105,160,.28), transparent 38%),
-        linear-gradient(180deg, #020817, #08284c 72%, #17436a);
+        radial-gradient(ellipse at 50% 35%, rgba(44,105,155,.42), transparent 48%),
+        linear-gradient(180deg, #020817 0%, #092744 65%, #173d5b 100%);
 }
 
 .estrellas {
@@ -54,11 +49,9 @@ body {
         radial-gradient(1px 1px at 45% 12%, white 50%, transparent 100%),
         radial-gradient(2px 2px at 70% 25%, white 50%, transparent 100%),
         radial-gradient(2px 2px at 88% 14%, #fff1bb 50%, transparent 100%),
-        radial-gradient(1px 1px at 60% 42%, white 50%, transparent 100%),
-        radial-gradient(2px 2px at 35% 55%, white 50%, transparent 100%),
-        radial-gradient(1px 1px at 80% 50%, white 50%, transparent 100%);
-    background-size: 350px 250px;
-    animation: brillar 4s infinite alternate;
+        radial-gradient(2px 2px at 60% 42%, white 50%, transparent 100%);
+    background-size: 300px 240px;
+    animation: brillar 4s ease-in-out infinite alternate;
 }
 
 @keyframes brillar {
@@ -69,20 +62,163 @@ body {
 .luna {
     position: absolute;
     top: 9%;
-    right: 15%;
+    right: 14%;
     width: 75px;
     height: 75px;
     border-radius: 50%;
-    background: #fff5cc;
-    box-shadow: 0 0 25px #ffe9a6, 0 0 65px rgba(255,226,150,.55);
+    background: #fff5d6;
+    box-shadow: 0 0 25px #ffe9a6, 0 0 75px rgba(255,226,150,.45);
 }
 
-/* NIEVE */
+.montana {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 34%;
+    background:
+        linear-gradient(145deg, transparent 35%, #dceaf4 35.5%, #173b5b 36%) 0 0 / 50% 100% no-repeat,
+        linear-gradient(220deg, transparent 35%, #eaf3fa 35.5%, #102f4e 36%) 40% 0 / 60% 100% no-repeat;
+    opacity: .8;
+}
+
+.suelo {
+    position: absolute;
+    bottom: -35px;
+    width: 100%;
+    height: 95px;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(#f5fbff, #b9d5e9);
+}
+
+/* PINOS DEL PAISAJE */
+
+.pino {
+    position: absolute;
+    bottom: 55px;
+    width: 0;
+    height: 0;
+    border-left: 65px solid transparent;
+    border-right: 65px solid transparent;
+    border-bottom: 180px solid #064232;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,.35));
+}
+
+.pino::before {
+    content: "";
+    position: absolute;
+    left: -48px;
+    top: 48px;
+    border-left: 48px solid transparent;
+    border-right: 48px solid transparent;
+    border-bottom: 130px solid #075641;
+}
+
+.pino::after {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 175px;
+    width: 14px;
+    height: 28px;
+    background: #553a27;
+}
+
+.pino.p1 { left: 4%; transform: scale(.75); }
+.pino.p2 { left: 22%; transform: scale(.48); }
+.pino.p3 { right: 5%; transform: scale(.9); }
+.pino.p4 { right: 25%; transform: scale(.55); }
+
+/* ÁRBOL PRINCIPAL */
+
+.arbol-central {
+    position: absolute;
+    bottom: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 270px;
+    height: 390px;
+    z-index: 2;
+    filter: drop-shadow(0 0 18px rgba(255,211,105,.18));
+}
+
+.copa {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-bottom: 215px solid #07523d;
+}
+
+.copa.c1 { top: 45px; transform: translateX(-50%) scale(.68); }
+.copa.c2 { top: 105px; transform: translateX(-50%) scale(.85); }
+.copa.c3 { top: 175px; transform: translateX(-50%) scale(1); }
+
+.copa::after {
+    content: "";
+    position: absolute;
+    left: -115px;
+    top: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-bottom: 215px solid rgba(20,105,67,.5);
+}
+
+.tronco {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 34px;
+    height: 60px;
+    transform: translateX(-50%);
+    background: #583b25;
+}
+
+.estrella-arbol {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    color: #ffe49a;
+    font-size: 39px;
+    text-shadow: 0 0 12px #ffdb73, 0 0 32px #ffc94b;
+    animation: estrella 2s infinite alternate;
+}
+
+@keyframes estrella {
+    from { text-shadow: 0 0 10px #ffdf83; transform: translateX(-50%) scale(.95); }
+    to { text-shadow: 0 0 28px #fff1ad, 0 0 55px #ffce55; transform: translateX(-50%) scale(1.12); }
+}
+
+.decoracion {
+    position: absolute;
+    z-index: 5;
+    color: #ffdf83;
+    font-size: 17px;
+    letter-spacing: 18px;
+    white-space: nowrap;
+    text-shadow: 0 0 10px #ffdf83, 0 0 20px #ffbd48;
+    animation: luces 1.8s infinite alternate;
+}
+
+.d1 { top: 130px; left: 50%; transform: translateX(-50%); }
+.d2 { top: 205px; left: 50%; transform: translateX(-50%); }
+.d3 { top: 275px; left: 50%; transform: translateX(-50%); }
+
+@keyframes luces {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+/* NIEVE EN PROFUNDIDAD */
 
 .nieve {
     position: fixed;
-    inset: -20px 0 0;
-    z-index: 5;
+    inset: -30px 0 0;
+    z-index: 8;
     pointer-events: none;
     background-image:
         radial-gradient(3px 3px at 20px 30px, white 50%, transparent 60%),
@@ -90,116 +226,48 @@ body {
         radial-gradient(3px 3px at 150px 70px, white 50%, transparent 60%),
         radial-gradient(2px 2px at 220px 140px, white 50%, transparent 60%);
     background-size: 250px 200px;
-    animation: caerNieve 9s linear infinite;
+    animation: nevar 9s linear infinite;
 }
 
-@keyframes caerNieve {
-    from { transform: translateY(-100px); }
-    to { transform: translateY(300px); }
+.nieve-delante {
+    z-index: 15;
+    opacity: .7;
+    background-size: 180px 170px;
+    animation-duration: 6s;
 }
 
-/* MONTAÑAS */
+@keyframes nevar {
+    from { transform: translateY(-120px); }
+    to { transform: translateY(320px); }
+}
 
-.montanas {
-    position: fixed;
-    bottom: 65px;
-    left: 0;
-    width: 100%;
-    height: 190px;
-    z-index: 1;
+/* BRILLOS */
+
+.particulas {
+    position: absolute;
+    inset: 0;
     pointer-events: none;
-    background:
-        linear-gradient(140deg, transparent 35%, #d8e8f5 35.5%, #193b5d 36%) 0 0 / 45% 100% no-repeat,
-        linear-gradient(220deg, transparent 35%, #e6f2fa 35.5%, #102e4e 36%) 20% 0 / 55% 100% no-repeat,
-        linear-gradient(145deg, transparent 35%, #d8e8f5 35.5%, #153654 36%) 65% 0 / 45% 100% no-repeat;
-    opacity: .8;
+    background-image:
+        radial-gradient(2px 2px at 20% 40%, #ffe6a0 50%, transparent 100%),
+        radial-gradient(2px 2px at 75% 60%, #fff 50%, transparent 100%),
+        radial-gradient(3px 3px at 55% 25%, #ffe6a0 50%, transparent 100%);
+    background-size: 330px 280px;
+    animation: brillar 3s infinite alternate;
 }
 
-/* ARBOLES */
-
-.arbol {
-    position: absolute;
-    bottom: 0;
-    width: 0;
-    height: 0;
-    border-left: 65px solid transparent;
-    border-right: 65px solid transparent;
-    border-bottom: 180px solid #063b31;
-    filter: drop-shadow(0 0 9px rgba(0,0,0,.35));
-}
-
-.arbol:before {
-    content: "";
-    position: absolute;
-    left: -48px;
-    top: 48px;
-    width: 0;
-    height: 0;
-    border-left: 48px solid transparent;
-    border-right: 48px solid transparent;
-    border-bottom: 130px solid #07523d;
-}
-
-.arbol:after {
-    content: "";
-    position: absolute;
-    left: -7px;
-    top: 170px;
-    width: 14px;
-    height: 30px;
-    background: #54351f;
-}
-
-.arbol.uno { left: 5%; transform: scale(.85); }
-.arbol.dos { left: 22%; transform: scale(.55); }
-.arbol.tres { right: 8%; transform: scale(1.05); }
-.arbol.cuatro { right: 27%; transform: scale(.65); }
-
-/* LUCES DEL ARBOL */
-
-.luces {
-    position: absolute;
-    bottom: 75px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #ffe68c;
-    font-size: 19px;
-    letter-spacing: 12px;
-    text-shadow: 0 0 8px #ffdf83, 0 0 20px #ffdf83;
-    animation: luces 1.5s infinite alternate;
-}
-
-@keyframes luces {
-    from { opacity: .55; }
-    to { opacity: 1; }
-}
-
-/* SUELO */
-
-.suelo {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    height: 85px;
-    z-index: 2;
-    background: linear-gradient(#eaf5ff, #b8d6eb);
-    border-radius: 50% 50% 0 0 / 18% 18% 0 0;
-}
-
-/* PORTADA DE ENTRADA */
+/* PORTADA */
 
 .bienvenida {
     position: fixed;
     inset: 0;
     z-index: 20;
     display: flex;
-    align-items: center;
     justify-content: center;
-    text-align: center;
+    align-items: center;
     padding: 25px;
-    overflow: hidden;
-    background: linear-gradient(180deg, rgba(1,9,24,.25), rgba(2,15,34,.48));
-    transition: opacity 1.2s ease, visibility 1.2s ease;
+    text-align: center;
+    background: radial-gradient(ellipse at center, rgba(3,18,37,.32), rgba(1,8,20,.68));
+    transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
 .bienvenida.ocultar {
@@ -208,58 +276,88 @@ body {
     pointer-events: none;
 }
 
-.portada-contenido {
+.marco-portada {
     position: relative;
-    z-index: 4;
     width: min(650px, 100%);
-    padding: 35px 20px;
+    padding: 48px 24px;
+    border: 1px solid rgba(255,223,131,.42);
+    border-radius: 25px;
+    background: linear-gradient(145deg, rgba(5,24,47,.73), rgba(5,19,38,.43));
+    box-shadow:
+        0 0 35px rgba(255,216,130,.13),
+        inset 0 0 35px rgba(255,255,255,.025);
+    backdrop-filter: blur(3px);
     animation: aparecer 2s ease;
 }
 
+.marco-portada::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(255,223,131,.18);
+    border-radius: 18px;
+    pointer-events: none;
+}
+
 @keyframes aparecer {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.portada-contenido .estrella {
+.portada-etiqueta {
     color: var(--dorado);
-    font-size: 30px;
-    text-shadow: 0 0 18px #ffdf83;
+    letter-spacing: 6px;
+    font-size: 13px;
+    text-transform: uppercase;
 }
 
-.portada-contenido h1 {
-    margin: 15px 0;
+.marco-portada h1 {
+    margin: 22px 0 14px;
     color: var(--dorado);
-    font-size: clamp(34px, 7vw, 64px);
-    line-height: 1.12;
-    text-shadow: 0 0 15px rgba(255,211,110,.65), 2px 3px 5px #000;
+    font-size: clamp(36px, 7vw, 65px);
+    line-height: 1.08;
+    text-shadow: 0 0 20px rgba(255,215,120,.45), 2px 3px 6px #000;
 }
 
-.portada-contenido p {
-    font-size: clamp(17px, 3vw, 23px);
-    line-height: 1.6;
-    color: #fff;
+.linea-dorada {
+    width: 90px;
+    height: 2px;
+    margin: 20px auto;
+    background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+    box-shadow: 0 0 10px var(--dorado);
+}
+
+.marco-portada p {
+    color: #f4f2eb;
+    font-size: clamp(16px, 2.8vw, 21px);
+    line-height: 1.65;
     text-shadow: 1px 2px 5px #000;
 }
 
 .boton-entrada {
-    margin-top: 20px;
+    margin-top: 22px;
     padding: 16px 30px;
-    border: 2px solid var(--dorado);
+    border: 1px solid #fff0b4;
     border-radius: 40px;
-    color: #18243a;
-    background: linear-gradient(135deg, #fff0b4, #e8b94e);
+    color: #1a2940;
+    background: linear-gradient(135deg, #fff0b4, #d9aa4d);
+    font-size: 14px;
     font-weight: bold;
-    font-size: 16px;
-    letter-spacing: 1px;
+    letter-spacing: 1.4px;
     cursor: pointer;
-    box-shadow: 0 0 22px rgba(255,218,125,.45);
+    box-shadow: 0 0 22px rgba(255,218,125,.35);
     transition: transform .3s, box-shadow .3s;
 }
 
 .boton-entrada:hover {
-    transform: scale(1.06);
-    box-shadow: 0 0 32px rgba(255,218,125,.8);
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px rgba(255,218,125,.7);
+}
+
+.portada-firma {
+    margin-top: 25px;
+    color: var(--dorado);
+    font-size: 19px;
 }
 
 /* CONTENIDO PRINCIPAL */
@@ -272,75 +370,81 @@ body {
     align-items: center;
     text-align: center;
     min-height: 100vh;
-    padding: 55px 18px 120px;
+    padding: 65px 18px 120px;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 1.7s ease, transform 1.7s ease;
+}
+
+.contenido.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .etiqueta {
     color: var(--dorado);
-    font-size: 16px;
     letter-spacing: 5px;
-    text-transform: uppercase;
-    text-shadow: 0 0 10px #ffdf83;
+    font-size: 14px;
 }
 
-h1.titulo {
-    margin: 15px 0 8px;
+.titulo {
+    margin: 17px 0;
     color: var(--dorado);
     font-size: clamp(40px, 8vw, 76px);
     line-height: 1.05;
-    text-shadow: 0 0 18px rgba(255,218,125,.6), 3px 4px 7px #000;
+    text-shadow: 0 0 18px rgba(255,218,125,.55), 3px 4px 7px #000;
 }
 
 .subtitulo {
     max-width: 650px;
     font-size: clamp(17px, 3vw, 23px);
-    line-height: 1.5;
-    color: #f3f7ff;
+    line-height: 1.6;
+    color: #f4f4ef;
     text-shadow: 2px 2px 5px #000;
 }
 
-/* CUENTA REGRESIVA */
+/* CONTADOR */
 
 .cuenta {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin: 28px 0;
+    margin: 30px 0;
 }
 
 .tiempo {
-    min-width: 78px;
+    min-width: 80px;
     padding: 13px 10px;
-    border: 1px solid rgba(255,223,131,.65);
-    border-radius: 12px;
-    background: rgba(2,15,35,.68);
+    border: 1px solid rgba(255,223,131,.6);
+    border-radius: 13px;
+    background: rgba(3,18,37,.76);
     box-shadow: 0 0 15px rgba(255,223,131,.12);
+    backdrop-filter: blur(4px);
 }
 
 .tiempo strong {
     display: block;
-    font-size: 29px;
     color: var(--dorado);
+    font-size: 29px;
 }
 
 .tiempo span {
     display: block;
-    margin-top: 4px;
-    font-size: 12px;
+    margin-top: 5px;
+    font-size: 11px;
     letter-spacing: 1px;
-    color: white;
 }
 
-/* FOTO FAMILIAR */
+/* FOTOGRAFÍA */
 
 .marco-foto {
     width: min(390px, 88vw);
     padding: 10px;
-    margin: 15px auto 25px;
-    background: linear-gradient(135deg, #fff0b4, #b9852e, #ffe6a0);
+    margin: 20px auto 27px;
     border-radius: 15px;
-    box-shadow: 0 0 25px rgba(255,220,140,.4), 0 12px 30px rgba(0,0,0,.4);
+    background: linear-gradient(135deg, #fff0b4, #b9852e, #ffe6a0);
+    box-shadow: 0 0 30px rgba(255,220,140,.35), 0 12px 30px rgba(0,0,0,.4);
     transform: rotate(-1deg);
 }
 
@@ -348,7 +452,7 @@ h1.titulo {
     display: block;
     width: 100%;
     height: auto;
-    max-height: 430px;
+    max-height: 440px;
     object-fit: cover;
     border-radius: 8px;
 }
@@ -356,32 +460,32 @@ h1.titulo {
 .mensaje {
     max-width: 650px;
     margin: 10px auto;
-    font-size: clamp(18px, 3vw, 24px);
-    line-height: 1.7;
-    color: #fff6df;
+    font-size: clamp(18px, 3vw, 23px);
+    line-height: 1.8;
+    color: #fff6e4;
     text-shadow: 2px 2px 5px #000;
 }
 
 .firma {
-    margin-top: 18px;
-    font-size: clamp(28px, 5vw, 40px);
+    margin-top: 22px;
     color: var(--dorado);
+    font-size: clamp(30px, 5vw, 42px);
     font-weight: bold;
-    text-shadow: 0 0 14px rgba(255,220,130,.7);
+    text-shadow: 0 0 15px rgba(255,220,130,.65);
 }
 
 /* TRINEO */
 
 .trineo {
     position: fixed;
-    top: 18%;
+    top: 17%;
     left: -250px;
-    z-index: 6;
+    z-index: 12;
     white-space: nowrap;
-    font-size: 48px;
-    animation: volar 22s linear infinite;
+    font-size: 43px;
     pointer-events: none;
-    filter: drop-shadow(0 0 8px rgba(255,255,255,.6));
+    filter: drop-shadow(0 0 9px rgba(255,255,255,.6));
+    animation: volar 22s linear infinite;
 }
 
 @keyframes volar {
@@ -393,33 +497,38 @@ h1.titulo {
 .credito {
     position: relative;
     z-index: 4;
-    padding: 10px;
+    padding: 15px;
     color: #dceaff;
+    text-align: center;
     font-size: 13px;
 }
 
-/* RESPONSIVE */
+/* CELULARES */
 
-@media (max-width: 600px) {
+@media(max-width:600px) {
     .luna {
         width: 55px;
         height: 55px;
-        right: 10%;
-        top: 8%;
+        top: 7%;
+        right: 9%;
     }
 
-    .arbol {
-        transform: scale(.55);
-        transform-origin: bottom;
+    .arbol-central {
+        transform: translateX(-50%) scale(.75);
+        transform-origin: bottom center;
     }
 
-    .arbol.uno { left: -25px; }
-    .arbol.dos { left: 20%; }
-    .arbol.tres { right: -25px; transform: scale(.65); }
-    .arbol.cuatro { right: 20%; }
+    .pino.p1 { left: -35px; }
+    .pino.p2 { left: 15%; }
+    .pino.p3 { right: -35px; }
+    .pino.p4 { right: 15%; }
+
+    .marco-portada {
+        padding: 38px 17px;
+    }
 
     .contenido {
-        padding-top: 45px;
+        padding-top: 48px;
     }
 
     .tiempo {
@@ -427,73 +536,86 @@ h1.titulo {
         padding: 10px 7px;
     }
 
-    .tiempo strong {
-        font-size: 24px;
-    }
-
-    .portada-contenido {
-        padding: 20px 10px;
-    }
+    .tiempo strong { font-size: 24px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ESCENARIO NAVIDEÑO -->
-<div class="cielo">
+<!-- UN SOLO PAISAJE PARA TODA LA EXPERIENCIA -->
+
+<div class="escenario">
     <div class="estrellas"></div>
     <div class="luna"></div>
+    <div class="montana"></div>
+
+    <div class="pino p1"></div>
+    <div class="pino p2"></div>
+    <div class="pino p3"></div>
+    <div class="pino p4"></div>
+
+    <div class="arbol-central">
+        <div class="estrella-arbol">★</div>
+        <div class="copa c1"></div>
+        <div class="copa c2"></div>
+        <div class="copa c3"></div>
+        <div class="decoracion d1">✦ ✧ ✦</div>
+        <div class="decoracion d2">✧ ✦ ✧</div>
+        <div class="decoracion d3">✦ ✧ ✦</div>
+        <div class="tronco"></div>
+    </div>
+
+    <div class="suelo"></div>
+    <div class="particulas"></div>
 </div>
 
-<div class="montanas"></div>
+<!-- NIEVE -->
 
-<div class="arbol uno"><div class="luces">✦ ✧ ✦</div></div>
-<div class="arbol dos"></div>
-<div class="arbol tres"></div>
-<div class="arbol cuatro"></div>
-
-<div class="suelo"></div>
 <div class="nieve"></div>
+<div class="nieve nieve-delante"></div>
+
+<!-- TRINEO -->
+
+<div class="trineo">🛷 🎅 🦌</div>
 
 <!-- PORTADA DE BIENVENIDA -->
-<div class="bienvenida" id="bienvenida">
 
-    <div class="portada-contenido">
-        <div class="estrella">✦ ✧ ✦</div>
+<section class="bienvenida" id="bienvenida">
+    <div class="marco-portada">
+
+        <div class="portada-etiqueta">✦ Una noche especial ✦</div>
 
         <h1>A LA ESPERA<br>DE NAVIDAD</h1>
 
-        <p>
-            Una Navidad llena de ilusión,<br>
-            amor y momentos inolvidables<br>
-            junto a nuestra familia.
-        </p>
+        <div class="linea-dorada"></div>
 
-        <div class="estrella">🎄</div>
+        <p>
+            Hay momentos que esperamos todo el año...
+            <br>
+            y los mejores se viven en familia.
+        </p>
 
         <button class="boton-entrada" id="entrarNavidad">
-            ENTRAR A LA NAVIDAD ✨
+            DESCUBRIR LA MAGIA ✨
         </button>
 
-        <p style="font-size:13px; margin-top:16px;">
-            Una celebración especial de Los Saravias
-        </p>
-    </div>
-</div>
+        <div class="portada-firma">Los Saravias ❤️</div>
 
-<!-- TRINEO -->
-<div class="trineo">🛷 🎅 🦌</div>
+    </div>
+</section>
 
 <!-- PÁGINA PRINCIPAL -->
-<main class="contenido">
 
-    <div class="etiqueta">✦ Una noche mágica ✦</div>
+<main class="contenido" id="contenido">
+
+    <div class="etiqueta">✦ UNA NAVIDAD EN FAMILIA ✦</div>
 
     <h1 class="titulo">A LA ESPERA<br>DE NAVIDAD</h1>
 
     <p class="subtitulo">
-        La magia de la Navidad se acerca.<br>
+        La magia de la Navidad se acerca.
+        <br>
         Un momento para compartir, agradecer y estar en familia.
     </p>
 
@@ -520,13 +642,12 @@ h1.titulo {
     </div>
 
     <div class="marco-foto">
-        <img src="IMAGEN1.jfif" alt="Familia Los Saravias">
+        <img src="IMAGEN1.jfif" alt="Fotografía de la familia Los Saravias">
     </div>
 
     <p class="mensaje">
-        Que esta Navidad nos encuentre unidos,
-        con el corazón lleno de alegría,
-        esperanza y amor.
+        La Navidad no se cuenta en días,
+        se vive en familia.
         <br><br>
         Que nunca falten los abrazos,
         las sonrisas y la bendición
@@ -541,27 +662,35 @@ h1.titulo {
     Hecho con cariño para nuestra familia ✨
 </div>
 
-<!-- MÚSICA NAVIDEÑA -->
+<!-- MÚSICA -->
+
 <audio id="musicaNavidad" loop preload="auto">
     <source src="https://44672843-prog.github.io/NAVIDAD---SARAVIAS/nra-lab-christmas-640867.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-/* INICIAR MÚSICA AL ENTRAR */
+/* ENTRADA A LA EXPERIENCIA */
 
 const musica = document.getElementById("musicaNavidad");
 const bienvenida = document.getElementById("bienvenida");
-const botonEntrada = document.getElementById("entrarNavidad");
+const boton = document.getElementById("entrarNavidad");
+const contenido = document.getElementById("contenido");
 
-musica.volume = 1;
+musica.volume = 0.8;
 
-botonEntrada.addEventListener("click", function () {
+boton.addEventListener("click", function() {
 
-    musica.play().then(function () {
+    musica.play().then(function() {
+
         bienvenida.classList.add("ocultar");
-    }).catch(function (error) {
-        console.log("No se pudo iniciar la música:", error);
-        alert("No se pudo iniciar la música. Inténtalo nuevamente.");
+
+        setTimeout(function() {
+            contenido.classList.add("visible");
+        }, 450);
+
+    }).catch(function(error) {
+        console.log("Error al reproducir la música:", error);
+        alert("No se pudo iniciar la música. Vuelve a pulsar el botón.");
     });
 
 });
@@ -575,10 +704,9 @@ function actualizarCuenta() {
     const diferencia = navidad - ahora;
 
     if (diferencia <= 0) {
-        document.getElementById("dias").textContent = "00";
-        document.getElementById("horas").textContent = "00";
-        document.getElementById("minutos").textContent = "00";
-        document.getElementById("segundos").textContent = "00";
+        ["dias", "horas", "minutos", "segundos"].forEach(function(id) {
+            document.getElementById(id).textContent = "00";
+        });
         return;
     }
 
