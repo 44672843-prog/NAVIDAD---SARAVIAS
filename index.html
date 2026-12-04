@@ -28,7 +28,7 @@ html, body {
     background: var(--blue);
 }
 
-/* PORTADA */
+/* ================= PORTADA ================= */
 
 .cover {
     position: fixed;
@@ -37,8 +37,8 @@ html, body {
     height: 100vh;
     height: 100dvh;
     z-index: 100;
-    background: #06172d;
     overflow: hidden;
+    background: #06172d;
     transition: opacity 1.2s ease, visibility 1.2s ease;
 }
 
@@ -58,7 +58,7 @@ html, body {
     pointer-events: none;
 }
 
-/* TODA LA PORTADA ES CLICABLE */
+/* Toda la portada es clicable */
 
 .discover {
     position: absolute;
@@ -72,30 +72,29 @@ html, body {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* MENSAJE DESTACADO Y PARPADEANTE */
+/* Botón superpuesto sobre el texto de la imagen */
 
 .discover-text {
     position: absolute;
-    left: 50%;
-    top: 78%;
+    left: 79%;
+    top: 73.8%;
     transform: translate(-50%, -50%);
-    width: min(92%, 540px);
-    padding: 15px 12px;
+    width: min(29%, 390px);
+    padding: 12px 8px;
     color: #07172d;
     background: #ffdf00;
-    border: 3px solid #ffffff;
+    border: 3px solid #fff;
     border-radius: 50px;
     font-family: Arial, sans-serif;
-    font-size: clamp(14px, 4vw, 24px);
+    font-size: clamp(12px, 1.35vw, 21px);
     font-weight: 900;
-    letter-spacing: 1.2px;
-    line-height: 1.3;
+    letter-spacing: .8px;
+    line-height: 1.25;
     text-align: center;
-    text-shadow: 0 1px 0 rgba(255,255,255,.5);
     box-shadow:
-        0 0 0 4px rgba(255,223,0,.25),
-        0 0 18px #fff,
-        0 0 35px #ffdf00,
+        0 0 0 4px rgba(255,223,0,.3),
+        0 0 20px #fff,
+        0 0 38px #ffdf00,
         0 7px 20px rgba(0,0,0,.7);
     pointer-events: none;
     animation: magicBlink 1s infinite;
@@ -110,22 +109,12 @@ html, body {
     0%, 100% {
         opacity: 1;
         background: #ffdf00;
-        box-shadow:
-            0 0 0 4px rgba(255,223,0,.3),
-            0 0 20px #fff,
-            0 0 38px #ffdf00,
-            0 7px 20px rgba(0,0,0,.7);
         transform: translate(-50%, -50%) scale(1);
     }
     50% {
-        opacity: .72;
-        background: #ffffff;
-        box-shadow:
-            0 0 0 7px rgba(255,255,255,.3),
-            0 0 28px #fff,
-            0 0 45px #ffdf00,
-            0 7px 20px rgba(0,0,0,.7);
-        transform: translate(-50%, -50%) scale(1.06);
+        opacity: .78;
+        background: #fff;
+        transform: translate(-50%, -50%) scale(1.05);
     }
 }
 
@@ -134,7 +123,7 @@ html, body {
     to { transform: translateY(5px); }
 }
 
-/* ESCENARIO NAVIDEÑO */
+/* ================= ESCENARIO ================= */
 
 .main-content {
     position: fixed;
@@ -162,6 +151,8 @@ html, body {
     to { opacity: 1; }
 }
 
+/* Estrellas del cielo */
+
 .sky-stars {
     position: absolute;
     inset: 0;
@@ -184,7 +175,7 @@ html, body {
     to { opacity: .9; }
 }
 
-/* GUIRNALDA DE LUCES */
+/* ================= GUIRNALDA DE LUCES ================= */
 
 .light-string {
     position: absolute;
@@ -198,7 +189,7 @@ html, body {
     pointer-events: none;
 }
 
-.light-string:before {
+.light-string::before {
     content: "";
     position: absolute;
     top: 8px;
@@ -235,7 +226,7 @@ html, body {
     to { opacity: 1; transform: scale(1.2); }
 }
 
-/* ESTRELLAS */
+/* ================= ESTRELLAS ================= */
 
 .star {
     position: absolute;
@@ -256,7 +247,7 @@ html, body {
     to { opacity: 1; transform: scale(1.25) rotate(25deg); }
 }
 
-/* ADORNOS CRISTALINOS */
+/* ================= ADORNOS CRISTALINOS ================= */
 
 .crystal-garland {
     position: absolute;
@@ -280,7 +271,7 @@ html, body {
     animation: crystalSwing 4s ease-in-out infinite alternate;
 }
 
-.crystal:before {
+.crystal::before {
     content: "";
     position: absolute;
     width: 2px;
@@ -290,7 +281,7 @@ html, body {
     bottom: 100%;
 }
 
-.crystal:after {
+.crystal::after {
     content: "✦";
     position: absolute;
     top: 23%;
@@ -311,7 +302,7 @@ html, body {
     to { transform: rotate(9deg) translateY(5px); }
 }
 
-/* ESFERAS NAVIDEÑAS */
+/* ================= ESFERAS NAVIDEÑAS ================= */
 
 .magic-orb {
     position: absolute;
@@ -321,52 +312,41 @@ html, body {
     border-radius: 50%;
     border: 2px solid rgba(255,255,255,.75);
     background: radial-gradient(circle at 30% 25%, #fff 0 4%, #ffe8a5 12%, #c58b31 48%, #704014 100%);
-    box-shadow: inset -5px -6px 10px rgba(0,0,0,.45), 0 0 17px rgba(255,221,140,.65);
-    animation: orbFloat 5s ease-in-out infinite;
+    box-shadow: inset -5px -6px 10px rgba(0,0,0,.4), 0 0 15px rgba(255,223,145,.65);
+    animation: orbFloat 4s ease-in-out infinite alternate;
+    pointer-events: none;
 }
 
-.magic-orb:before {
+.magic-orb::before {
     content: "";
     position: absolute;
-    left: 40%;
-    top: -7px;
-    width: 8px;
-    height: 7px;
-    border: 1px solid #e8d5a1;
-    border-radius: 3px 3px 0 0;
-    background: #d5b66e;
-}
-
-.magic-orb:after {
-    content: "✦";
-    position: absolute;
-    top: 23%;
-    left: 30%;
-    color: white;
-    font-size: 10px;
+    width: 2px;
+    height: 15px;
+    background: #e8d4a1;
+    left: 50%;
+    bottom: 100%;
 }
 
 .magic-orb.red {
-    background: radial-gradient(circle at 30% 25%, #fff 0 4%, #ffb5b5 10%, #c6283d 48%, #4c0918 100%);
-    box-shadow: inset -5px -6px 10px rgba(0,0,0,.45), 0 0 17px rgba(255,90,110,.65);
+    background: radial-gradient(circle at 30% 25%, #fff 0 4%, #ffb4b4 12%, #d72b43 48%, #640d1b 100%);
 }
 
 .magic-orb.blue {
-    background: radial-gradient(circle at 30% 25%, #fff 0 4%, #c8f1ff 10%, #3188bd 48%, #092a54 100%);
+    background: radial-gradient(circle at 30% 25%, #fff 0 4%, #c7eeff 12%, #3987bd 48%, #0b2948 100%);
 }
 
-.orb1 { top: 32%; left: 5%; }
-.orb2 { top: 48%; right: 6%; animation-delay: 1s; }
-.orb3 { top: 72%; left: 17%; animation-delay: 2s; }
-.orb4 { top: 26%; right: 18%; animation-delay: 1.5s; }
-.orb5 { top: 77%; right: 19%; animation-delay: .6s; }
+.orb1 { top: 23%; left: 8%; }
+.orb2 { top: 36%; right: 8%; animation-delay: .8s; }
+.orb3 { top: 58%; left: 5%; animation-delay: 1.5s; }
+.orb4 { top: 65%; right: 7%; animation-delay: 2s; }
+.orb5 { top: 15%; left: 72%; animation-delay: .5s; }
 
 @keyframes orbFloat {
-    0%, 100% { transform: translateY(0) rotate(0); }
-    50% { transform: translateY(-16px) rotate(14deg); }
+    from { transform: translateY(-5px) rotate(-8deg); }
+    to { transform: translateY(9px) rotate(8deg); }
 }
 
-/* TARJETA FAMILIAR */
+/* ================= TARJETA FAMILIAR ================= */
 
 .family-card {
     position: relative;
@@ -380,7 +360,10 @@ html, body {
     border: 2px solid rgba(255,223,145,.85);
     border-radius: 22px;
     background: rgba(5,20,38,.94);
-    box-shadow: 0 0 25px rgba(255,215,130,.25), 0 0 65px rgba(0,0,0,.55), 0 0 100px rgba(150,210,255,.1);
+    box-shadow:
+        0 0 25px rgba(255,215,130,.25),
+        0 0 65px rgba(0,0,0,.55),
+        0 0 100px rgba(150,210,255,.10);
 }
 
 .photo-panel {
@@ -391,7 +374,7 @@ html, body {
     background: #07182a;
 }
 
-.photo-panel:after {
+.photo-panel::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -413,14 +396,16 @@ html, body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: clamp(18px, 2.5vw, 34px);
+    padding: clamp(18px,2.5vw,34px);
     color: var(--white);
-    background: radial-gradient(circle at 50% 0%, rgba(255,223,145,.13), transparent 55%), linear-gradient(145deg, rgba(11,43,72,.97), rgba(3,17,33,.98));
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255,223,145,.13), transparent 55%),
+        linear-gradient(145deg,rgba(11,43,72,.97),rgba(3,17,33,.98));
 }
 
 .small-title {
     color: var(--gold);
-    font-size: clamp(11px, 1.1vw, 15px);
+    font-size: clamp(11px,1.1vw,15px);
     letter-spacing: 3px;
     text-transform: uppercase;
     margin-bottom: 12px;
@@ -428,7 +413,7 @@ html, body {
 
 .info-panel h1 {
     color: var(--gold);
-    font-size: clamp(25px, 3vw, 40px);
+    font-size: clamp(25px,3vw,40px);
     line-height: 1.15;
     text-shadow: 0 0 15px rgba(255,223,145,.3);
     margin-bottom: 13px;
@@ -436,17 +421,21 @@ html, body {
 
 .message {
     max-width: 420px;
-    font-size: clamp(13px, 1.25vw, 16px);
+    font-size: clamp(13px,1.25vw,16px);
     line-height: 1.6;
     color: #f5f1e8;
 }
 
 .message p + p { margin-top: 10px; }
-.message strong { color: var(--gold); font-weight: normal; }
+
+.message strong {
+    color: var(--gold);
+    font-weight: normal;
+}
 
 .family-name {
     color: var(--gold);
-    font-size: clamp(20px, 2.1vw, 27px);
+    font-size: clamp(20px,2.1vw,27px);
     margin-top: 14px;
     font-style: italic;
 }
@@ -458,6 +447,8 @@ html, body {
     background: var(--gold);
     box-shadow: 0 0 8px var(--gold);
 }
+
+/* Cuenta regresiva */
 
 .countdown-title {
     color: #f8dfaa;
@@ -496,7 +487,7 @@ html, body {
     margin-top: 3px;
 }
 
-/* ÁRBOLES BLANCOS */
+/* ================= ÁRBOLES BLANCOS ================= */
 
 .white-tree {
     position: absolute;
@@ -521,7 +512,7 @@ html, body {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    background: linear-gradient(135deg, #fff, #c9e5f4 55%, #fff);
+    background: linear-gradient(135deg,#fff,#c9e5f4 55%,#fff);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
     filter: drop-shadow(0 0 5px white);
 }
@@ -536,7 +527,7 @@ html, body {
     bottom: 0;
     width: 12%;
     height: 18%;
-    background: linear-gradient(90deg, #8c6547, #d7b18a, #8c6547);
+    background: linear-gradient(90deg,#8c6547,#d7b18a,#8c6547);
 }
 
 .tree-star {
@@ -545,7 +536,7 @@ html, body {
     left: 50%;
     transform: translateX(-50%);
     color: #ffe9a7;
-    font-size: clamp(18px, 2.4vw, 29px);
+    font-size: clamp(18px,2.4vw,29px);
     text-shadow: 0 0 12px white, 0 0 24px #ffdf91;
     animation: starGlow 2s infinite alternate;
 }
@@ -566,7 +557,7 @@ html, body {
 .tree-light.four { top: 72%; left: 70%; animation-delay: .2s; }
 .tree-light.five { top: 80%; left: 47%; animation-delay: .7s; }
 
-/* CASCANUECES */
+/* ================= CASCANUECES ================= */
 
 .nutcracker {
     position: absolute;
@@ -593,7 +584,7 @@ html, body {
     border-radius: 6px 6px 1px 1px;
 }
 
-.nutcracker .hat:before {
+.nutcracker .hat::before {
     content: "";
     position: absolute;
     top: -7px;
@@ -615,7 +606,7 @@ html, body {
     border: 2px solid #e8c77b;
 }
 
-.nutcracker .head:before {
+.nutcracker .head::before {
     content: "••";
     position: absolute;
     top: 25%;
@@ -625,7 +616,7 @@ html, body {
     color: #15263c;
 }
 
-.nutcracker .head:after {
+.nutcracker .head::after {
     content: "";
     position: absolute;
     left: 22%;
@@ -647,7 +638,7 @@ html, body {
     border-radius: 5px;
 }
 
-.nutcracker .body:before {
+.nutcracker .body::before {
     content: "✦";
     position: absolute;
     top: 25%;
@@ -666,7 +657,7 @@ html, body {
     border-right: 7px solid #172c49;
 }
 
-.nutcracker .legs:after {
+.nutcracker .legs::after {
     content: "";
     position: absolute;
     bottom: 0;
@@ -682,7 +673,7 @@ html, body {
     50% { transform: translateY(-5px); }
 }
 
-/* NACIMIENTO Y REGALOS */
+/* ================= NACIMIENTO Y REGALOS ================= */
 
 .nativity {
     position: absolute;
@@ -719,6 +710,8 @@ html, body {
     50% { transform: translateY(-10px) rotate(2deg); }
 }
 
+/* ================= PAPÁ NOEL ================= */
+
 .santa {
     position: absolute;
     z-index: 3;
@@ -738,7 +731,7 @@ html, body {
     100% { transform: translateX(calc(100vw + 160px)) translateY(0); }
 }
 
-/* NIEVE */
+/* ================= NIEVE ================= */
 
 .snow-layer {
     position: absolute;
@@ -781,6 +774,8 @@ html, body {
     to { transform: translateY(18px) rotate(35deg); }
 }
 
+/* ================= SUELO NEVADO ================= */
+
 .snow-ground {
     position: absolute;
     bottom: 0;
@@ -796,7 +791,7 @@ html, body {
         radial-gradient(ellipse at 90% 100%, #fff 0%, #e6f5ff 50%, transparent 72%);
 }
 
-.snow-ground:before {
+.snow-ground::before {
     content: "";
     position: absolute;
     left: -10%;
@@ -804,12 +799,12 @@ html, body {
     width: 120%;
     height: 100%;
     border-radius: 50% 50% 0 0;
-    background: linear-gradient(180deg, #fff, #dceefa);
+    background: linear-gradient(180deg,#fff,#dceefa);
     box-shadow: 0 -8px 25px rgba(255,255,255,.65);
     animation: snowWave 7s ease-in-out infinite alternate;
 }
 
-.snow-ground:after {
+.snow-ground::after {
     content: "";
     position: absolute;
     left: -15%;
@@ -817,7 +812,7 @@ html, body {
     width: 130%;
     height: 100%;
     border-radius: 50% 50% 0 0;
-    background: linear-gradient(180deg, #e9f6ff, #fff);
+    background: linear-gradient(180deg,#e9f6ff,#fff);
     box-shadow: 0 -5px 20px rgba(255,255,255,.6);
     animation: snowWave 10s ease-in-out infinite alternate-reverse;
 }
@@ -843,6 +838,8 @@ html, body {
     to { opacity: 1; transform: scale(1.3); }
 }
 
+/* ================= CONTROL DE NIEVE ================= */
+
 .snow-control {
     position: absolute;
     z-index: 10;
@@ -859,7 +856,7 @@ html, body {
     backdrop-filter: blur(5px);
 }
 
-/* TABLET */
+/* ================= TABLET ================= */
 
 @media(max-width:850px) {
     .family-card {
@@ -891,10 +888,9 @@ html, body {
     .snow-ground { height: 12%; }
 }
 
-/* CELULAR */
+/* ================= CELULAR ================= */
 
 @media(max-width:520px) {
-
     .cover {
         width: 100vw;
         height: 100vh;
@@ -903,29 +899,23 @@ html, body {
     }
 
     .cover img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
         object-fit: cover;
-        object-position: center center;
-        max-width: none;
-        max-height: none;
+        object-position: 70% center;
     }
 
     .discover {
-        position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
     }
 
     .discover-text {
-        top: 78%;
-        width: 94%;
-        padding: 13px 8px;
-        font-size: clamp(13px, 4vw, 19px);
-        letter-spacing: .7px;
+        left: 50%;
+        top: 73%;
+        width: min(82%, 340px);
+        padding: 12px 7px;
+        font-size: clamp(12px, 3.5vw, 17px);
+        letter-spacing: .5px;
         border-width: 2px;
     }
 
@@ -1007,6 +997,7 @@ html, body {
     .family-name { margin-top: 4px; }
     .divider { margin: 4px auto; }
 }
+
 </style>
 </head>
 
@@ -1014,6 +1005,7 @@ html, body {
 
 <!-- PORTADA DE INGRESO -->
 <section class="cover" id="cover">
+
     <img
         src="a_magical_winter_night_christmas_scene_highly_det%20(2).png"
         alt="Portada navideña"
@@ -1030,6 +1022,7 @@ html, body {
             <span class="hand">👇</span>
         </span>
     </button>
+
 </section>
 
 <!-- MÚSICA -->
