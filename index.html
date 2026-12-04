@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#06172d">
+<link rel="icon" href="data:,">
 <title>A la espera de Navidad | Familia Saravia</title>
 
 <style>
@@ -35,15 +36,12 @@ html, body {
 .cover {
     position: fixed;
     inset: 0;
-    width: 100%;
+    width: 100vw;
     height: 100vh;
     height: 100dvh;
     z-index: 100;
     overflow: hidden;
     background: #06172d;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     transition: opacity 1.2s ease, visibility 1.2s ease;
 }
 
@@ -52,7 +50,8 @@ html, body {
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center center;
     display: block;
 }
 
@@ -62,16 +61,29 @@ html, body {
     pointer-events: none;
 }
 
-/* BOTÓN DORADO ESTILO MADERA */
+/* Toda la portada permite ingresar */
 
 .discover {
     position: absolute;
-    left: 50%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    z-index: 10;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Botón de madera y dorado */
+
+.discover-text {
+    position: absolute;
+    left: 66%;
     top: 74%;
     transform: translate(-50%, -50%);
-    width: min(88%, 390px);
-    min-height: 58px;
-    padding: 13px 18px;
+    width: min(35%, 390px);
+    padding: 13px 12px;
     border: 2px solid #ffe6a0;
     border-radius: 8px;
     background: linear-gradient(
@@ -82,27 +94,18 @@ html, body {
     );
     color: #ffe7a8;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(13px, 2.2vw, 20px);
+    font-size: clamp(12px, 1.7vw, 20px);
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: .8px;
+    line-height: 1.3;
     text-align: center;
     text-shadow: 0 2px 4px #241000;
     box-shadow:
         inset 0 0 10px rgba(255,220,140,.35),
         0 0 12px #ffdf91,
         0 5px 15px rgba(0,0,0,.7);
-    cursor: pointer;
-    z-index: 10;
+    pointer-events: none;
     animation: magicBlink 1.8s infinite;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.discover:hover {
-    filter: brightness(1.2);
-}
-
-.discover:active {
-    transform: translate(-50%, -50%) scale(.96);
 }
 
 @keyframes magicBlink {
@@ -152,6 +155,8 @@ html, body {
     to { opacity: 1; }
 }
 
+/* Cielo estrellado */
+
 .sky-stars {
     position: absolute;
     inset: 0;
@@ -174,7 +179,7 @@ html, body {
     to { opacity: .9; }
 }
 
-/* GUIRNALDA */
+/* Guirnalda de luces */
 
 .light-string {
     position: absolute;
@@ -225,7 +230,7 @@ html, body {
     to { opacity: 1; transform: scale(1.2); }
 }
 
-/* ESTRELLAS */
+/* Estrellas */
 
 .star {
     position: absolute;
@@ -246,7 +251,7 @@ html, body {
     to { opacity: 1; transform: scale(1.25) rotate(25deg); }
 }
 
-/* ADORNOS CRISTALINOS */
+/* Adornos cristalinos */
 
 .crystal-garland {
     position: absolute;
@@ -301,7 +306,7 @@ html, body {
     to { transform: rotate(9deg) translateY(5px); }
 }
 
-/* ESFERAS */
+/* Esferas navideñas */
 
 .magic-orb {
     position: absolute;
@@ -356,7 +361,7 @@ html, body {
     50% { transform: translateY(-16px) rotate(14deg); }
 }
 
-/* TARJETA FAMILIAR */
+/* Tarjeta familiar */
 
 .family-card {
     position: relative;
@@ -370,7 +375,10 @@ html, body {
     border: 2px solid rgba(255,223,145,.85);
     border-radius: 22px;
     background: rgba(5,20,38,.94);
-    box-shadow: 0 0 25px rgba(255,215,130,.25), 0 0 65px rgba(0,0,0,.55), 0 0 100px rgba(150,210,255,.1);
+    box-shadow:
+        0 0 25px rgba(255,215,130,.25),
+        0 0 65px rgba(0,0,0,.55),
+        0 0 100px rgba(150,210,255,.1);
 }
 
 .photo-panel {
@@ -405,7 +413,9 @@ html, body {
     text-align: center;
     padding: clamp(18px, 2.5vw, 34px);
     color: var(--white);
-    background: radial-gradient(circle at 50% 0%, rgba(255,223,145,.13), transparent 55%), linear-gradient(145deg, rgba(11,43,72,.97), rgba(3,17,33,.98));
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255,223,145,.13), transparent 55%),
+        linear-gradient(145deg, rgba(11,43,72,.97), rgba(3,17,33,.98));
 }
 
 .small-title {
@@ -486,7 +496,7 @@ html, body {
     margin-top: 3px;
 }
 
-/* ÁRBOLES BLANCOS */
+/* Árboles blancos */
 
 .white-tree {
     position: absolute;
@@ -556,7 +566,7 @@ html, body {
 .tree-light.four { top: 72%; left: 70%; animation-delay: .2s; }
 .tree-light.five { top: 80%; left: 47%; animation-delay: .7s; }
 
-/* CASCANUECES */
+/* Cascanueces */
 
 .nutcracker {
     position: absolute;
@@ -672,7 +682,7 @@ html, body {
     50% { transform: translateY(-5px); }
 }
 
-/* NACIMIENTO Y REGALOS */
+/* Nacimiento y regalos */
 
 .nativity {
     position: absolute;
@@ -709,7 +719,7 @@ html, body {
     50% { transform: translateY(-10px) rotate(2deg); }
 }
 
-/* PAPÁ NOEL */
+/* Papá Noel y trineo */
 
 .santa {
     position: absolute;
@@ -730,7 +740,7 @@ html, body {
     100% { transform: translateX(calc(100vw + 160px)) translateY(0); }
 }
 
-/* NIEVE */
+/* Nieve */
 
 .snow-layer {
     position: absolute;
@@ -773,7 +783,7 @@ html, body {
     to { transform: translateY(18px) rotate(35deg); }
 }
 
-/* SUELO NEVADO */
+/* Suelo nevado */
 
 .snow-ground {
     position: absolute;
@@ -837,7 +847,7 @@ html, body {
     to { opacity: 1; transform: scale(1.3); }
 }
 
-/* CONTROL DE NIEVE */
+/* Control de nieve */
 
 .snow-control {
     position: absolute;
@@ -855,7 +865,9 @@ html, body {
     backdrop-filter: blur(5px);
 }
 
-/* TABLET */
+/* =========================
+   TABLET
+========================= */
 
 @media(max-width:850px) {
     .family-card {
@@ -887,27 +899,37 @@ html, body {
     .snow-ground { height: 12%; }
 }
 
-/* CELULAR */
+/* =========================
+   CELULAR
+========================= */
 
 @media(max-width:520px) {
     .cover {
         width: 100vw;
         height: 100vh;
         height: 100dvh;
+        overflow: hidden;
     }
 
     .cover img {
-        object-fit: contain;
-        object-position: center center;
+        object-fit: cover;
+        object-position: 70% center;
     }
 
     .discover {
-        top: 56%;
-        width: 88%;
-        min-height: 48px;
-        padding: 10px 9px;
-        font-size: clamp(12px, 3.5vw, 16px);
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .discover-text {
+        left: 50%;
+        top: 73%;
+        width: min(82%, 340px);
+        padding: 12px 9px;
+        font-size: clamp(12px, 3.5vw, 17px);
         letter-spacing: .5px;
+        border-width: 2px;
     }
 
     .family-card {
@@ -997,7 +1019,7 @@ html, body {
 
 <section class="cover" id="cover">
     <img
-        src="https://raw.githubusercontent.com/44672843-prog/NAVIDAD---SARAVIAS/main/a_magical_winter_night_christmas_scene_highly_det%20(2).png"
+        src="./a_magical_winter_night_christmas_scene_highly_det%20%282%29.png"
         alt="A la espera de Navidad en invierno mágico"
     >
 
@@ -1005,8 +1027,11 @@ html, body {
         class="discover"
         id="discover"
         aria-label="Dale click y descubre la magia"
+        title="Dale click y descubre la magia"
     >
-        ✨ DALE CLICK Y DESCUBRE LA MAGIA ✨
+        <span class="discover-text">
+            ✨ DALE CLICK Y DESCUBRE LA MAGIA ✨
+        </span>
     </button>
 </section>
 
@@ -1133,7 +1158,7 @@ html, body {
         <div class="photo-panel">
             <img
                 class="family-photo"
-                src="https://raw.githubusercontent.com/44672843-prog/NAVIDAD---SARAVIAS/main/WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.jpeg"
+                src="WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.jpeg"
                 alt="Fotografía de nuestra familia"
             >
         </div>
@@ -1174,6 +1199,7 @@ html, body {
             <p class="countdown-title">La Navidad está llegando</p>
 
             <div class="countdown">
+
                 <div class="time-box">
                     <strong id="days">00</strong>
                     <span>DÍAS</span>
@@ -1193,6 +1219,7 @@ html, body {
                     <strong id="seconds">00</strong>
                     <span>SEG</span>
                 </div>
+
             </div>
 
         </div>
