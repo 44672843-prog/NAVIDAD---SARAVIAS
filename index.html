@@ -4,12 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06172d">
 <title>A la espera de Navidad</title>
 
 <style>
 :root {
     --gold: #ffdf91;
+    --gold-light: #fff2c9;
     --blue: #06172d;
+    --blue-light: #102b4a;
 }
 
 * {
@@ -18,8 +21,8 @@
 
 html, body {
     margin: 0;
-    width: 100%;
     min-height: 100%;
+    width: 100%;
     font-family: Georgia, serif;
 }
 
@@ -30,16 +33,16 @@ body {
 }
 
 /* =================================
-   PORTADA ORIGINAL - NO MODIFICAR
+   PORTADA ORIGINAL
 ================================= */
 
 .cover {
     position: fixed;
     inset: 0;
     width: 100%;
-    height: 100%;
+    height: 100vh;
     height: 100dvh;
-    z-index: 10;
+    z-index: 20;
     overflow: hidden;
     background: #06172d;
     transition: opacity 1.4s ease, visibility 1.4s ease;
@@ -66,7 +69,39 @@ body {
     object-position: center center;
 }
 
-/* BOTÓN INVISIBLE SOBRE LA ILUSTRACIÓN */
+/* INDICACIÓN DE INGRESO */
+
+.click-hint {
+    position: absolute;
+    left: 67.2%;
+    top: 62.5%;
+    transform: translate(-50%, -50%);
+    width: 42%;
+    text-align: center;
+    color: var(--gold);
+    font-size: clamp(13px, 2vw, 22px);
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-shadow: 0 0 5px #fff, 0 0 12px var(--gold),
+                 0 0 22px #e8a92e;
+    animation: hintGlow 1.8s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 16;
+}
+
+@keyframes hintGlow {
+    from {
+        opacity: .65;
+        transform: translate(-50%, -50%) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.04);
+    }
+}
+
+/* BOTÓN INVISIBLE SOBRE LA PORTADA */
 
 .discover {
     position: absolute;
@@ -78,7 +113,6 @@ body {
     border: none;
     border-radius: 50px;
     padding: 0;
-    margin: 0;
     background: transparent;
     cursor: pointer;
     z-index: 15;
@@ -91,34 +125,176 @@ body {
 }
 
 /* =================================
-   AMBIENTE DE LA SEGUNDA PANTALLA
+   ESCENARIO NAVIDEÑO
 ================================= */
 
-body {
+.main-content {
+    position: relative;
+    isolation: isolate;
+    z-index: 5;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 75px 25px 55px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+    transition: opacity 1.5s ease,
+                transform 1.5s ease,
+                visibility 1.5s;
+    overflow: hidden;
+
     background:
-        radial-gradient(ellipse at 50% 40%, #1a4262 0%, transparent 55%),
-        radial-gradient(ellipse at 5% 90%, #153c50 0%, transparent 40%),
-        radial-gradient(ellipse at 95% 90%, #17344d 0%, transparent 40%),
-        linear-gradient(145deg, #020b19, #09213a 55%, #030d1d);
+        radial-gradient(ellipse at 50% 40%,
+            #17395b 0%,
+            #0b2340 42%,
+            #06172d 100%);
 }
 
-.ambient-light {
-    position: fixed;
+.main-content::before {
+    content: "";
+    position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: -2;
     pointer-events: none;
     background:
-        radial-gradient(circle at 12% 15%, #ffdf9125, transparent 20%),
-        radial-gradient(circle at 88% 15%, #ffdf9125, transparent 20%),
-        radial-gradient(circle at 50% 100%, #8cc9ff16, transparent 35%);
+        radial-gradient(circle at 10% 20%, #f5d58a20 0 2px, transparent 3px),
+        radial-gradient(circle at 90% 15%, #ffffff20 0 2px, transparent 3px),
+        radial-gradient(circle at 20% 80%, #ffffff18 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 75%, #f5d58a20 0 2px, transparent 3px);
+    background-size: 150px 150px, 190px 190px,
+                     170px 170px, 210px 210px;
 }
 
-/* ESTRELLAS */
+.main-content::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .55;
+    background:
+        linear-gradient(115deg, transparent 15%, #ffffff08 50%, transparent 85%);
+}
+
+.main-content.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* =================================
+   LUCES SUPERIORES
+================================= */
+
+.lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.lights::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -5%;
+    width: 110%;
+    height: 30px;
+    border-bottom: 2px solid #b99a5b;
+    border-radius: 0 0 50% 50%;
+}
+
+.bulb {
+    position: relative;
+    width: 10px;
+    height: 15px;
+    margin-top: 20px;
+    border-radius: 50%;
+    background: #ffe6a3;
+    box-shadow: 0 0 9px #ffe6a3, 0 0 20px #e9b84f;
+    animation: bulbGlow 1.8s ease-in-out infinite alternate;
+}
+
+.bulb:nth-child(2n) {
+    animation-delay: .7s;
+}
+
+.bulb:nth-child(3n) {
+    animation-delay: 1.2s;
+}
+
+@keyframes bulbGlow {
+    from {
+        opacity: .45;
+        box-shadow: 0 0 4px #ffe6a3;
+    }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 12px #ffe6a3, 0 0 25px #e9b84f;
+    }
+}
+
+/* =================================
+   ADORNOS DE FONDO
+================================= */
+
+.decor {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    color: #f6d991;
+    text-shadow: 0 0 15px #f6d99188;
+    opacity: .55;
+}
+
+.decor-left {
+    left: 3%;
+    top: 22%;
+    font-size: clamp(35px, 6vw, 75px);
+    animation: floatDecor 5s ease-in-out infinite;
+}
+
+.decor-right {
+    right: 3%;
+    top: 27%;
+    font-size: clamp(35px, 6vw, 75px);
+    animation: floatDecor 6s ease-in-out infinite reverse;
+}
+
+.decor-bottom-left {
+    left: 8%;
+    bottom: 9%;
+    font-size: 40px;
+}
+
+.decor-bottom-right {
+    right: 8%;
+    bottom: 10%;
+    font-size: 40px;
+}
+
+@keyframes floatDecor {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* =================================
+   ESTRELLAS Y NIEVE
+================================= */
 
 .stars {
     position: fixed;
     inset: 0;
-    z-index: 2;
+    z-index: 3;
     pointer-events: none;
     background-image:
         radial-gradient(2px 2px at 12% 18%, #fff 90%, transparent),
@@ -135,12 +311,10 @@ body {
     to { opacity: 1; }
 }
 
-/* NIEVE */
-
 .snow {
     position: fixed;
     inset: 0;
-    z-index: 3;
+    z-index: 4;
     pointer-events: none;
     overflow: hidden;
 }
@@ -158,8 +332,6 @@ body {
         transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
     }
 }
-
-/* DESTELLOS */
 
 .sparkle {
     position: fixed;
@@ -182,218 +354,232 @@ body {
 }
 
 /* =================================
-   SEGUNDA PANTALLA
+   TARJETA FAMILIAR
 ================================= */
-
-.main-content {
-    position: relative;
-    z-index: 5;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 55px 16px;
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(25px);
-
-    transition:
-        opacity 1.5s ease,
-        transform 1.5s ease,
-        visibility 1.5s;
-}
-
-.main-content.visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-/* TARJETA PRINCIPAL */
 
 .family-card {
     position: relative;
-    width: min(950px, 100%);
-    padding: 38px 35px;
-    text-align: center;
-    border: 1px solid #ffdf91aa;
-    border-radius: 30px;
-
-    background:
-        linear-gradient(145deg,
-            #102b45f2,
-            #06172df5 60%,
-            #102b45f2);
-
-    box-shadow:
-        0 0 30px #0009,
-        0 0 65px #e9c56a20,
-        inset 0 0 35px #ffffff08;
-
-    backdrop-filter: blur(12px);
+    z-index: 5;
+    width: min(1120px, 100%);
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    align-items: stretch;
     overflow: hidden;
-}
-
-/* MARCO INTERIOR */
-
-.family-card::before {
-    content: "";
-    position: absolute;
-    inset: 10px;
-    border: 1px solid #ffdf9145;
-    border-radius: 23px;
-    pointer-events: none;
-}
-
-.top-decoration {
-    color: var(--gold);
-    font-size: 22px;
-    letter-spacing: 12px;
-    margin-bottom: 13px;
-    text-shadow: 0 0 15px #ffdf91;
-}
-
-.eyebrow {
-    color: #e8d8b6;
-    text-transform: uppercase;
-    letter-spacing: 5px;
-    font-size: 12px;
-    margin-bottom: 12px;
-}
-
-.family-card h1 {
-    color: var(--gold);
-    font-weight: normal;
-    font-size: clamp(34px, 5vw, 53px);
-    margin: 0 0 12px;
-    text-shadow: 0 0 22px #ffdf9150;
-}
-
-.message {
-    color: #f7ebd8;
-    font-size: 18px;
-    line-height: 1.7;
-    max-width: 680px;
-    margin: 0 auto 22px;
-}
-
-/* FOTOGRAFÍA FAMILIAR CENTRAL */
-
-.photo-frame {
-    position: relative;
-    width: min(760px, 100%);
-    margin: 25px auto;
-    padding: 9px;
-
-    border-radius: 22px;
-    border: 2px solid #f5d58b;
-
-    background:
-        linear-gradient(135deg,
-            #fff0c5,
-            #b58a43,
-            #fff0c5);
-
+    border: 1px solid #ffdf91aa;
+    border-radius: 28px;
+    background: linear-gradient(135deg,
+        #102b49f5, #06172df5 75%);
     box-shadow:
-        0 0 25px #f8d78355,
-        0 15px 35px #0008;
+        0 25px 80px #0009,
+        0 0 35px #f5d58a22,
+        inset 0 0 35px #ffffff08;
+    backdrop-filter: blur(12px);
+    animation: cardAppear 1.5s ease both;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* PANEL DE FOTOGRAFÍA */
+
+.photo-panel {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background:
+        radial-gradient(ellipse at center,
+            #284766 0%,
+            #102b49 65%,
+            #081b31 100%);
+    border-right: 1px solid #ffdf9144;
+}
+
+.photo-panel::before {
+    content: "✦";
+    position: absolute;
+    top: 17px;
+    left: 20px;
+    color: var(--gold);
+    font-size: 24px;
+    text-shadow: 0 0 12px var(--gold);
+}
+
+.photo-panel::after {
+    content: "✦";
+    position: absolute;
+    right: 20px;
+    bottom: 17px;
+    color: var(--gold);
+    font-size: 24px;
+    text-shadow: 0 0 12px var(--gold);
 }
 
 .family-photo {
     display: block;
     width: 100%;
-    height: auto;
-    max-height: 480px;
+    max-height: 620px;
     object-fit: contain;
-    border-radius: 14px;
+    border: 3px solid #f5d58b;
+    border-radius: 18px;
     background: #06172d;
+    box-shadow:
+        0 0 25px #f8d78366,
+        0 12px 35px #0008;
 }
 
-.photo-decoration {
+/* PANEL DEL MENSAJE */
+
+.family-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 42px 35px;
+}
+
+.eyebrow {
+    color: #f4d99c;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.family-card h1 {
     color: var(--gold);
-    font-size: 22px;
-    margin: 15px 0;
-    letter-spacing: 9px;
-    text-shadow: 0 0 15px #ffdf91;
+    font-size: clamp(30px, 4vw, 47px);
+    font-weight: normal;
+    line-height: 1.15;
+    margin: 0 0 22px;
+    text-shadow: 0 0 20px #f5d58a33;
 }
 
-/* CUENTA REGRESIVA */
+.message {
+    color: #f7ebd8;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 0 auto 20px;
+    max-width: 430px;
+}
+
+.gold-line {
+    width: 90px;
+    height: 1px;
+    margin: 8px auto 23px;
+    background: linear-gradient(90deg,
+        transparent, var(--gold), transparent);
+}
 
 .countdown-title {
-    color: var(--gold);
-    font-size: 27px;
+    color: var(--gold-light);
+    font-size: 22px;
     font-weight: normal;
-    margin: 25px 0 17px;
+    margin: 5px 0 18px;
 }
 
 .countdown {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 13px;
-    margin: 20px 0 25px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin: 0 auto 23px;
+    width: 100%;
+    max-width: 430px;
 }
 
 .time-box {
-    min-width: 95px;
-    padding: 15px 12px;
-    border-radius: 15px;
-    background: linear-gradient(145deg, #ffffff18, #ffffff08);
+    min-width: 0;
+    padding: 14px 5px;
+    border-radius: 12px;
+    background: linear-gradient(145deg,
+        #ffffff16, #ffffff08);
     border: 1px solid #f5d58a88;
-    box-shadow: 0 5px 15px #0003;
+    box-shadow: inset 0 0 15px #ffffff08;
 }
 
 .time-box strong {
     display: block;
     color: var(--gold);
-    font-size: 32px;
-    text-shadow: 0 0 12px #ffdf9170;
+    font-size: clamp(21px, 3vw, 30px);
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
 }
 
 .time-box span {
     display: block;
     margin-top: 5px;
-    color: #f5e9d1;
-    font-size: 10px;
-    letter-spacing: 2px;
+    color: #e8dcc4;
+    font-size: 9px;
+    letter-spacing: 1px;
 }
 
-/* MENSAJE FINAL */
-
-.final-message {
-    max-width: 650px;
-    margin: 25px auto 10px;
-    color: #f7ebd8;
-    font-size: 18px;
-    line-height: 1.8;
-    font-style: italic;
+.closing-message {
+    color: #e8dccb;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 auto;
+    max-width: 400px;
 }
 
 .signature {
     color: var(--gold);
-    font-size: clamp(30px, 4vw, 40px);
+    font-size: clamp(28px, 3vw, 36px);
     font-style: italic;
     margin-top: 22px;
-    text-shadow: 0 0 18px #ffdf9160;
-}
-
-.bottom-decoration {
-    color: var(--gold);
-    font-size: 22px;
-    letter-spacing: 12px;
-    margin-top: 20px;
+    text-shadow: 0 0 15px #f5d58a55;
 }
 
 /* =================================
-   CELULARES
+   CELULARES Y TABLETS
 ================================= */
 
-@media (max-width: 650px) {
+@media (max-width: 850px) {
+    .main-content {
+        padding: 75px 18px 35px;
+    }
 
+    .family-card {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+
+    .photo-panel {
+        min-height: auto;
+        padding: 25px;
+        border-right: none;
+        border-bottom: 1px solid #ffdf9144;
+    }
+
+    .family-photo {
+        max-height: 520px;
+    }
+
+    .family-info {
+        padding: 32px 25px 38px;
+    }
+}
+
+@media (max-width: 650px) {
     .cover-art img {
         object-position: center center;
+    }
+
+    .click-hint {
+        left: 67.2%;
+        top: 62.5%;
+        width: 48%;
+        font-size: clamp(11px, 3vw, 16px);
+        letter-spacing: .4px;
     }
 
     .discover {
@@ -404,22 +590,24 @@ body {
     }
 
     .main-content {
-        padding: 28px 12px;
-        align-items: flex-start;
+        padding: 65px 12px 25px;
     }
 
     .family-card {
-        padding: 30px 16px;
-        border-radius: 23px;
+        border-radius: 20px;
     }
 
-    .family-card::before {
-        inset: 7px;
+    .photo-panel {
+        padding: 17px;
     }
 
-    .eyebrow {
-        font-size: 10px;
-        letter-spacing: 3px;
+    .family-photo {
+        max-height: 430px;
+        border-radius: 13px;
+    }
+
+    .family-info {
+        padding: 28px 17px 32px;
     }
 
     .family-card h1 {
@@ -430,35 +618,51 @@ body {
         font-size: 15px;
     }
 
-    .photo-frame {
-        padding: 6px;
-        border-radius: 16px;
-    }
-
-    .family-photo {
-        border-radius: 11px;
-    }
-
     .countdown {
-        gap: 8px;
+        gap: 6px;
     }
 
     .time-box {
-        min-width: 70px;
-        padding: 12px 8px;
+        padding: 12px 3px;
     }
 
     .time-box strong {
-        font-size: 25px;
+        font-size: 22px;
     }
 
     .time-box span {
-        font-size: 9px;
-        letter-spacing: 1px;
+        font-size: 8px;
+        letter-spacing: .5px;
     }
 
-    .final-message {
-        font-size: 16px;
+    .closing-message {
+        font-size: 14px;
+    }
+
+    .signature {
+        font-size: 30px;
+    }
+
+    .decor-left {
+        left: -5px;
+    }
+
+    .decor-right {
+        right: -5px;
+    }
+}
+
+@media (max-width: 380px) {
+    .family-card h1 {
+        font-size: 29px;
+    }
+
+    .countdown {
+        gap: 4px;
+    }
+
+    .time-box strong {
+        font-size: 19px;
     }
 }
 
@@ -473,7 +677,7 @@ body {
 
 <body>
 
-<!-- MÚSICA NAVIDEÑA -->
+<!-- MÚSICA -->
 
 <audio id="christmasMusic" loop preload="auto">
     <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
@@ -490,6 +694,10 @@ body {
             alt="A la espera de Navidad"
         >
 
+        <div class="click-hint">
+            ✨ Dale clic a la estrella ✨
+        </div>
+
         <button
             class="discover"
             id="discover"
@@ -503,9 +711,29 @@ body {
 
 <!-- EFECTOS NAVIDEÑOS -->
 
-<div class="ambient-light"></div>
 <div class="stars"></div>
 <div class="snow" id="snow"></div>
+
+<div class="lights" aria-hidden="true">
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+</div>
+
+<div class="decor decor-left">✧</div>
+<div class="decor decor-right">✦</div>
+<div class="decor decor-bottom-left">❄</div>
+<div class="decor decor-bottom-right">❄</div>
 
 <div class="sparkle" style="top:18%;left:15%">✦</div>
 <div class="sparkle" style="top:32%;left:78%;animation-delay:.8s">✧</div>
@@ -513,81 +741,73 @@ body {
 <div class="sparkle" style="top:12%;left:60%;animation-delay:1.6s">✧</div>
 <div class="sparkle" style="top:75%;left:85%;animation-delay:.5s">✦</div>
 
-<!-- SEGUNDA PANTALLA -->
+<!-- CONTENIDO FAMILIAR -->
 
 <main class="main-content" id="mainContent">
 
     <section class="family-card">
 
-        <div class="top-decoration">✦ ❄ ✦ ❄ ✦</div>
+        <!-- FOTOGRAFÍA FAMILIAR -->
 
-        <div class="eyebrow">
-            Una Navidad para recordar
-        </div>
-
-        <h1>La Navidad nos une</h1>
-
-        <p class="message">
-            Los momentos más hermosos de la vida
-            son aquellos que compartimos con quienes amamos.
-        </p>
-
-        <div class="photo-decoration">✧ ✦ ✧</div>
-
-        <!-- FOTOGRAFÍA REAL DE LA FAMILIA -->
-
-        <div class="photo-frame">
+        <div class="photo-panel">
 
             <img
                 src="WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.jpeg"
-                alt="Fotografía familiar de Los Saravias"
+                alt="Nuestra familia, Los Saravias"
                 class="family-photo"
             >
 
         </div>
 
-        <div class="photo-decoration">✧ ✦ ✧</div>
+        <!-- MENSAJE Y CUENTA REGRESIVA -->
 
-        <h2 class="countdown-title">
-            La magia de Navidad está llegando...
-        </h2>
+        <div class="family-info">
 
-        <div class="countdown">
+            <div class="eyebrow">Una época para compartir</div>
 
-            <div class="time-box">
-                <strong id="days">00</strong>
-                <span>DÍAS</span>
+            <h1>La Navidad nos une</h1>
+
+            <p class="message">
+                Que la magia de esta Navidad ilumine nuestros hogares,
+                llene nuestros corazones de alegría y nos regale
+                momentos inolvidables junto a quienes más amamos.
+            </p>
+
+            <div class="gold-line"></div>
+
+            <h2 class="countdown-title">Faltan...</h2>
+
+            <div class="countdown">
+
+                <div class="time-box">
+                    <strong id="days">00</strong>
+                    <span>DÍAS</span>
+                </div>
+
+                <div class="time-box">
+                    <strong id="hours">00</strong>
+                    <span>HORAS</span>
+                </div>
+
+                <div class="time-box">
+                    <strong id="minutes">00</strong>
+                    <span>MINUTOS</span>
+                </div>
+
+                <div class="time-box">
+                    <strong id="seconds">00</strong>
+                    <span>SEGUNDOS</span>
+                </div>
+
             </div>
 
-            <div class="time-box">
-                <strong id="hours">00</strong>
-                <span>HORAS</span>
-            </div>
+            <p class="closing-message">
+                Que nunca nos falten motivos para sonreír,
+                abrazarnos y agradecer por estar juntos.
+            </p>
 
-            <div class="time-box">
-                <strong id="minutes">00</strong>
-                <span>MINUTOS</span>
-            </div>
+            <div class="signature">Los Saravias ❤️</div>
 
-            <div class="time-box">
-                <strong id="seconds">00</strong>
-                <span>SEGUNDOS</span>
-            </div>
-
-        </div>
-
-        <p class="final-message">
-            «Que nunca nos falten motivos para sonreír,
-            abrazarnos y agradecer por el regalo más grande:
-            tenernos los unos a los otros».
-        </p>
-
-        <div class="signature">
-            Los Saravias ❤️
-        </div>
-
-        <div class="bottom-decoration">
-            ✦ ❄ ✦ ❄ ✦
         </div>
 
     </section>
@@ -596,7 +816,9 @@ body {
 
 <script>
 
-/* NIEVE ANIMADA */
+/* =================================
+   NIEVE ANIMADA
+================================= */
 
 const snow = document.getElementById("snow");
 
@@ -606,7 +828,6 @@ for (let i = 0; i < 100; i++) {
 
     flake.className = "flake";
     flake.textContent = "❄";
-
     flake.style.left = Math.random() * 100 + "%";
     flake.style.fontSize = (8 + Math.random() * 13) + "px";
     flake.style.opacity = .3 + Math.random() * .7;
@@ -621,13 +842,16 @@ for (let i = 0; i < 100; i++) {
     snow.appendChild(flake);
 }
 
-/* INICIAR LA EXPERIENCIA */
+/* =================================
+   INICIAR LA EXPERIENCIA
+================================= */
 
 const music = document.getElementById("christmasMusic");
 const cover = document.getElementById("cover");
 const mainContent = document.getElementById("mainContent");
+const discover = document.getElementById("discover");
 
-document.getElementById("discover").addEventListener("click", async () => {
+discover.addEventListener("click", async () => {
 
     try {
         await music.play();
@@ -643,7 +867,9 @@ document.getElementById("discover").addEventListener("click", async () => {
 
 });
 
-/* CUENTA REGRESIVA AL 25 DE DICIEMBRE DE 2026 */
+/* =================================
+   CUENTA REGRESIVA
+================================= */
 
 function updateCountdown() {
 
@@ -652,11 +878,9 @@ function updateCountdown() {
     const difference = target - now;
 
     if (difference <= 0) {
-
         ["days", "hours", "minutes", "seconds"].forEach(id => {
             document.getElementById(id).textContent = "00";
         });
-
         return;
     }
 
