@@ -12,12 +12,9 @@
     --gold: #ffdf91;
     --gold-light: #fff2c9;
     --blue: #06172d;
-    --blue-light: #102b4a;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
     margin: 0;
@@ -32,9 +29,7 @@ body {
     overflow-x: hidden;
 }
 
-/* =================================
-   PORTADA ORIGINAL
-================================= */
+/* PORTADA */
 
 .cover {
     position: fixed;
@@ -57,19 +52,15 @@ body {
 .cover-art {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
 }
 
 .cover-art img {
-    display: block;
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
-    object-position: center center;
+    object-position: center;
 }
-
-/* INDICACIÓN DE INGRESO */
 
 .click-hint {
     position: absolute;
@@ -83,7 +74,7 @@ body {
     font-weight: bold;
     letter-spacing: 1px;
     white-space: nowrap;
-    text-shadow: 0 0 5px #fff, 0 0 12px var(--gold),
+    text-shadow: 0 0 5px white, 0 0 12px var(--gold),
                  0 0 22px #e8a92e;
     animation: hintGlow 1.8s ease-in-out infinite alternate;
     pointer-events: none;
@@ -91,17 +82,9 @@ body {
 }
 
 @keyframes hintGlow {
-    from {
-        opacity: .65;
-        transform: translate(-50%, -50%) scale(.97);
-    }
-    to {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1.04);
-    }
+    from { opacity: .65; }
+    to { opacity: 1; }
 }
-
-/* BOTÓN INVISIBLE SOBRE LA PORTADA */
 
 .discover {
     position: absolute;
@@ -112,21 +95,12 @@ body {
     transform: translate(-50%, -50%);
     border: none;
     border-radius: 50px;
-    padding: 0;
     background: transparent;
     cursor: pointer;
     z-index: 15;
-    -webkit-tap-highlight-color: transparent;
 }
 
-.discover:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 4px;
-}
-
-/* =================================
-   ESCENARIO NAVIDEÑO
-================================= */
+/* ESCENARIO */
 
 .main-content {
     position: relative;
@@ -137,7 +111,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 75px 25px 55px;
+    padding: 85px 25px 75px;
     opacity: 0;
     visibility: hidden;
     transform: translateY(25px);
@@ -145,12 +119,9 @@ body {
                 transform 1.5s ease,
                 visibility 1.5s;
     overflow: hidden;
-
     background:
         radial-gradient(ellipse at 50% 40%,
-            #17395b 0%,
-            #0b2340 42%,
-            #06172d 100%);
+        #17395b 0%, #0b2340 42%, #06172d 100%);
 }
 
 .main-content::before {
@@ -168,26 +139,13 @@ body {
                      170px 170px, 210px 210px;
 }
 
-.main-content::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: .55;
-    background:
-        linear-gradient(115deg, transparent 15%, #ffffff08 50%, transparent 85%);
-}
-
 .main-content.visible {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
 
-/* =================================
-   LUCES SUPERIORES
-================================= */
+/* LUCES */
 
 .lights {
     position: absolute;
@@ -224,32 +182,120 @@ body {
     animation: bulbGlow 1.8s ease-in-out infinite alternate;
 }
 
-.bulb:nth-child(2n) {
-    animation-delay: .7s;
-}
-
-.bulb:nth-child(3n) {
-    animation-delay: 1.2s;
-}
+.bulb:nth-child(2n) { animation-delay: .7s; }
+.bulb:nth-child(3n) { animation-delay: 1.2s; }
 
 @keyframes bulbGlow {
+    from { opacity: .45; }
+    to { opacity: 1; }
+}
+
+/* PAPÁ NOEL Y TRINEO */
+
+.santa-flight {
+    position: absolute;
+    top: 9%;
+    left: -280px;
+    z-index: 2;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+    font-size: clamp(30px, 5vw, 55px);
+    filter: drop-shadow(0 0 12px #ffe3a0);
+    animation: santaJourney 24s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes santaJourney {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+    25% {
+        transform: translateX(35vw) translateY(-12px);
+    }
+    50% {
+        transform: translateX(75vw) translateY(8px);
+    }
+    75% {
+        transform: translateX(115vw) translateY(-10px);
+    }
+    100% {
+        transform: translateX(160vw) translateY(0);
+    }
+}
+
+/* ESTRELLA DE BELÉN */
+
+.bethlehem-star {
+    position: absolute;
+    top: 17%;
+    left: 50%;
+    z-index: 1;
+    transform: translateX(-50%);
+    font-size: clamp(35px, 5vw, 55px);
+    color: #ffe8a3;
+    text-shadow: 0 0 10px white, 0 0 30px #ffcf65;
+    animation: starShine 2s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes starShine {
     from {
-        opacity: .45;
-        box-shadow: 0 0 4px #ffe6a3;
+        opacity: .55;
+        text-shadow: 0 0 8px white;
+        transform: translateX(-50%) scale(.9);
     }
     to {
         opacity: 1;
-        box-shadow: 0 0 12px #ffe6a3, 0 0 25px #e9b84f;
+        text-shadow: 0 0 25px white, 0 0 50px #ffcf65;
+        transform: translateX(-50%) scale(1.12);
     }
 }
 
-/* =================================
-   ADORNOS DE FONDO
-================================= */
+/* NACIMIENTO */
+
+.nativity {
+    position: absolute;
+    z-index: 1;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(430px, 90%);
+    padding: 10px 18px 13px;
+    text-align: center;
+    border: 1px solid #d6b66a66;
+    border-radius: 18px;
+    background: linear-gradient(180deg,
+        #172e45aa, #06172dcc);
+    box-shadow: 0 0 25px #f5d58a22;
+    pointer-events: none;
+    animation: nativityGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes nativityGlow {
+    from { box-shadow: 0 0 12px #f5d58a22; }
+    to { box-shadow: 0 0 32px #f5d58a66; }
+}
+
+.nativity-scene {
+    font-family: Arial, sans-serif;
+    font-size: clamp(23px, 3.3vw, 34px);
+    letter-spacing: 5px;
+    line-height: 1.5;
+    filter: drop-shadow(0 0 8px #f5d58a66);
+}
+
+.nativity-caption {
+    color: #f4d99c;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 3px;
+}
+
+/* ADORNOS */
 
 .decor {
     position: absolute;
-    z-index: -1;
+    z-index: 1;
     pointer-events: none;
     color: #f6d991;
     text-shadow: 0 0 15px #f6d99188;
@@ -258,28 +304,16 @@ body {
 
 .decor-left {
     left: 3%;
-    top: 22%;
+    top: 30%;
     font-size: clamp(35px, 6vw, 75px);
     animation: floatDecor 5s ease-in-out infinite;
 }
 
 .decor-right {
     right: 3%;
-    top: 27%;
+    top: 32%;
     font-size: clamp(35px, 6vw, 75px);
     animation: floatDecor 6s ease-in-out infinite reverse;
-}
-
-.decor-bottom-left {
-    left: 8%;
-    bottom: 9%;
-    font-size: 40px;
-}
-
-.decor-bottom-right {
-    right: 8%;
-    bottom: 10%;
-    font-size: 40px;
 }
 
 @keyframes floatDecor {
@@ -287,9 +321,7 @@ body {
     50% { transform: translateY(-15px) rotate(5deg); }
 }
 
-/* =================================
-   ESTRELLAS Y NIEVE
-================================= */
+/* ESTRELLAS */
 
 .stars {
     position: fixed;
@@ -310,6 +342,8 @@ body {
     from { opacity: .25; }
     to { opacity: 1; }
 }
+
+/* NIEVE */
 
 .snow {
     position: fixed;
@@ -333,29 +367,29 @@ body {
     }
 }
 
-.sparkle {
+.snow-control {
     position: fixed;
-    z-index: 4;
-    color: #ffe8a6;
-    pointer-events: none;
-    animation: sparkle 2.5s ease-in-out infinite alternate;
-    text-shadow: 0 0 12px #ffe8a6;
+    right: 20px;
+    bottom: 20px;
+    z-index: 12;
+    border: 1px solid #ffe5a6;
+    border-radius: 50px;
+    padding: 12px 17px;
+    color: #fff0c5;
+    background: #102b49dd;
+    box-shadow: 0 0 18px #f5d58a55;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s;
 }
 
-@keyframes sparkle {
-    from {
-        opacity: .15;
-        transform: scale(.7);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1.35);
-    }
+.snow-control:hover {
+    background: #284766;
+    transform: scale(1.05);
 }
 
-/* =================================
-   TARJETA FAMILIAR
-================================= */
+/* TARJETA FAMILIAR */
 
 .family-card {
     position: relative;
@@ -378,17 +412,9 @@ body {
 }
 
 @keyframes cardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; transform: translateY(25px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
-
-/* PANEL DE FOTOGRAFÍA */
 
 .photo-panel {
     position: relative;
@@ -397,11 +423,8 @@ body {
     align-items: center;
     justify-content: center;
     padding: 25px;
-    background:
-        radial-gradient(ellipse at center,
-            #284766 0%,
-            #102b49 65%,
-            #081b31 100%);
+    background: radial-gradient(ellipse at center,
+        #284766 0%, #102b49 65%, #081b31 100%);
     border-right: 1px solid #ffdf9144;
 }
 
@@ -433,12 +456,8 @@ body {
     border: 3px solid #f5d58b;
     border-radius: 18px;
     background: #06172d;
-    box-shadow:
-        0 0 25px #f8d78366,
-        0 12px 35px #0008;
+    box-shadow: 0 0 25px #f8d78366, 0 12px 35px #0008;
 }
-
-/* PANEL DEL MENSAJE */
 
 .family-info {
     display: flex;
@@ -539,13 +558,11 @@ body {
     text-shadow: 0 0 15px #f5d58a55;
 }
 
-/* =================================
-   CELULARES Y TABLETS
-================================= */
+/* ADAPTACIÓN */
 
 @media (max-width: 850px) {
     .main-content {
-        padding: 75px 18px 35px;
+        padding: 75px 18px 100px;
     }
 
     .family-card {
@@ -560,20 +577,17 @@ body {
         border-bottom: 1px solid #ffdf9144;
     }
 
-    .family-photo {
-        max-height: 520px;
-    }
+    .family-photo { max-height: 520px; }
 
-    .family-info {
-        padding: 32px 25px 38px;
+    .family-info { padding: 32px 25px 38px; }
+
+    .nativity {
+        bottom: 8px;
+        width: 260px;
     }
 }
 
 @media (max-width: 650px) {
-    .cover-art img {
-        object-position: center center;
-    }
-
     .click-hint {
         left: 67.2%;
         top: 62.5%;
@@ -590,79 +604,56 @@ body {
     }
 
     .main-content {
-        padding: 65px 12px 25px;
+        padding: 65px 12px 100px;
     }
 
-    .family-card {
-        border-radius: 20px;
-    }
+    .family-card { border-radius: 20px; }
 
-    .photo-panel {
-        padding: 17px;
-    }
+    .photo-panel { padding: 17px; }
 
     .family-photo {
         max-height: 430px;
         border-radius: 13px;
     }
 
-    .family-info {
-        padding: 28px 17px 32px;
-    }
+    .family-info { padding: 28px 17px 32px; }
 
-    .family-card h1 {
-        font-size: 34px;
-    }
+    .family-card h1 { font-size: 34px; }
 
-    .message {
-        font-size: 15px;
-    }
+    .message { font-size: 15px; }
 
-    .countdown {
-        gap: 6px;
-    }
+    .countdown { gap: 6px; }
 
-    .time-box {
-        padding: 12px 3px;
-    }
+    .time-box { padding: 12px 3px; }
 
-    .time-box strong {
-        font-size: 22px;
-    }
+    .time-box strong { font-size: 22px; }
 
     .time-box span {
         font-size: 8px;
         letter-spacing: .5px;
     }
 
-    .closing-message {
-        font-size: 14px;
+    .closing-message { font-size: 14px; }
+
+    .signature { font-size: 30px; }
+
+    .santa-flight { top: 7%; }
+
+    .bethlehem-star { top: 14%; }
+
+    .nativity {
+        width: 230px;
+        padding: 7px 10px;
     }
 
-    .signature {
-        font-size: 30px;
-    }
+    .nativity-scene { font-size: 24px; }
 
-    .decor-left {
-        left: -5px;
-    }
+    .nativity-caption { font-size: 9px; }
 
-    .decor-right {
-        right: -5px;
-    }
-}
-
-@media (max-width: 380px) {
-    .family-card h1 {
-        font-size: 29px;
-    }
-
-    .countdown {
-        gap: 4px;
-    }
-
-    .time-box strong {
-        font-size: 19px;
+    .snow-control {
+        right: 10px;
+        bottom: 10px;
+        padding: 10px 13px;
     }
 }
 
@@ -677,44 +668,35 @@ body {
 
 <body>
 
-<!-- MÚSICA -->
-
 <audio id="christmasMusic" loop preload="auto">
     <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
 </audio>
 
-<!-- PORTADA ORIGINAL -->
+<!-- PORTADA -->
 
 <section class="cover" id="cover">
-
     <div class="cover-art">
-
         <img
             src="a_magical_winter_night_christmas_scene_highly_det%20(2).png"
             alt="A la espera de Navidad"
         >
-
         <div class="click-hint">
             ✨ Dale clic a la estrella ✨
         </div>
-
         <button
             class="discover"
             id="discover"
-            aria-label="Descubrir la magia"
-            title="Descubrir la magia">
+            aria-label="Descubrir la magia">
         </button>
-
     </div>
-
 </section>
 
-<!-- EFECTOS NAVIDEÑOS -->
+<!-- EFECTOS -->
 
 <div class="stars"></div>
 <div class="snow" id="snow"></div>
 
-<div class="lights" aria-hidden="true">
+<div class="lights">
     <span class="bulb"></span>
     <span class="bulb"></span>
     <span class="bulb"></span>
@@ -730,36 +712,43 @@ body {
     <span class="bulb"></span>
 </div>
 
+<!-- PAPÁ NOEL -->
+
+<div class="santa-flight" aria-hidden="true">
+    🎅 🛷 🦌🦌🦌
+</div>
+
+<!-- ESTRELLA DE BELÉN -->
+
+<div class="bethlehem-star" aria-hidden="true">✦</div>
+
+<!-- NACIMIENTO -->
+
+<div class="nativity" aria-label="Nacimiento de Jesús">
+    <div class="nativity-scene">
+        🐪 🐑 👼 🐑 🐪
+    </div>
+    <div class="nativity-caption">
+        ✨ PAZ Y AMOR EN ESTA NAVIDAD ✨
+    </div>
+</div>
+
 <div class="decor decor-left">✧</div>
 <div class="decor decor-right">✦</div>
-<div class="decor decor-bottom-left">❄</div>
-<div class="decor decor-bottom-right">❄</div>
 
-<div class="sparkle" style="top:18%;left:15%">✦</div>
-<div class="sparkle" style="top:32%;left:78%;animation-delay:.8s">✧</div>
-<div class="sparkle" style="top:65%;left:48%;animation-delay:1.2s">✦</div>
-<div class="sparkle" style="top:12%;left:60%;animation-delay:1.6s">✧</div>
-<div class="sparkle" style="top:75%;left:85%;animation-delay:.5s">✦</div>
-
-<!-- CONTENIDO FAMILIAR -->
+<!-- TARJETA FAMILIAR -->
 
 <main class="main-content" id="mainContent">
 
     <section class="family-card">
 
-        <!-- FOTOGRAFÍA FAMILIAR -->
-
         <div class="photo-panel">
-
             <img
                 src="WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.jpeg"
                 alt="Nuestra familia, Los Saravias"
                 class="family-photo"
             >
-
         </div>
-
-        <!-- MENSAJE Y CUENTA REGRESIVA -->
 
         <div class="family-info">
 
@@ -814,37 +803,61 @@ body {
 
 </main>
 
+<!-- CONTROL DE NIEVE -->
+
+<button class="snow-control" id="snowControl">
+    ❄ Más nieve
+</button>
+
 <script>
 
-/* =================================
-   NIEVE ANIMADA
-================================= */
+/* NIEVE */
 
 const snow = document.getElementById("snow");
+let snowIntensity = 100;
 
-for (let i = 0; i < 100; i++) {
+function createSnow(amount) {
+    snow.innerHTML = "";
 
-    const flake = document.createElement("span");
+    for (let i = 0; i < amount; i++) {
+        const flake = document.createElement("span");
 
-    flake.className = "flake";
-    flake.textContent = "❄";
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.fontSize = (8 + Math.random() * 13) + "px";
-    flake.style.opacity = .3 + Math.random() * .7;
-    flake.style.animationDuration = (7 + Math.random() * 13) + "s";
-    flake.style.animationDelay = (-Math.random() * 15) + "s";
+        flake.className = "flake";
+        flake.textContent = "❄";
+        flake.style.left = Math.random() * 100 + "%";
+        flake.style.fontSize = (8 + Math.random() * 13) + "px";
+        flake.style.opacity = .3 + Math.random() * .7;
+        flake.style.animationDuration = (7 + Math.random() * 13) + "s";
+        flake.style.animationDelay = (-Math.random() * 15) + "s";
 
-    flake.style.setProperty(
-        "--drift",
-        (Math.random() * 140 - 70) + "px"
-    );
+        flake.style.setProperty(
+            "--drift",
+            (Math.random() * 140 - 70) + "px"
+        );
 
-    snow.appendChild(flake);
+        snow.appendChild(flake);
+    }
 }
 
-/* =================================
-   INICIAR LA EXPERIENCIA
-================================= */
+createSnow(snowIntensity);
+
+/* BOTÓN INTERACTIVO DE NIEVE */
+
+const snowControl = document.getElementById("snowControl");
+
+snowControl.addEventListener("click", () => {
+    if (snowIntensity === 100) {
+        snowIntensity = 220;
+        snowControl.textContent = "❄ Menos nieve";
+    } else {
+        snowIntensity = 100;
+        snowControl.textContent = "❄ Más nieve";
+    }
+
+    createSnow(snowIntensity);
+});
+
+/* INICIO DE EXPERIENCIA */
 
 const music = document.getElementById("christmasMusic");
 const cover = document.getElementById("cover");
@@ -867,9 +880,7 @@ discover.addEventListener("click", async () => {
 
 });
 
-/* =================================
-   CUENTA REGRESIVA
-================================= */
+/* CUENTA REGRESIVA */
 
 function updateCountdown() {
 
