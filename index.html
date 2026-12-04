@@ -29,13 +29,13 @@ body {
     overflow-x: hidden;
 }
 
-/* PORTADA A PANTALLA COMPLETA */
+/* PORTADA */
 
 .cover {
     position: fixed;
     inset: 0;
     width: 100%;
-    height: 100%;
+    height: 100vh;
     height: 100dvh;
     z-index: 10;
     overflow: hidden;
@@ -64,18 +64,54 @@ body {
     object-position: center center;
 }
 
-/* BOTÓN INVISIBLE SOBRE EL BOTÓN DIBUJADO */
+/* MENSAJE SOBRE EL BOTÓN */
+
+.click-hint {
+    position: absolute;
+    left: 67.2%;
+    top: 62.5%;
+    transform: translate(-50%, -50%);
+    width: 42%;
+    text-align: center;
+    color: #ffdf91;
+    font-family: Georgia, serif;
+    font-size: clamp(13px, 2vw, 22px);
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px #ffdf91,
+        0 0 22px #e8a92e;
+    animation: hintGlow 1.8s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 16;
+}
+
+@keyframes hintGlow {
+    from {
+        opacity: .65;
+        text-shadow: 0 0 5px #fff, 0 0 10px #ffdf91;
+        transform: translate(-50%, -50%) scale(.97);
+    }
+    to {
+        opacity: 1;
+        text-shadow:
+            0 0 9px #fff,
+            0 0 20px #ffdf91,
+            0 0 30px #e8a92e;
+        transform: translate(-50%, -50%) scale(1.04);
+    }
+}
+
+/* BOTÓN INVISIBLE */
 
 .discover {
     position: absolute;
-
-    /* Posición sobre el botón de la ilustración */
     left: 67.2%;
     top: 69.3%;
-
     width: 24%;
     height: 9%;
-
     transform: translate(-50%, -50%);
     border: none;
     border-radius: 50px;
@@ -171,11 +207,9 @@ body {
     align-items: center;
     justify-content: center;
     padding: 55px 16px;
-
     opacity: 0;
     visibility: hidden;
     transform: translateY(25px);
-
     transition:
         opacity 1.5s ease,
         transform 1.5s ease,
@@ -257,12 +291,19 @@ body {
     margin-top: 25px;
 }
 
-/* ADAPTACIÓN A CELULARES */
+/* CELULARES */
 
 @media (max-width: 650px) {
-
     .cover-art img {
         object-position: center center;
+    }
+
+    .click-hint {
+        left: 67.2%;
+        top: 62.5%;
+        width: 48%;
+        font-size: clamp(11px, 3vw, 16px);
+        letter-spacing: .4px;
     }
 
     .discover {
@@ -300,7 +341,7 @@ body {
 
 <body>
 
-<!-- MÚSICA NAVIDEÑA -->
+<!-- MÚSICA -->
 
 <audio id="christmasMusic" loop preload="auto">
     <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
@@ -316,6 +357,10 @@ body {
             src="a_magical_winter_night_christmas_scene_highly_det%20(2).png"
             alt="A la espera de Navidad"
         >
+
+        <div class="click-hint">
+            ✨ Dale clic a la estrella ✨
+        </div>
 
         <button
             class="discover"
@@ -403,12 +448,10 @@ body {
 const snow = document.getElementById("snow");
 
 for (let i = 0; i < 100; i++) {
-
     const flake = document.createElement("span");
 
     flake.className = "flake";
     flake.textContent = "❄";
-
     flake.style.left = Math.random() * 100 + "%";
     flake.style.fontSize = (8 + Math.random() * 13) + "px";
     flake.style.opacity = .3 + Math.random() * .7;
@@ -428,8 +471,9 @@ for (let i = 0; i < 100; i++) {
 const music = document.getElementById("christmasMusic");
 const cover = document.getElementById("cover");
 const mainContent = document.getElementById("mainContent");
+const discover = document.getElementById("discover");
 
-document.getElementById("discover").addEventListener("click", async () => {
+discover.addEventListener("click", async () => {
 
     try {
         await music.play();
@@ -454,11 +498,9 @@ function updateCountdown() {
     const difference = target - now;
 
     if (difference <= 0) {
-
         ["days", "hours", "minutes", "seconds"].forEach(id => {
             document.getElementById(id).textContent = "00";
         });
-
         return;
     }
 
