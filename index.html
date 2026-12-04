@@ -60,12 +60,9 @@ body{
     position:fixed;
     right:8%;
     top:7%;
-
     width:190px;
     height:190px;
-
     border-radius:50%;
-
     z-index:3;
 
     background:
@@ -103,19 +100,15 @@ body{
 }
 
 @keyframes nevar{
-
     0%{
         transform:translateY(-30px) translateX(0);
     }
-
     50%{
         transform:translateY(50vh) translateX(35px);
     }
-
     100%{
         transform:translateY(110vh) translateX(-25px);
     }
-
 }
 
 /* =========================
@@ -126,10 +119,8 @@ body{
     position:fixed;
     bottom:85px;
     left:0;
-
     width:100%;
     height:270px;
-
     z-index:4;
 
     background:
@@ -154,17 +145,14 @@ body{
     position:fixed;
     bottom:50px;
     left:0;
-
     width:100%;
     height:250px;
-
     z-index:6;
 }
 
 .pino{
     position:absolute;
     bottom:0;
-
     width:0;
     height:0;
 
@@ -178,7 +166,6 @@ body{
 .pino:before{
     content:"";
     position:absolute;
-
     left:-39px;
     top:55px;
 
@@ -190,7 +177,6 @@ body{
 .pino:after{
     content:"";
     position:absolute;
-
     left:-30px;
     top:95px;
 
@@ -231,13 +217,10 @@ body{
 
 .nieve-pino{
     position:absolute;
-
     left:-42px;
     top:40px;
-
     width:84px;
     height:15px;
-
     background:white;
     border-radius:50%;
 }
@@ -250,45 +233,47 @@ body{
     position:fixed;
     bottom:0;
     left:0;
-
     width:100%;
     height:100px;
-
     z-index:7;
 
     background:linear-gradient(#fff,#dcecf5);
-
     border-radius:50% 50% 0 0/25px 25px 0 0;
 
     box-shadow:0 -10px 35px rgba(255,255,255,.35);
 }
 
 /* =========================
-   CONTENIDO
+   CONTENIDO PRINCIPAL
 ========================= */
 
 .contenedor{
     position:relative;
     z-index:15;
 
-    width:100%;
-    height:100vh;
+    width:min(100%,1120px);
+    min-height:100vh;
+    height:auto;
+    margin:0 auto;
 
     display:flex;
     flex-direction:column;
     align-items:center;
+    justify-content:center;
 
-    padding-top:32px;
+    padding:clamp(12px,2.2vh,24px) 18px 30px;
 }
+
+/* =========================
+   TITULO
+========================= */
 
 .titulo{
     margin:0;
-
     text-align:center;
 
-    font-size:32px;
-    line-height:1.2;
-
+    font-size:clamp(22px,2.15vw,29px);
+    line-height:1.16;
     color:white;
 
     text-shadow:
@@ -297,12 +282,10 @@ body{
 }
 
 .subtitulo{
-    margin-top:8px;
-
-    font-size:18px;
-
+    margin-top:6px;
+    font-size:clamp(14px,1.25vw,17px);
     color:#ffe49a;
-
+    text-align:center;
     text-shadow:0 2px 4px #000;
 }
 
@@ -315,9 +298,8 @@ body{
     justify-content:center;
     align-items:center;
 
-    gap:45px;
-
-    margin-top:23px;
+    gap:clamp(20px,4vw,42px);
+    margin-top:clamp(12px,1.8vh,18px);
 }
 
 /* =========================
@@ -325,18 +307,15 @@ body{
 ========================= */
 
 .calendario{
-    width:215px;
-    height:255px;
+    width:clamp(165px,17vw,195px);
+    height:clamp(195px,27vh,220px);
 
-    padding-top:15px;
-
+    padding-top:12px;
     text-align:center;
 
-    background:
-    linear-gradient(145deg,#b30c1d,#e12435);
+    background:linear-gradient(145deg,#b30c1d,#e12435);
 
     border:7px solid #087044;
-
     border-radius:18px;
 
     box-shadow:
@@ -346,24 +325,19 @@ body{
 
 .calendario h2{
     margin:0;
-
-    font-size:22px;
-
+    font-size:20px;
     text-shadow:0 2px 3px #550000;
 }
 
 .adornos{
     margin:6px;
-
     color:#ffd75a;
-
     font-size:18px;
 }
 
 .numero{
-    font-size:96px;
-    line-height:96px;
-
+    font-size:clamp(70px,7vw,84px);
+    line-height:1.05;
     font-weight:bold;
 
     text-shadow:
@@ -377,19 +351,17 @@ body{
 }
 
 /* =========================
-   FOTO
+   FOTOGRAFIA FAMILIAR
 ========================= */
 
 .foto{
-    width:330px;
-    height:235px;
+    width:clamp(230px,27vw,300px);
+    height:clamp(185px,27vh,215px);
 
     padding:9px;
-
     background:white;
 
     border:4px solid #d9edf9;
-
     border-radius:20px;
 
     box-shadow:
@@ -402,78 +374,87 @@ body{
 .foto img{
     width:100%;
     height:100%;
-
     object-fit:contain;
-
     display:block;
-
     border-radius:13px;
 }
 
 /* =========================
-   FRASE
+   FRASE NAVIDEÑA
 ========================= */
 
 .frase{
-    margin-top:18px;
+    position:relative;
+    z-index:20;
+
+    width:fit-content;
+    max-width:min(92vw,680px);
+
+    margin-top:clamp(12px,1.8vh,18px);
+    padding:9px 24px 11px;
 
     text-align:center;
-
-    font-size:23px;
-
-    line-height:1.3;
-
+    font-size:clamp(17px,1.65vw,21px);
+    line-height:1.22;
     color:white;
+
+    background:rgba(2,15,30,.78);
+    border:2px solid rgba(255,215,90,.85);
+    border-radius:18px;
+
+    box-shadow:
+    0 8px 24px rgba(0,0,0,.45),
+    0 0 22px rgba(255,215,90,.28);
 
     text-shadow:
     0 2px 6px #000,
     0 0 10px rgba(255,255,255,.5);
 }
 
+/* =========================
+   FIRMA LOS SARAVIAS
+========================= */
+
 .firma{
     display:block;
 
     margin-top:5px;
+    padding:2px 10px;
 
-    font-family:"Brush Script MT",cursive;
+    font-family:"Brush Script MT","Segoe Script",cursive;
 
-    font-size:39px;
+    font-size:clamp(39px,4vw,48px);
+    line-height:1.08;
+    font-weight:bold;
+    letter-spacing:1px;
 
-    color:#ffd75a;
+    color:#ffe28a;
 
     text-shadow:
-    0 0 8px white,
-    0 0 15px #d29e20;
+    0 0 5px #fff,
+    0 0 12px #ffd75a,
+    0 0 24px #d29e20;
 }
 
-/* ==================================================
-   TRINEO
-================================================== */
+/* =========================
+   TRINEO DE PAPÁ NOEL
+========================= */
 
 .trineo{
-
     position:fixed;
-
     z-index:35;
 
     width:420px;
-
     left:-500px;
     top:70vh;
 
     pointer-events:none;
-
     will-change:transform,left,top;
-
 }
 
-/* imagen */
-
 .trineo img{
-
     width:100%;
     height:auto;
-
     display:block;
 
     filter:
@@ -481,28 +462,22 @@ body{
     drop-shadow(0 5px 10px rgba(0,0,0,.5));
 }
 
-/* ==================================================
+/* =========================
    CHISPAS
-================================================== */
+========================= */
 
 .chispas{
     position:fixed;
     inset:0;
-
     z-index:34;
-
     pointer-events:none;
 }
 
 .chispa{
-
     position:absolute;
-
     width:6px;
     height:6px;
-
     border-radius:50%;
-
     background:white;
 
     box-shadow:
@@ -510,89 +485,214 @@ body{
     0 0 14px #ffe36b;
 
     opacity:0;
-
     animation:desaparecer 1.3s ease-out forwards;
 }
 
 @keyframes desaparecer{
-
     0%{
         opacity:1;
         transform:scale(1);
     }
-
     100%{
         opacity:0;
         transform:scale(.1) translateY(25px);
     }
-
 }
 
-/* ==================================================
+/* =========================
    CAMPANITAS
-================================================== */
+========================= */
 
 .campana{
-
     position:fixed;
-
     z-index:36;
-
     font-size:25px;
-
     opacity:0;
-
     pointer-events:none;
 
     animation:campanear 1.5s ease-out forwards;
 
-    filter:
-    drop-shadow(0 0 8px #ffd75a);
+    filter:drop-shadow(0 0 8px #ffd75a);
 }
 
 @keyframes campanear{
-
     0%{
         opacity:0;
         transform:scale(.5) rotate(-20deg);
     }
-
     30%{
         opacity:1;
         transform:scale(1.2) rotate(20deg);
     }
-
     100%{
         opacity:0;
         transform:scale(.8) translateY(-25px);
     }
-
 }
 
-/* ==================================================
-   RESPONSIVE
-================================================== */
+/* =========================
+   AJUSTE PARA LAPTOPS
+========================= */
 
-@media(max-width:800px){
+@media (max-height:820px) and (min-width:801px){
+
+    .contenedor{
+        padding-top:10px;
+        padding-bottom:18px;
+    }
 
     .titulo{
-        font-size:23px;
+        font-size:25px;
+        line-height:1.12;
+    }
+
+    .subtitulo{
+        margin-top:4px;
+        font-size:15px;
     }
 
     .zona{
-        gap:15px;
-        transform:scale(.78);
+        margin-top:10px;
     }
 
-    .trineo{
-        width:300px;
+    .calendario{
+        height:190px;
+        width:170px;
+        padding-top:9px;
     }
+
+    .calendario h2{font-size:18px;}
+    .adornos{margin:3px;font-size:15px;}
+    .numero{font-size:72px;line-height:1;}
+    .falta{font-size:14px;}
+
+    .foto{
+        width:260px;
+        height:185px;
+    }
+
+    .frase{
+        margin-top:10px;
+        padding:7px 20px 8px;
+        font-size:18px;
+    }
+
+    .firma{font-size:42px;}
+}
+
+/* =========================
+   TABLETAS Y CELULARES
+========================= */
+
+@media(max-width:800px){
+
+    .contenedor{
+        min-height:100vh;
+        padding:18px 12px 34px;
+        justify-content:flex-start;
+    }
+
+    .titulo{
+        font-size:clamp(20px,5vw,25px);
+        line-height:1.2;
+    }
+
+    .subtitulo{
+        font-size:14px;
+        text-align:center;
+    }
+
+    .zona{
+        width:100%;
+        flex-wrap:wrap;
+        gap:14px;
+        margin-top:18px;
+    }
+
+    .calendario{
+        width:150px;
+        height:180px;
+        padding-top:8px;
+    }
+
+    .calendario h2{font-size:17px;}
+    .adornos{margin:3px;font-size:14px;}
+    .numero{font-size:68px;line-height:1;}
+    .falta{font-size:13px;}
+
+    .foto{
+        width:min(78vw,290px);
+        height:190px;
+    }
+
+    .frase{
+        width:min(94vw,520px);
+        max-width:94vw;
+        margin-top:18px;
+        padding:10px 14px;
+        font-size:17px;
+    }
+
+    .firma{font-size:40px;}
+
+    .trineo{width:260px;}
 
     .luna{
-        width:130px;
-        height:130px;
+        width:110px;
+        height:110px;
     }
 
+    .montanas{
+        height:190px;
+        bottom:55px;
+    }
+
+    .pinos{
+        height:180px;
+        bottom:30px;
+    }
+
+    .suelo{height:65px;}
+}
+
+/* =========================
+   CELULARES ESTRECHOS
+========================= */
+
+@media(max-width:480px){
+
+    .zona{
+        flex-direction:column;
+        gap:14px;
+    }
+
+    .calendario{
+        width:145px;
+        height:170px;
+    }
+
+    .foto{
+        width:min(86vw,310px);
+        height:190px;
+    }
+
+    .frase{
+        margin-top:16px;
+        font-size:16px;
+    }
+
+    .firma{font-size:38px;}
+}
+
+/* =========================
+   ACCESIBILIDAD
+========================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    .est,.copo{
+        animation-duration:20s;
+    }
 }
 
 </style>
@@ -600,10 +700,7 @@ body{
 
 <body>
 
-
-<!-- =========================
-     ESTRELLAS
-========================= -->
+<!-- ESTRELLAS -->
 
 <div class="cielo">
 
@@ -618,11 +715,9 @@ body{
 
 </div>
 
-
 <!-- LUNA -->
 
 <div class="luna"></div>
-
 
 <!-- NIEVE -->
 
@@ -641,11 +736,9 @@ body{
 
 </div>
 
-
 <!-- MONTAÑAS -->
 
 <div class="montanas"></div>
-
 
 <!-- PINOS -->
 
@@ -660,15 +753,11 @@ body{
 
 </div>
 
-
 <!-- SUELO -->
 
 <div class="suelo"></div>
 
-
-<!-- ==================================================
-     PAPÁ NOEL + RENOS
-================================================== -->
+<!-- PAPÁ NOEL Y RENOS -->
 
 <div class="trineo" id="trineo">
 
@@ -678,13 +767,11 @@ alt="Papá Noel y renos">
 
 </div>
 
-
 <!-- CHISPAS -->
 
 <div class="chispas" id="chispas"></div>
 
-
-<!-- CONTENIDO -->
+<!-- CONTENIDO PRINCIPAL -->
 
 <div class="contenedor">
 
@@ -696,13 +783,11 @@ para pasarla con mi familia...
 
 </h1>
 
-
 <div class="subtitulo">
 
 ✨ Una cuenta regresiva muy especial ✨
 
 </div>
-
 
 <div class="zona">
 
@@ -724,7 +809,6 @@ DÍAS
 
 </div>
 
-
 <div class="foto">
 
 <img
@@ -734,7 +818,6 @@ alt="Familia">
 </div>
 
 </div>
-
 
 <div class="frase">
 
@@ -751,12 +834,11 @@ Los Saravias ❤️
 
 </div>
 
-
 <script>
 
-/* ==========================================
+/* =========================
    CUENTA REGRESIVA
-========================================== */
+========================= */
 
 function actualizar(){
 
@@ -790,9 +872,9 @@ actualizar();
 setInterval(actualizar,60000);
 
 
-/* ==========================================
+/* =========================
    VUELO MÁGICO
-========================================== */
+========================= */
 
 const trineo =
     document.getElementById("trineo");
@@ -805,7 +887,7 @@ let inicio=null;
 const duracion=15000;
 
 
-/* posiciones de la trayectoria */
+/* POSICIONES DE LA TRAYECTORIA */
 
 const puntos=[
 
@@ -832,7 +914,7 @@ const puntos=[
 ];
 
 
-/* interpolación */
+/* INTERPOLACIÓN */
 
 function interpolar(a,b,t){
 
@@ -841,7 +923,7 @@ function interpolar(a,b,t){
 }
 
 
-/* movimiento */
+/* MOVIMIENTO DEL TRINEO */
 
 function animar(tiempo){
 
@@ -855,24 +937,14 @@ function animar(tiempo){
     if(progreso>=1){
 
         inicio=tiempo;
-
         progreso=0;
 
     }
-
-
-    /*
-       aceleración suave:
-       lento al principio,
-       rápido en el centro,
-       suave al llegar a la luna
-    */
 
     const curva =
         progreso<.5
         ? 2*progreso*progreso
         : 1-Math.pow(-2*progreso+2,2)/2;
-
 
     const posicion =
         curva*(puntos.length-1);
@@ -886,11 +958,8 @@ function animar(tiempo){
     const t =
         posicion-indice;
 
-
     const p1=puntos[indice];
-
     const p2=puntos[siguiente];
-
 
     const x =
         interpolar(p1.x,p2.x,t);
@@ -904,27 +973,14 @@ function animar(tiempo){
     const escala =
         interpolar(p1.s,p2.s,t);
 
-
-    /*
-       movimiento de balanceo
-       para que no parezca un objeto pegado
-    */
-
     const balanceo =
         Math.sin(tiempo/350)*3;
 
-
     trineo.style.left=x+"vw";
-
     trineo.style.top=y+"vh";
 
     trineo.style.transform=
         "rotate("+(rot+balanceo)+"deg) scale("+escala+")";
-
-
-    /*
-       crear chispas detrás
-    */
 
     if(Math.random()<.22){
 
@@ -935,11 +991,6 @@ function animar(tiempo){
 
     }
 
-
-    /*
-       campanita ocasional
-    */
-
     if(Math.random()<.006){
 
         crearCampana(
@@ -949,7 +1000,6 @@ function animar(tiempo){
 
     }
 
-
     requestAnimationFrame(animar);
 
 }
@@ -957,9 +1007,9 @@ function animar(tiempo){
 requestAnimationFrame(animar);
 
 
-/* ==========================================
-   CHISPAS
-========================================== */
+/* =========================
+   CREAR CHISPAS
+========================= */
 
 function crearChispa(x,y){
 
@@ -974,13 +1024,11 @@ function crearChispa(x,y){
     const variacionY =
         (Math.random()*70)-35;
 
-
     chispa.style.left=
         "calc("+x+"vw + "+variacionX+"px)";
 
     chispa.style.top=
         "calc("+y+"vh + "+variacionY+"px)";
-
 
     chispa.style.width=
         (3+Math.random()*6)+"px";
@@ -988,9 +1036,7 @@ function crearChispa(x,y){
     chispa.style.height=
         chispa.style.width;
 
-
     contenedorChispas.appendChild(chispa);
-
 
     setTimeout(
         ()=>chispa.remove(),
@@ -1000,9 +1046,9 @@ function crearChispa(x,y){
 }
 
 
-/* ==========================================
-   CAMPANITAS
-========================================== */
+/* =========================
+   CREAR CAMPANITAS
+========================= */
 
 function crearCampana(x,y){
 
@@ -1019,9 +1065,7 @@ function crearCampana(x,y){
     campana.style.top=
         "calc("+y+"vh + "+(Math.random()*60-30)+"px)";
 
-
     document.body.appendChild(campana);
-
 
     setTimeout(
         ()=>campana.remove(),
