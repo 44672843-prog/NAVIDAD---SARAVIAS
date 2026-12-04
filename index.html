@@ -4,35 +4,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>A la espera de Navidad | Los Saravias</title>
 
 <style>
-:root {
-    --dorado: #ffdf83;
-    --azul: #06172d;
-    --rojo: #c5162e;
-    --verde: #087047;
+* {
+    box-sizing: border-box;
 }
 
-* { box-sizing: border-box; }
-
-html {
+html, body {
+    margin: 0;
+    width: 100%;
     min-height: 100%;
-    scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
     min-height: 100vh;
     overflow-x: hidden;
+    overflow-y: auto;
     font-family: Georgia, serif;
     color: white;
     background:
-        radial-gradient(ellipse at 78% 15%, #315b82 0%, transparent 32%),
-        linear-gradient(180deg, #020817 0%, #071c36 58%, #123650 100%);
+        radial-gradient(circle at 75% 15%, #315d88 0%, transparent 25%),
+        linear-gradient(to bottom, #020817, #061a35 60%, #0b2c43);
 }
 
-/* CIELO Y ESTRELLAS */
+/* =====================================
+   BIENVENIDA NAVIDEÑA
+===================================== */
+
+.bienvenida {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 35%, #173d65, transparent 45%),
+        linear-gradient(160deg, #020817, #071d38 65%, #102e46);
+
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.bienvenida.ocultar {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.bienvenida .arbol {
+    font-size: 75px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 90, .7));
+    animation: latido 2s infinite ease-in-out;
+}
+
+.bienvenida h1 {
+    color: #ffe49a;
+    font-size: clamp(30px, 6vw, 54px);
+    margin: 8px 0;
+    text-shadow: 0 0 20px rgba(255, 215, 90, .6);
+}
+
+.bienvenida p {
+    color: white;
+    font-size: clamp(17px, 3vw, 23px);
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+.boton-entrada {
+    margin-top: 25px;
+    padding: 17px 30px;
+    border: 2px solid #ffe49a;
+    border-radius: 50px;
+    background: linear-gradient(145deg, #e8c36e, #b88935);
+    color: #07172d;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 215, 90, .4);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.boton-entrada:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px rgba(255, 215, 90, .8);
+}
+
+.boton-entrada:active {
+    transform: scale(.96);
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* =====================================
+   ESTRELLAS
+===================================== */
 
 .cielo {
     position: fixed;
@@ -56,29 +133,43 @@ body {
     to { opacity: 1; }
 }
 
-/* LUNA */
+/* =====================================
+   LUNA
+===================================== */
 
 .luna {
     position: fixed;
-    top: 7%;
     right: 8%;
-    width: clamp(65px, 9vw, 125px);
-    aspect-ratio: 1;
+    top: 7%;
+    width: 190px;
+    height: 190px;
     border-radius: 50%;
-    z-index: 2;
-    background: radial-gradient(circle at 35% 30%, #fff, #f7f3d8 48%, #c8cbbd 80%);
-    box-shadow: 0 0 25px white, 0 0 65px rgba(210,235,255,.55);
-    pointer-events: none;
+    z-index: 3;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff,
+            #f7f3d8 45%,
+            #d4d5c5 75%,
+            #aaa
+        );
+
+    box-shadow:
+        0 0 25px white,
+        0 0 70px rgba(210,235,255,.8),
+        0 0 120px rgba(180,215,255,.4);
 }
 
-/* NIEVE */
+/* =====================================
+   NIEVE
+===================================== */
 
 .nieve {
     position: fixed;
     inset: 0;
     z-index: 40;
     pointer-events: none;
-    overflow: hidden;
 }
 
 .copo {
@@ -90,35 +181,54 @@ body {
 }
 
 @keyframes nevar {
-    0% { transform: translateY(-30px) translateX(0); }
-    50% { transform: translateY(50vh) translateX(30px); }
-    100% { transform: translateY(110vh) translateX(-20px); }
+    0% {
+        transform: translateY(-30px) translateX(0);
+    }
+    50% {
+        transform: translateY(50vh) translateX(35px);
+    }
+    100% {
+        transform: translateY(110vh) translateX(-25px);
+    }
 }
 
-/* MONTAÑAS */
+/* =====================================
+   MONTAÑAS
+===================================== */
 
 .montanas {
     position: fixed;
-    bottom: 48px;
+    bottom: 85px;
     left: 0;
     width: 100%;
-    height: 190px;
-    z-index: 3;
-    pointer-events: none;
+    height: 270px;
+    z-index: 4;
+
     background:
-        linear-gradient(135deg, transparent 49%, #102d49 50%) 0 0/430px 190px,
-        linear-gradient(45deg, transparent 49%, #0b2741 50%) 180px 0/430px 190px;
+        linear-gradient(
+            135deg,
+            transparent 49%,
+            #102d49 50%
+        ) 0 0 / 430px 270px,
+
+        linear-gradient(
+            45deg,
+            transparent 49%,
+            #0b2741 50%
+        ) 180px 0 / 430px 270px;
 }
 
-/* PINOS */
+/* =====================================
+   PINOS
+===================================== */
 
 .pinos {
     position: fixed;
-    bottom: 25px;
+    bottom: 50px;
     left: 0;
     width: 100%;
-    height: 155px;
-    z-index: 5;
+    height: 250px;
+    z-index: 6;
     pointer-events: none;
 }
 
@@ -127,243 +237,290 @@ body {
     bottom: 0;
     width: 0;
     height: 0;
-    border-left: 35px solid transparent;
-    border-right: 35px solid transparent;
-    border-bottom: 130px solid #075238;
-    filter: drop-shadow(0 7px 5px rgba(0,0,0,.4));
+    border-left: 48px solid transparent;
+    border-right: 48px solid transparent;
+    border-bottom: 175px solid #075238;
+    filter: drop-shadow(0 8px 5px rgba(0,0,0,.45));
 }
 
 .pino:before {
     content: "";
     position: absolute;
-    left: -28px;
-    top: 42px;
-    border-left: 28px solid transparent;
-    border-right: 28px solid transparent;
-    border-bottom: 90px solid #0b6846;
+    left: -39px;
+    top: 55px;
+    border-left: 39px solid transparent;
+    border-right: 39px solid transparent;
+    border-bottom: 120px solid #0b6846;
 }
 
 .pino:after {
     content: "";
     position: absolute;
-    left: -21px;
-    top: 75px;
-    border-left: 21px solid transparent;
-    border-right: 21px solid transparent;
-    border-bottom: 65px solid #08704a;
+    left: -30px;
+    top: 95px;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 90px solid #08704a;
 }
 
-.pino:nth-child(1) { left: 2%; transform: scale(1.05); }
-.pino:nth-child(2) { left: 14%; transform: scale(.75); }
-.pino:nth-child(3) { left: 26%; transform: scale(1.05); }
-.pino:nth-child(4) { right: 23%; transform: scale(.75); }
-.pino:nth-child(5) { right: 10%; transform: scale(1.05); }
-.pino:nth-child(6) { right: 0; transform: scale(.85); }
+.pino:nth-child(1) {
+    left: 2%;
+    transform: scale(1.2);
+}
+
+.pino:nth-child(2) {
+    left: 13%;
+    transform: scale(.8);
+}
+
+.pino:nth-child(3) {
+    left: 25%;
+    transform: scale(1.35);
+}
+
+.pino:nth-child(4) {
+    right: 22%;
+    transform: scale(.8);
+}
+
+.pino:nth-child(5) {
+    right: 9%;
+    transform: scale(1.3);
+}
+
+.pino:nth-child(6) {
+    right: 0;
+    transform: scale(.9);
+}
 
 .nieve-pino {
     position: absolute;
-    left: -31px;
-    top: 30px;
-    width: 62px;
-    height: 10px;
+    left: -42px;
+    top: 40px;
+    width: 84px;
+    height: 15px;
     background: white;
     border-radius: 50%;
 }
 
-/* SUELO */
+/* =====================================
+   SUELO
+===================================== */
 
 .suelo {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 52px;
-    z-index: 6;
+    height: 100px;
+    z-index: 7;
+
     background: linear-gradient(#fff, #dcecf5);
     border-radius: 50% 50% 0 0 / 25px 25px 0 0;
-    box-shadow: 0 -10px 30px rgba(255,255,255,.3);
-    pointer-events: none;
+    box-shadow: 0 -10px 35px rgba(255,255,255,.35);
 }
 
-/* CONTENIDO */
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
 
 .contenedor {
     position: relative;
     z-index: 15;
-    width: min(100% - 32px, 1050px);
+    width: 100%;
     min-height: 100vh;
-    margin: 0 auto;
-    padding: 22px 0 85px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-}
 
-/* ENCABEZADO */
-
-.etiqueta {
-    display: inline-block;
-    padding: 7px 24px;
-    border: 1px solid rgba(255,215,120,.7);
-    border-radius: 30px;
-    color: var(--dorado);
-    background: rgba(8,28,49,.65);
-    font-size: 12px;
-    letter-spacing: 4px;
-    text-align: center;
-    margin-bottom: 12px;
+    padding: 32px 15px 115px;
 }
 
 .titulo {
     margin: 0;
     text-align: center;
-    font-size: clamp(30px, 4.2vw, 49px);
-    line-height: 1.08;
-    letter-spacing: 1.5px;
-    color: #ffdc80;
-    text-shadow: 0 3px 5px #000, 0 0 16px rgba(255,218,130,.3);
+    font-size: 32px;
+    line-height: 1.2;
+    color: white;
+
+    text-shadow:
+        0 2px 6px #000,
+        0 0 15px rgba(255,255,255,.7);
 }
 
 .subtitulo {
-    margin: 10px 0 0;
-    font-size: clamp(14px, 1.7vw, 19px);
-    color: #fff4dc;
+    margin-top: 8px;
+    font-size: 18px;
+    color: #ffe49a;
+    text-shadow: 0 2px 4px #000;
     text-align: center;
-    text-shadow: 0 2px 5px #000;
-    letter-spacing: .5px;
 }
 
-/* CONTADOR */
+/* =====================================
+   ZONA CENTRAL
+===================================== */
 
 .zona {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(22px, 4vw, 45px);
-    width: 100%;
-    margin-top: 24px;
+    flex-wrap: wrap;
+    gap: 45px;
+    margin-top: 23px;
 }
 
+/* =====================================
+   CALENDARIO
+===================================== */
+
 .calendario {
-    width: clamp(140px, 17vw, 180px);
-    height: clamp(165px, 20vw, 190px);
-    flex: 0 0 auto;
-    padding: 12px 8px;
+    width: 215px;
+    height: 255px;
+    flex-shrink: 0;
+    padding-top: 15px;
     text-align: center;
-    background: linear-gradient(145deg, #d51b35, #a90924);
-    border: 5px solid #087044;
-    border-radius: 22px;
-    box-shadow: 0 10px 25px rgba(0,0,0,.45), 0 0 18px rgba(255,255,255,.13);
+
+    background: linear-gradient(145deg, #b30c1d, #e12435);
+    border: 7px solid #087044;
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.55),
+        0 0 25px rgba(255,255,255,.25);
 }
 
 .calendario h2 {
     margin: 0;
-    font-size: clamp(15px, 1.8vw, 20px);
-    text-shadow: 0 2px 4px #550000;
+    font-size: 22px;
+    text-shadow: 0 2px 3px #550000;
 }
 
 .adornos {
-    margin: 8px 0;
-    color: #ffdf63;
-    font-size: 17px;
+    margin: 6px;
+    color: #ffd75a;
+    font-size: 18px;
 }
 
 .numero {
-    font-size: clamp(58px, 6.5vw, 75px);
-    line-height: 1;
+    font-size: 96px;
+    line-height: 96px;
     font-weight: bold;
-    color: white;
-    text-shadow: 3px 3px 0 #087044, 0 0 12px white;
+
+    text-shadow:
+        4px 4px 0 #087044,
+        0 0 12px white;
 }
 
 .falta {
-    margin-top: 8px;
-    font-size: 13px;
+    font-size: 17px;
     font-weight: bold;
-    letter-spacing: 3px;
 }
 
-/* FOTOGRAFÍA */
+/* =====================================
+   FOTOGRAFÍA
+===================================== */
 
 .foto {
-    width: clamp(220px, 33vw, 370px);
-    height: clamp(165px, 24vw, 235px);
-    flex: 0 1 auto;
-    padding: 8px;
-    background: #fffdf2;
-    border: 4px solid #f2d47c;
-    border-radius: 23px;
-    box-shadow: 0 10px 28px rgba(0,0,0,.48), 0 0 20px rgba(255,230,150,.2);
+    width: 330px;
+    height: 235px;
+    padding: 9px;
+    flex-shrink: 0;
+
+    background: white;
+    border: 4px solid #d9edf9;
+    border-radius: 20px;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.5),
+        0 0 25px rgba(255,255,255,.45);
+
     overflow: hidden;
 }
 
 .foto img {
-    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
+    display: block;
     border-radius: 13px;
 }
 
-/* MENSAJE FAMILIAR */
+/* =====================================
+   MENSAJE Y FIRMA
+===================================== */
 
 .frase {
-    width: min(100%, 690px);
-    margin-top: 20px;
-    padding: 13px 20px;
+    position: relative;
+    z-index: 20;
+
+    margin-top: 18px;
+    padding: 12px 28px 14px;
+
     text-align: center;
-    font-size: clamp(14px, 1.5vw, 17px);
-    line-height: 1.45;
+    font-size: 23px;
+    line-height: 1.3;
     color: white;
-    background: rgba(2,15,30,.85);
-    border: 1px solid rgba(255,215,120,.8);
-    border-radius: 17px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.35);
-    text-shadow: 0 2px 5px #000;
+
+    background: rgba(2, 15, 30, .72);
+    border: 2px solid rgba(255,215,90,.85);
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 24px rgba(0,0,0,.45),
+        0 0 22px rgba(255,215,90,.28);
+
+    text-shadow:
+        0 2px 6px #000,
+        0 0 10px rgba(255,255,255,.5);
 }
 
 .firma {
     display: block;
-    margin-top: 5px;
+    margin-top: 9px;
+    padding: 2px 10px;
+
     font-family: "Brush Script MT", "Segoe Script", cursive;
-    font-size: clamp(30px, 3.5vw, 40px);
+    font-size: 52px;
     line-height: 1.15;
     font-weight: bold;
+    letter-spacing: 1px;
+
     color: #ffe28a;
-    text-shadow: 0 0 6px white, 0 0 14px #ffd75a;
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px #ffd75a,
+        0 0 24px #d29e20;
 }
 
-.pie {
-    margin-top: 12px;
-    text-align: center;
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #dce9f4;
-    text-shadow: 0 2px 4px #000;
-}
-
-/* PAPÁ NOEL */
+/* =====================================
+   TRINEO
+===================================== */
 
 .trineo {
     position: fixed;
     z-index: 35;
-    width: clamp(150px, 22vw, 280px);
-    left: -400px;
+    width: 420px;
+    left: -500px;
     top: 70vh;
     pointer-events: none;
     will-change: transform, left, top;
 }
 
 .trineo img {
-    display: block;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 0 9px rgba(255,255,255,.8));
+    display: block;
+
+    filter:
+        drop-shadow(0 0 10px rgba(255,255,255,.9))
+        drop-shadow(0 5px 10px rgba(0,0,0,.5));
 }
 
-/* CHISPAS */
+/* =====================================
+   CHISPAS
+===================================== */
 
 .chispas {
     position: fixed;
@@ -374,224 +531,165 @@ body {
 
 .chispa {
     position: absolute;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: white;
-    box-shadow: 0 0 6px white, 0 0 14px #ffe36b;
+
+    box-shadow:
+        0 0 6px white,
+        0 0 14px #ffe36b;
+
+    opacity: 0;
     animation: desaparecer 1.3s ease-out forwards;
 }
 
 @keyframes desaparecer {
-    0% { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(.1) translateY(25px); }
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(.1) translateY(25px);
+    }
 }
 
-/* CAMPANITAS */
+/* =====================================
+   CAMPANITAS
+===================================== */
 
 .campana {
     position: fixed;
     z-index: 36;
-    font-size: 23px;
+    font-size: 25px;
+    opacity: 0;
     pointer-events: none;
+
     animation: campanear 1.5s ease-out forwards;
     filter: drop-shadow(0 0 8px #ffd75a);
 }
 
 @keyframes campanear {
-    0% { opacity: 0; transform: scale(.5) rotate(-20deg); }
-    30% { opacity: 1; transform: scale(1.2) rotate(20deg); }
-    100% { opacity: 0; transform: scale(.8) translateY(-25px); }
+    0% {
+        opacity: 0;
+        transform: scale(.5) rotate(-20deg);
+    }
+    30% {
+        opacity: 1;
+        transform: scale(1.2) rotate(20deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(.8) translateY(-25px);
+    }
 }
 
-/* TABLETAS */
+/* =====================================
+   RESPONSIVE
+===================================== */
 
 @media (max-width: 800px) {
     .contenedor {
-        width: min(100% - 28px, 680px);
-        padding: 35px 0 90px;
-        justify-content: flex-start;
-    }
-
-    .titulo { font-size: clamp(29px, 5.5vw, 40px); }
-    .subtitulo { font-size: 15px; }
-
-    .zona {
-        gap: 18px;
-        margin-top: 24px;
-    }
-
-    .calendario {
-        width: clamp(135px, 22vw, 165px);
-        height: 170px;
-    }
-
-    .foto {
-        width: clamp(210px, 42vw, 310px);
-        height: 185px;
-    }
-
-    .frase { font-size: 16px; }
-    .montanas { height: 145px; bottom: 45px; }
-    .pinos { height: 125px; }
-    .suelo { height: 45px; }
-}
-
-/* CELULARES */
-
-@media (max-width: 520px) {
-    .contenedor {
-        width: calc(100% - 24px);
-        padding: 28px 0 85px;
-    }
-
-    .etiqueta {
-        padding: 6px 15px;
-        font-size: 10px;
-        letter-spacing: 2px;
-        margin-bottom: 12px;
+        padding-top: 25px;
     }
 
     .titulo {
-        font-size: clamp(27px, 8vw, 35px);
-        line-height: 1.08;
-        letter-spacing: 1px;
+        font-size: 25px;
     }
 
     .subtitulo {
-        max-width: 330px;
-        margin-top: 9px;
-        font-size: 14px;
-        line-height: 1.4;
+        font-size: 15px;
     }
 
     .zona {
-        flex-direction: column;
-        gap: 16px;
-        margin-top: 22px;
+        gap: 18px;
+        margin-top: 18px;
     }
 
     .calendario {
-        width: 145px;
-        height: 165px;
-        padding: 10px 7px;
+        width: 180px;
+        height: 220px;
     }
 
-    .calendario h2 { font-size: 16px; }
-    .numero { font-size: 64px; }
+    .calendario h2 {
+        font-size: 19px;
+    }
+
+    .numero {
+        font-size: 78px;
+        line-height: 80px;
+    }
 
     .foto {
-        width: min(88vw, 330px);
-        height: 205px;
+        width: min(330px, 88vw);
+        height: 220px;
     }
 
     .frase {
         margin-top: 18px;
-        padding: 12px;
-        font-size: 14px;
-        line-height: 1.5;
+        padding: 10px 14px;
+        font-size: 18px;
+        max-width: 94%;
     }
 
-    .firma { font-size: 34px; }
+    .firma {
+        font-size: 40px;
+    }
 
-    .pie {
-        font-size: 9px;
-        line-height: 1.5;
+    .trineo {
+        width: 280px;
     }
 
     .luna {
-        width: 65px;
-        top: 4%;
-        right: 4%;
-        opacity: .75;
+        width: 115px;
+        height: 115px;
     }
 
-    .montanas { height: 100px; bottom: 30px; }
-    .pinos { height: 95px; bottom: 15px; }
-
-    .pino {
-        border-left-width: 23px;
-        border-right-width: 23px;
-        border-bottom-width: 85px;
+    .montanas {
+        height: 200px;
     }
-
-    .pino:before {
-        left: -18px;
-        top: 28px;
-        border-left-width: 18px;
-        border-right-width: 18px;
-        border-bottom-width: 58px;
-    }
-
-    .pino:after {
-        left: -14px;
-        top: 50px;
-        border-left-width: 14px;
-        border-right-width: 14px;
-        border-bottom-width: 42px;
-    }
-
-    .nieve-pino {
-        left: -20px;
-        top: 22px;
-        width: 40px;
-        height: 7px;
-    }
-
-    .suelo { height: 30px; }
-    .trineo { width: 155px; }
 }
 
-/* PANTALLAS PEQUEÑAS */
-
-@media (max-width: 360px) {
-    .titulo { font-size: 25px; }
-    .foto { height: 185px; }
-    .frase { font-size: 13px; }
-}
-
-/* LAPTOPS CON POCA ALTURA */
-
-@media (min-width: 801px) and (max-height: 760px) {
-    .contenedor {
-        padding-top: 12px;
-        padding-bottom: 70px;
+@media (max-width: 420px) {
+    .zona {
+        gap: 14px;
     }
-
-    .etiqueta {
-        padding: 5px 20px;
-        margin-bottom: 8px;
-    }
-
-    .titulo { font-size: clamp(27px, 3.4vw, 39px); }
-    .subtitulo { margin-top: 6px; }
-    .zona { margin-top: 15px; }
 
     .calendario {
-        width: 150px;
-        height: 158px;
-        padding: 8px;
+        width: 155px;
+        height: 205px;
     }
 
-    .numero { font-size: 61px; }
+    .calendario h2 {
+        font-size: 17px;
+    }
+
+    .numero {
+        font-size: 68px;
+        line-height: 72px;
+    }
+
+    .falta {
+        font-size: 15px;
+    }
 
     .foto {
-        width: 275px;
-        height: 170px;
+        height: 205px;
     }
 
-    .frase {
-        margin-top: 13px;
-        padding: 9px 17px;
-        font-size: 14px;
+    .titulo {
+        font-size: 22px;
     }
 
-    .firma { font-size: 32px; }
-    .pie { margin-top: 7px; }
+    .firma {
+        font-size: 36px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 20s !important;
-        scroll-behavior: auto !important;
+    .copo, .est, .bienvenida .arbol {
+        animation-duration: 10s;
     }
 }
 </style>
@@ -599,13 +697,40 @@ body {
 
 <body>
 
-<!-- MUSICA NAVIDEÑA: SIN BOTONES NI CONTROLES -->
-<audio id="musicaNavidad" autoplay loop preload="auto">
-    <source src="https://44672843-prog.github.io/NAVIDAD---SARAVIAS/nra-lab-christmas-640867.mp3" type="audio/mpeg">
-    Tu navegador no admite audio.
-</audio>
+<!-- =====================================
+     PANTALLA DE BIENVENIDA
+===================================== -->
 
-<!-- ESTRELLAS -->
+<div class="bienvenida" id="bienvenida">
+
+    <div class="arbol">🎄</div>
+
+    <h1>La magia de la Navidad</h1>
+
+    <p>
+        está por comenzar...
+        <br><br>
+        Una Navidad especial junto a
+        <br>
+        <strong style="color:#ffe49a;">
+            Los Saravias ❤️
+        </strong>
+    </p>
+
+    <button class="boton-entrada" id="entrarNavidad">
+        ENTRAR A LA NAVIDAD ✨
+    </button>
+
+    <p style="font-size:13px;color:#d6dce8;">
+        Una experiencia llena de amor y alegría
+    </p>
+
+</div>
+
+<!-- =====================================
+     ESTRELLAS
+===================================== -->
+
 <div class="cielo">
     <span class="est" style="left:7%;top:12%"></span>
     <span class="est" style="left:17%;top:23%"></span>
@@ -615,14 +740,16 @@ body {
     <span class="est" style="left:65%;top:27%"></span>
     <span class="est" style="left:78%;top:6%"></span>
     <span class="est" style="left:91%;top:31%"></span>
-    <span class="est" style="left:12%;top:48%"></span>
-    <span class="est" style="left:85%;top:43%"></span>
 </div>
 
 <!-- LUNA -->
+
 <div class="luna"></div>
 
-<!-- NIEVE -->
+<!-- =====================================
+     NIEVE
+===================================== -->
+
 <div class="nieve">
     <span class="copo" style="left:5%;font-size:18px;animation-duration:9s">❄</span>
     <span class="copo" style="left:14%;font-size:13px;animation-duration:12s">❄</span>
@@ -637,9 +764,11 @@ body {
 </div>
 
 <!-- MONTAÑAS -->
+
 <div class="montanas"></div>
 
 <!-- PINOS -->
+
 <div class="pinos">
     <div class="pino"><div class="nieve-pino"></div></div>
     <div class="pino"><div class="nieve-pino"></div></div>
@@ -650,24 +779,28 @@ body {
 </div>
 
 <!-- SUELO -->
+
 <div class="suelo"></div>
 
-<!-- PAPÁ NOEL -->
+<!-- =====================================
+     PAPÁ NOEL Y RENOS
+===================================== -->
+
 <div class="trineo" id="trineo">
     <img
         src="https://thumbs.wbm.im/pw/medium/fc045c3d1d27894975034aced3ccfb43.png"
-        alt="Papá Noel y sus renos">
+        alt="Papá Noel y renos">
 </div>
 
 <!-- CHISPAS -->
+
 <div class="chispas" id="chispas"></div>
 
-<!-- CONTENIDO PRINCIPAL -->
-<main class="contenedor">
+<!-- =====================================
+     CONTENIDO PRINCIPAL
+===================================== -->
 
-    <div class="etiqueta">
-        UNA NAVIDAD EN FAMILIA
-    </div>
+<div class="contenedor">
 
     <h1 class="titulo">
         A LA ESPERA<br>
@@ -675,81 +808,106 @@ body {
     </h1>
 
     <div class="subtitulo">
-        ✨ La magia de compartir, amar y estar unidos ✨
+        ✨ Una cuenta regresiva muy especial ✨
     </div>
 
-    <section class="zona">
+    <div class="zona">
 
         <div class="calendario">
+
             <h2>🎄 NAVIDAD 🎄</h2>
-            <div class="adornos">★ ✦ ★</div>
-            <div class="numero" id="numero">0</div>
-            <div class="falta">DÍAS</div>
+
+            <div class="adornos">
+                ★ ✦ ★
+            </div>
+
+            <div class="numero" id="numero">
+                0
+            </div>
+
+            <div class="falta">
+                DÍAS
+            </div>
+
         </div>
 
         <div class="foto">
-            <img src="IMAGEN1.jfif" alt="Familia Saravias">
+            <img
+                src="IMAGEN1.jfif"
+                alt="Familia Los Saravias">
         </div>
 
-    </section>
+    </div>
 
     <div class="frase">
-        Con el corazón lleno de ilusión,<br>
-        esperamos la llegada del Niño Jesús,<br>
-        para celebrar juntos el regalo más hermoso:<br>
-        estar unidos como familia. ❤️
 
-        <span class="firma">Los Saravias ❤️</span>
+        Que la magia de la Navidad<br>
+        llene nuestro hogar de amor,
+
+        <span class="firma">
+            Los Saravias ❤️
+        </span>
+
     </div>
 
-    <div class="pie">
-        QUE LA FE, EL AMOR Y LA UNIÓN NUNCA FALTEN EN NUESTRO HOGAR
-    </div>
+</div>
 
-</main>
+<!-- =====================================
+     MÚSICA NAVIDEÑA
+===================================== -->
+
+<audio id="musicaNavidad" loop preload="auto">
+    <source
+        src="https://44672843-prog.github.io/NAVIDAD---SARAVIAS/nra-lab-christmas-640867.mp3"
+        type="audio/mpeg">
+</audio>
 
 <script>
 
-/* MUSICA: INTENTO AUTOMATICO Y PRIMERA INTERACCION */
+/* =====================================
+   INICIAR MÚSICA Y ENTRAR A LA PÁGINA
+===================================== */
 
 const musica = document.getElementById("musicaNavidad");
+const bienvenida = document.getElementById("bienvenida");
+const botonEntrada = document.getElementById("entrarNavidad");
 
 musica.volume = 1;
 
-let musicaIniciada = false;
+botonEntrada.addEventListener("click", function () {
 
-function iniciarMusica() {
-    if (musicaIniciada) return;
+    musica.play().then(function () {
 
-    musica.play()
-        .then(function() {
-            musicaIniciada = true;
-            console.log("Música navideña reproduciéndose correctamente");
-        })
-        .catch(function(error) {
-            console.log("Chrome espera la interacción del visitante:", error);
-        });
-}
+        bienvenida.classList.add("ocultar");
 
-// Intentar al cargar la página
-window.addEventListener("load", iniciarMusica);
+    }).catch(function (error) {
 
-// Si Chrome bloquea el audio, iniciar al primer clic
-document.addEventListener("click", iniciarMusica, { once: true });
+        console.log("No se pudo iniciar la música:", error);
 
-// Compatibilidad con pantallas táctiles
-document.addEventListener("touchstart", iniciarMusica, { once: true, passive: true });
+        alert("No se pudo iniciar la música. Inténtalo nuevamente.");
 
-/* CUENTA REGRESIVA */
+    });
+
+});
+
+/* =====================================
+   CUENTA REGRESIVA
+===================================== */
 
 function actualizar() {
+
     const navidad = new Date("2026-12-25T00:00:00");
     const ahora = new Date();
+
     const diferencia = navidad.getTime() - ahora.getTime();
 
-    let dias = Math.ceil(diferencia / (1000 * 60 * 60 * 24));
+    let dias = Math.ceil(
+        diferencia / (1000 * 60 * 60 * 24)
+    );
 
-    if (dias < 0) dias = 0;
+    if (dias < 0) {
+        dias = 0;
+    }
 
     document.getElementById("numero").textContent = dias;
 }
@@ -757,7 +915,9 @@ function actualizar() {
 actualizar();
 setInterval(actualizar, 60000);
 
-/* ANIMACIÓN DE PAPÁ NOEL */
+/* =====================================
+   VUELO MÁGICO DEL TRINEO
+===================================== */
 
 const trineo = document.getElementById("trineo");
 const contenedorChispas = document.getElementById("chispas");
@@ -766,7 +926,7 @@ let inicio = null;
 const duracion = 15000;
 
 const puntos = [
-    {x:-35,y:75,r:-12,s:.70},
+    {x:-500,y:75,r:-12,s:.70},
     {x:0,y:62,r:-15,s:.78},
     {x:16,y:42,r:-20,s:.86},
     {x:30,y:20,r:-12,s:.94},
@@ -783,7 +943,10 @@ function interpolar(a, b, t) {
 }
 
 function animar(tiempo) {
-    if (!inicio) inicio = tiempo;
+
+    if (!inicio) {
+        inicio = tiempo;
+    }
 
     let progreso = (tiempo - inicio) / duracion;
 
@@ -813,6 +976,7 @@ function animar(tiempo) {
 
     trineo.style.left = x + "vw";
     trineo.style.top = y + "vh";
+
     trineo.style.transform =
         "rotate(" + (rot + balanceo) + "deg) scale(" + escala + ")";
 
@@ -829,29 +993,42 @@ function animar(tiempo) {
 
 requestAnimationFrame(animar);
 
-/* CHISPAS */
+/* =====================================
+   CREAR CHISPAS
+===================================== */
 
 function crearChispa(x, y) {
+
     const chispa = document.createElement("span");
     chispa.className = "chispa";
 
     const variacionX = Math.random() * 120 - 60;
     const variacionY = Math.random() * 70 - 35;
 
-    chispa.style.left = "calc(" + x + "vw + " + variacionX + "px)";
-    chispa.style.top = "calc(" + y + "vh + " + variacionY + "px)";
+    chispa.style.left =
+        "calc(" + x + "vw + " + variacionX + "px)";
+
+    chispa.style.top =
+        "calc(" + y + "vh + " + variacionY + "px)";
+
     chispa.style.width = (3 + Math.random() * 6) + "px";
     chispa.style.height = chispa.style.width;
 
     contenedorChispas.appendChild(chispa);
 
-    setTimeout(() => chispa.remove(), 1400);
+    setTimeout(function () {
+        chispa.remove();
+    }, 1400);
 }
 
-/* CAMPANITAS */
+/* =====================================
+   CAMPANITAS
+===================================== */
 
 function crearCampana(x, y) {
+
     const campana = document.createElement("span");
+
     campana.className = "campana";
     campana.textContent = "🔔";
 
@@ -863,7 +1040,9 @@ function crearCampana(x, y) {
 
     document.body.appendChild(campana);
 
-    setTimeout(() => campana.remove(), 1500);
+    setTimeout(function () {
+        campana.remove();
+    }, 1500);
 }
 
 </script>
