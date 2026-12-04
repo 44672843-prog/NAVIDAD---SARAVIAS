@@ -23,12 +23,13 @@ html, body {
 }
 
 body {
-    background: #06172d;
+    background: var(--blue);
     color: white;
     overflow-x: hidden;
 }
 
-/* ESCENARIO PRINCIPAL */
+/* ESCENARIO CON LA ILUSTRACIÓN ORIGINAL */
+
 .scene {
     position: fixed;
     inset: 0;
@@ -43,26 +44,24 @@ body {
     object-fit: cover;
     object-position: center;
     display: block;
-    animation: imageAppear 2s ease both;
-}
-
-@keyframes imageAppear {
-    from { opacity: 0; transform: scale(1.06); }
-    to { opacity: 1; transform: scale(1); }
+    transform: scale(1);
+    transition: transform .3s ease;
 }
 
 /* BRILLO CINEMATOGRÁFICO */
+
 .scene::after {
     content: "";
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(to bottom, #02081722, transparent 35%, #02081744),
-        radial-gradient(ellipse at center, transparent 45%, #02081755);
+        linear-gradient(to bottom, #02081715, transparent 45%, #02081722),
+        radial-gradient(ellipse at center, transparent 55%, #02081735);
     pointer-events: none;
 }
 
 /* ESTRELLAS */
+
 .stars {
     position: fixed;
     inset: 0;
@@ -84,6 +83,7 @@ body {
 }
 
 /* NIEVE */
+
 .snow {
     position: fixed;
     inset: 0;
@@ -107,6 +107,7 @@ body {
 }
 
 /* DESTELLOS */
+
 .sparkle {
     position: fixed;
     z-index: 2;
@@ -117,11 +118,18 @@ body {
 }
 
 @keyframes sparkle {
-    from { opacity: .15; transform: scale(.7); }
-    to { opacity: 1; transform: scale(1.35); }
+    from {
+        opacity: .15;
+        transform: scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.35);
+    }
 }
 
-/* PORTADA DE ENTRADA */
+/* PORTADA TRANSPARENTE */
+
 .welcome {
     position: fixed;
     inset: 0;
@@ -129,13 +137,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    padding: 35px 18px 7vh;
-    background: linear-gradient(
-        to bottom,
-        transparent 45%,
-        #03112422 65%,
-        #03112499 100%
-    );
+    padding: 0 15px 7vh;
+    background: transparent;
     transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
@@ -145,41 +148,9 @@ body {
     pointer-events: none;
 }
 
-.welcome-content {
-    width: min(560px, 94%);
-    padding: 20px 25px;
-    text-align: center;
-    border: 1px solid #ffdf91aa;
-    border-radius: 22px;
-    background: #06172dbb;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 0 40px #0008, inset 0 0 20px #fff1;
-    animation: entrance 1.8s ease both;
-}
-
-@keyframes entrance {
-    from { opacity: 0; transform: translateY(35px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.welcome h1 {
-    color: var(--gold);
-    font-size: clamp(32px, 6vw, 54px);
-    font-weight: normal;
-    font-style: italic;
-    margin: 4px 0 12px;
-    text-shadow: 0 0 22px #ffda75aa;
-}
-
-.welcome p {
-    color: #fff5df;
-    font-size: clamp(14px, 2.2vw, 18px);
-    line-height: 1.5;
-    margin: 8px 0;
-}
+/* BOTÓN SUPERPUESTO */
 
 .discover {
-    margin-top: 13px;
     padding: 15px 30px;
     border: 1px solid #fff2bd;
     border-radius: 50px;
@@ -191,6 +162,7 @@ body {
     cursor: pointer;
     box-shadow: 0 0 25px #ffda75aa;
     transition: .3s;
+    animation: buttonGlow 2s infinite alternate;
 }
 
 .discover:hover {
@@ -198,7 +170,13 @@ body {
     box-shadow: 0 0 40px #ffda75;
 }
 
+@keyframes buttonGlow {
+    from { box-shadow: 0 0 12px #ffda7588; }
+    to { box-shadow: 0 0 30px #ffda75; }
+}
+
 /* CONTENIDO FAMILIAR */
+
 .main-content {
     position: relative;
     z-index: 5;
@@ -288,7 +266,8 @@ body {
     margin-top: 25px;
 }
 
-/* CONTROL DE MÚSICA */
+/* BOTÓN DE MÚSICA */
+
 .music-note {
     position: fixed;
     right: 18px;
@@ -307,17 +286,20 @@ body {
     display: block;
 }
 
+/* ADAPTACIÓN A CELULARES */
+
 @media (max-width: 650px) {
     .scene img {
         object-position: center;
     }
 
     .welcome {
-        padding-bottom: 5vh;
+        padding-bottom: 7vh;
     }
 
-    .welcome-content {
-        padding: 17px;
+    .discover {
+        padding: 13px 24px;
+        font-size: 13px;
     }
 
     .family-card {
@@ -340,46 +322,44 @@ body {
 
 <body>
 
+<!-- MÚSICA NAVIDEÑA -->
+
 <audio id="christmasMusic" loop preload="auto">
     <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
 </audio>
 
-<!-- IMAGEN COMPLETA DE LA PORTADA -->
+<!-- IMAGEN COMPLETA DE NAVIDAD -->
+
 <div class="scene">
     <img
         src="a_magical_winter_night_christmas_scene_highly_det%20(2).png"
-        alt="Escenario mágico de Navidad con árbol blanco y faro"
+        alt="A la espera de Navidad"
     >
 </div>
 
 <div class="stars"></div>
 <div class="snow" id="snow"></div>
 
-<!-- DESTELLOS -->
+<!-- DESTELLOS NAVIDEÑOS -->
+
 <div class="sparkle" style="top:18%;left:15%">✦</div>
 <div class="sparkle" style="top:32%;left:78%;animation-delay:.8s">✧</div>
 <div class="sparkle" style="top:65%;left:48%;animation-delay:1.2s">✦</div>
 <div class="sparkle" style="top:12%;left:60%;animation-delay:1.6s">✧</div>
+<div class="sparkle" style="top:75%;left:85%;animation-delay:.5s">✦</div>
 
-<!-- PORTADA -->
+<!-- PORTADA: SOLO EL BOTÓN -->
+
 <section class="welcome" id="welcome">
-    <div class="welcome-content">
 
-        <h1>A la espera de Navidad</h1>
+    <button class="discover" id="discover">
+        DESCUBRIR LA MAGIA ✨
+    </button>
 
-        <p>
-            Hay momentos que esperamos todo el año...
-            y los más hermosos se viven en familia.
-        </p>
-
-        <button class="discover" id="discover">
-            DESCUBRIR LA MAGIA ✨
-        </button>
-
-    </div>
 </section>
 
-<!-- CONTENIDO PRINCIPAL -->
+<!-- PÁGINA FAMILIAR -->
+
 <main class="main-content" id="mainContent">
 
     <div class="family-card">
@@ -401,6 +381,7 @@ body {
         <h2>Faltan...</h2>
 
         <div class="countdown">
+
             <div class="time-box">
                 <strong id="days">00</strong>
                 <span>DÍAS</span>
@@ -420,6 +401,7 @@ body {
                 <strong id="seconds">00</strong>
                 <span>SEGUNDOS</span>
             </div>
+
         </div>
 
         <p class="message">
@@ -430,36 +412,51 @@ body {
         <div class="signature">Los Saravias ❤️</div>
 
     </div>
+
 </main>
+
+<!-- CONTROL DE MÚSICA -->
 
 <button class="music-note" id="musicToggle">
     ♫ Música
 </button>
 
 <script>
+
 /* NIEVE ANIMADA */
+
 const snow = document.getElementById("snow");
 
 for (let i = 0; i < 100; i++) {
+
     const flake = document.createElement("span");
+
     flake.className = "flake";
     flake.textContent = "❄";
+
     flake.style.left = Math.random() * 100 + "%";
     flake.style.fontSize = (8 + Math.random() * 13) + "px";
     flake.style.opacity = .3 + Math.random() * .7;
     flake.style.animationDuration = (7 + Math.random() * 13) + "s";
     flake.style.animationDelay = (-Math.random() * 15) + "s";
-    flake.style.setProperty("--drift", (Math.random() * 140 - 70) + "px");
+
+    flake.style.setProperty(
+        "--drift",
+        (Math.random() * 140 - 70) + "px"
+    );
+
     snow.appendChild(flake);
 }
 
 /* INICIO DE LA EXPERIENCIA */
+
 const music = document.getElementById("christmasMusic");
 const welcome = document.getElementById("welcome");
 const mainContent = document.getElementById("mainContent");
 const musicToggle = document.getElementById("musicToggle");
 
 document.getElementById("discover").addEventListener("click", async () => {
+
     try {
         await music.play();
     } catch (error) {
@@ -473,33 +470,45 @@ document.getElementById("discover").addEventListener("click", async () => {
     }, 450);
 
     musicToggle.classList.add("show");
+
 });
 
 /* CONTROL DE MÚSICA */
+
 musicToggle.addEventListener("click", async () => {
+
     if (music.paused) {
+
         try {
             await music.play();
             musicToggle.textContent = "♫ Música";
         } catch (error) {
             console.log(error);
         }
+
     } else {
+
         music.pause();
         musicToggle.textContent = "♫ Reanudar";
+
     }
+
 });
 
-/* CUENTA REGRESIVA */
+/* CUENTA REGRESIVA AL 25 DE DICIEMBRE DE 2026 */
+
 function updateCountdown() {
+
     const target = new Date(2026, 11, 25, 0, 0, 0).getTime();
     const now = Date.now();
     const difference = target - now;
 
     if (difference <= 0) {
+
         ["days", "hours", "minutes", "seconds"].forEach(id => {
             document.getElementById(id).textContent = "00";
         });
+
         return;
     }
 
@@ -508,23 +517,36 @@ function updateCountdown() {
     const minutes = Math.floor((difference % 3600000) / 60000);
     const seconds = Math.floor((difference % 60000) / 1000);
 
-    document.getElementById("days").textContent = String(days).padStart(2, "0");
-    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* MOVIMIENTO DE PROFUNDIDAD CON EL RATÓN */
+/* MOVIMIENTO SUAVE CON EL RATÓN */
+
 document.addEventListener("mousemove", event => {
+
     const x = (event.clientX / window.innerWidth - .5) * 5;
     const y = (event.clientY / window.innerHeight - .5) * 5;
 
     const image = document.querySelector(".scene img");
-    image.style.transform = `scale(1.04) translate(${x}px, ${y}px)`;
+
+    image.style.transform =
+        `scale(1.04) translate(${x}px, ${y}px)`;
+
 });
+
 </script>
 
 </body>
