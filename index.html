@@ -28,9 +28,7 @@ html, body {
     background: var(--blue);
 }
 
-/* =========================
-   PORTADA DE INGRESO
-========================= */
+/* PORTADA */
 
 .cover {
     position: fixed;
@@ -70,13 +68,7 @@ html, body {
     border-radius: 40px;
 }
 
-.discover:focus-visible {
-    outline: 2px solid var(--gold);
-}
-
-/* =========================
-   ESCENARIO FAMILIAR
-========================= */
+/* ESCENARIO */
 
 .main-content {
     position: fixed;
@@ -90,7 +82,7 @@ html, body {
     justify-content: center;
     isolation: isolate;
     background:
-        radial-gradient(ellipse at 50% 42%, rgba(34, 78, 119, .55), transparent 55%),
+        radial-gradient(ellipse at 50% 42%, rgba(34,78,119,.55), transparent 55%),
         linear-gradient(180deg, #06172d 0%, #0b2947 55%, #06172d 100%);
 }
 
@@ -111,14 +103,14 @@ html, body {
     z-index: -1;
     opacity: .35;
     background:
-        radial-gradient(circle at 15% 20%, #ffffff 0 1px, transparent 2px),
-        radial-gradient(circle at 85% 15%, #ffffff 0 1px, transparent 2px),
-        radial-gradient(circle at 70% 75%, #ffffff 0 1px, transparent 2px),
-        radial-gradient(circle at 25% 80%, #ffffff 0 1px, transparent 2px);
-    background-size: 120px 120px, 170px 170px, 190px 190px, 150px 150px;
+        radial-gradient(circle at 15% 20%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 85% 15%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 75%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 25% 80%, #fff 0 1px, transparent 2px);
+    background-size: 120px 120px,170px 170px,190px 190px,150px 150px;
 }
 
-/* Luces superiores */
+/* LUCES */
 
 .light-string {
     position: absolute;
@@ -170,7 +162,7 @@ html, body {
     to { opacity: 1; transform: scale(1.2); }
 }
 
-/* Estrellas */
+/* ESTRELLAS */
 
 .star {
     position: absolute;
@@ -184,13 +176,13 @@ html, body {
 .star-one {
     top: 12%;
     left: 8%;
-    font-size: clamp(22px, 3vw, 42px);
+    font-size: clamp(22px,3vw,42px);
 }
 
 .star-two {
     top: 19%;
     right: 9%;
-    font-size: clamp(18px, 2.5vw, 34px);
+    font-size: clamp(18px,2.5vw,34px);
     animation-delay: 1s;
 }
 
@@ -213,25 +205,23 @@ html, body {
     to { opacity: 1; transform: scale(1.2) rotate(25deg); }
 }
 
-/* =========================
-   TARJETA FAMILIAR CENTRAL
-========================= */
+/* TARJETA FAMILIAR */
 
 .family-card {
     position: relative;
     z-index: 4;
-    width: min(88%, 1120px);
-    height: min(66vh, 610px);
+    width: min(88%,1120px);
+    height: min(72vh,650px);
     min-height: 360px;
     display: grid;
     grid-template-columns: 1.05fr .95fr;
     overflow: hidden;
-    border: 2px solid rgba(255, 223, 145, .85);
+    border: 2px solid rgba(255,223,145,.85);
     border-radius: 22px;
-    background: rgba(5, 20, 38, .88);
+    background: rgba(5,20,38,.92);
     box-shadow:
-        0 0 25px rgba(255, 215, 130, .22),
-        0 0 65px rgba(0, 0, 0, .55),
+        0 0 25px rgba(255,215,130,.22),
+        0 0 65px rgba(0,0,0,.55),
         inset 0 0 25px rgba(255,255,255,.04);
 }
 
@@ -247,7 +237,7 @@ html, body {
     content: "";
     position: absolute;
     inset: 0;
-    border: 9px solid rgba(255, 223, 145, .13);
+    border: 9px solid rgba(255,223,145,.13);
     pointer-events: none;
 }
 
@@ -259,77 +249,88 @@ html, body {
     background: #07182a;
 }
 
+/* MENSAJE */
+
 .info-panel {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: clamp(18px, 3vw, 42px);
+    padding: clamp(18px,2.5vw,34px);
     color: var(--white);
     background:
         radial-gradient(circle at 50% 0%, rgba(255,223,145,.13), transparent 55%),
-        linear-gradient(145deg, rgba(11, 43, 72, .97), rgba(3, 17, 33, .98));
+        linear-gradient(145deg,rgba(11,43,72,.97),rgba(3,17,33,.98));
 }
 
 .small-title {
     color: var(--gold);
-    font-size: clamp(11px, 1.1vw, 15px);
-    letter-spacing: 4px;
+    font-size: clamp(11px,1.1vw,15px);
+    letter-spacing: 3px;
     text-transform: uppercase;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .info-panel h1 {
     color: var(--gold);
-    font-size: clamp(25px, 3.3vw, 43px);
+    font-size: clamp(25px,3vw,40px);
     line-height: 1.15;
-    text-shadow: 0 0 15px rgba(255, 223, 145, .3);
-    margin-bottom: 17px;
+    text-shadow: 0 0 15px rgba(255,223,145,.3);
+    margin-bottom: 13px;
 }
 
 .message {
-    max-width: 390px;
-    font-size: clamp(13px, 1.35vw, 17px);
-    line-height: 1.7;
+    max-width: 420px;
+    font-size: clamp(13px,1.25vw,16px);
+    line-height: 1.6;
     color: #f5f1e8;
+}
+
+.message p + p {
+    margin-top: 10px;
+}
+
+.message strong {
+    color: var(--gold);
+    font-weight: normal;
 }
 
 .family-name {
     color: var(--gold);
-    font-size: clamp(20px, 2.3vw, 29px);
-    margin-top: 22px;
+    font-size: clamp(20px,2.1vw,27px);
+    margin-top: 14px;
     font-style: italic;
 }
 
 .divider {
     width: 75px;
     height: 1px;
-    margin: 18px auto;
+    margin: 13px auto;
     background: var(--gold);
     box-shadow: 0 0 8px var(--gold);
 }
 
-/* Cuenta regresiva */
+/* CUENTA REGRESIVA */
 
 .countdown-title {
     color: #f8dfaa;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 2px;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
     text-transform: uppercase;
 }
 
 .countdown {
     display: flex;
     justify-content: center;
-    gap: 9px;
+    gap: 8px;
 }
 
 .time-box {
-    min-width: 55px;
-    padding: 9px 7px;
-    border: 1px solid rgba(255, 223, 145, .55);
+    min-width: 53px;
+    padding: 7px 6px;
+    border: 1px solid rgba(255,223,145,.55);
     border-radius: 8px;
     background: rgba(255,255,255,.06);
 }
@@ -337,7 +338,7 @@ html, body {
 .time-box strong {
     display: block;
     color: var(--gold);
-    font-size: 23px;
+    font-size: 22px;
     font-weight: normal;
 }
 
@@ -349,35 +350,27 @@ html, body {
     margin-top: 3px;
 }
 
-/* =========================
-   DECORACIÓN NAVIDEÑA
-========================= */
+/* ÁRBOLES */
 
 .tree {
     position: absolute;
     z-index: 2;
     bottom: 3%;
-    font-size: clamp(48px, 7vw, 92px);
+    font-size: clamp(48px,7vw,92px);
     filter: drop-shadow(0 0 12px rgba(255,223,145,.35));
     animation: treeGlow 3s ease-in-out infinite alternate;
     pointer-events: none;
 }
 
-.tree-left {
-    left: 2.5%;
-}
-
-.tree-right {
-    right: 2.5%;
-    animation-delay: 1s;
-}
+.tree-left { left: 2.5%; }
+.tree-right { right: 2.5%; animation-delay: 1s; }
 
 @keyframes treeGlow {
     from { filter: drop-shadow(0 0 5px rgba(255,223,145,.2)); }
     to { filter: drop-shadow(0 0 17px rgba(255,223,145,.7)); }
 }
 
-/* Nacimiento */
+/* NACIMIENTO */
 
 .nativity {
     position: absolute;
@@ -385,7 +378,7 @@ html, body {
     bottom: 3%;
     left: 50%;
     transform: translateX(-50%);
-    font-size: clamp(25px, 3.3vw, 43px);
+    font-size: clamp(25px,3.3vw,43px);
     white-space: nowrap;
     filter: drop-shadow(0 0 10px rgba(255,223,145,.5));
     animation: nativityGlow 2.5s ease-in-out infinite alternate;
@@ -397,14 +390,14 @@ html, body {
     to { opacity: 1; }
 }
 
-/* Regalos */
+/* REGALOS */
 
 .gifts {
     position: absolute;
     z-index: 2;
     bottom: 4%;
     left: 18%;
-    font-size: clamp(23px, 3vw, 37px);
+    font-size: clamp(23px,3vw,37px);
     animation: giftFloat 3s ease-in-out infinite;
     pointer-events: none;
 }
@@ -416,18 +409,18 @@ html, body {
 }
 
 @keyframes giftFloat {
-    0%, 100% { transform: translateY(0); }
+    0%,100% { transform: translateY(0); }
     50% { transform: translateY(-9px); }
 }
 
-/* Papá Noel */
+/* PAPÁ NOEL */
 
 .santa {
     position: absolute;
     z-index: 3;
     top: 11%;
     left: -100px;
-    font-size: clamp(30px, 4vw, 48px);
+    font-size: clamp(30px,4vw,48px);
     white-space: nowrap;
     pointer-events: none;
     animation: santaFlight 18s linear infinite;
@@ -438,7 +431,7 @@ html, body {
     100% { transform: translateX(calc(100vw + 150px)); }
 }
 
-/* Nieve */
+/* NIEVE */
 
 .snow-layer {
     position: absolute;
@@ -460,15 +453,11 @@ html, body {
 }
 
 @keyframes snowfall {
-    0% {
-        transform: translate3d(0, -20px, 0) rotate(0deg);
-    }
-    100% {
-        transform: translate3d(45px, 110vh, 0) rotate(360deg);
-    }
+    0% { transform: translate3d(0,-20px,0) rotate(0deg); }
+    100% { transform: translate3d(45px,110vh,0) rotate(360deg); }
 }
 
-/* Destellos */
+/* DESTELLOS */
 
 .sparkle {
     position: absolute;
@@ -484,7 +473,7 @@ html, body {
     to { opacity: 1; transform: scale(1.3); }
 }
 
-/* Control de nieve */
+/* CONTROL DE NIEVE */
 
 .snow-control {
     position: absolute;
@@ -493,7 +482,7 @@ html, body {
     bottom: 12px;
     border: 1px solid rgba(255,223,145,.6);
     border-radius: 20px;
-    background: rgba(3, 17, 33, .65);
+    background: rgba(3,17,33,.65);
     color: var(--gold);
     padding: 8px 13px;
     font-family: inherit;
@@ -506,52 +495,49 @@ html, body {
     background: rgba(255,223,145,.18);
 }
 
-/* =========================
-   AJUSTES PARA TABLET Y CELULAR
-========================= */
+/* TABLET */
 
-@media (max-width: 850px) {
+@media (max-width:850px) {
     .family-card {
         width: 88%;
-        height: 68vh;
+        height: 74vh;
         grid-template-columns: 1fr;
-        grid-template-rows: 48% 52%;
+        grid-template-rows: 42% 58%;
         min-height: 0;
     }
 
     .info-panel {
-        padding: 12px 18px;
+        padding: 10px 18px;
     }
 
     .small-title {
-        margin-bottom: 7px;
-        letter-spacing: 3px;
+        margin-bottom: 6px;
     }
 
     .info-panel h1 {
-        margin-bottom: 7px;
+        margin-bottom: 6px;
     }
 
     .message {
-        line-height: 1.45;
+        line-height: 1.4;
     }
 
     .family-name {
-        margin-top: 9px;
+        margin-top: 7px;
     }
 
     .divider {
-        margin: 9px auto;
+        margin: 7px auto;
     }
 
     .tree {
         bottom: 1%;
-        font-size: clamp(34px, 8vw, 65px);
+        font-size: clamp(34px,8vw,65px);
     }
 
     .nativity {
         bottom: 2%;
-        font-size: clamp(20px, 5vw, 32px);
+        font-size: clamp(20px,5vw,32px);
     }
 
     .gifts {
@@ -564,7 +550,9 @@ html, body {
     }
 }
 
-@media (max-width: 520px) {
+/* CELULAR */
+
+@media (max-width:520px) {
     .discover {
         left: 62%;
         top: 68%;
@@ -574,42 +562,46 @@ html, body {
 
     .family-card {
         width: 92%;
-        height: 72vh;
-        grid-template-rows: 43% 57%;
+        height: 76vh;
+        grid-template-rows: 38% 62%;
         border-radius: 15px;
     }
 
     .info-panel {
-        padding: 9px 13px;
+        padding: 7px 12px;
     }
 
     .small-title {
         font-size: 9px;
-        margin-bottom: 5px;
+        margin-bottom: 4px;
     }
 
     .info-panel h1 {
-        font-size: clamp(22px, 6vw, 29px);
+        font-size: clamp(21px,5.8vw,28px);
         margin-bottom: 5px;
     }
 
     .message {
-        font-size: 12px;
+        font-size: 11px;
         line-height: 1.35;
     }
 
+    .message p + p {
+        margin-top: 6px;
+    }
+
     .family-name {
-        font-size: 20px;
-        margin-top: 7px;
+        font-size: 19px;
+        margin-top: 6px;
     }
 
     .divider {
-        margin: 7px auto;
+        margin: 6px auto;
     }
 
     .countdown-title {
         font-size: 9px;
-        margin-bottom: 6px;
+        margin-bottom: 5px;
     }
 
     .countdown {
@@ -617,29 +609,22 @@ html, body {
     }
 
     .time-box {
-        min-width: 45px;
+        min-width: 43px;
         padding: 5px 4px;
     }
 
     .time-box strong {
-        font-size: 18px;
+        font-size: 17px;
     }
 
     .time-box span {
         font-size: 8px;
     }
 
-    .tree-left {
-        left: 0;
-    }
+    .tree-left { left: 0; }
+    .tree-right { right: 0; }
 
-    .tree-right {
-        right: 0;
-    }
-
-    .tree {
-        font-size: 37px;
-    }
+    .tree { font-size: 37px; }
 
     .nativity {
         font-size: 21px;
@@ -668,56 +653,56 @@ html, body {
     }
 }
 
-@media (max-height: 650px) and (min-width: 851px) {
+/* PANTALLAS BAJAS */
+
+@media (max-height:650px) and (min-width:851px) {
     .family-card {
-        height: 68vh;
+        height: 76vh;
         min-height: 0;
     }
 
     .info-panel {
-        padding: 12px 22px;
-    }
-
-    .info-panel h1 {
-        margin-bottom: 8px;
+        padding: 8px 18px;
     }
 
     .message {
-        line-height: 1.4;
+        font-size: 12px;
+        line-height: 1.35;
     }
 
     .family-name {
-        margin-top: 10px;
+        margin-top: 7px;
     }
 
     .divider {
-        margin: 9px auto;
+        margin: 7px auto;
     }
 }
 
-@media (max-height: 700px) and (max-width: 850px) {
+@media (max-height:700px) and (max-width:850px) {
     .family-card {
-        height: 76vh;
+        height: 79vh;
     }
 
     .info-panel {
-        padding: 7px 12px;
+        padding: 5px 10px;
     }
 
     .message {
-        font-size: 11px;
+        font-size: 10px;
+        line-height: 1.3;
     }
 
     .family-name {
-        margin-top: 5px;
+        margin-top: 4px;
     }
 
     .divider {
-        margin: 5px auto;
+        margin: 4px auto;
     }
 
     .countdown-title {
-        margin-bottom: 4px;
+        margin-bottom: 3px;
     }
 }
 </style>
@@ -743,10 +728,9 @@ html, body {
     <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
 </audio>
 
-<!-- ESCENARIO PRINCIPAL -->
+<!-- ESCENARIO FAMILIAR -->
 <main class="main-content" id="mainContent">
 
-    <!-- Luces -->
     <div class="light-string" aria-hidden="true">
         <span class="bulb"></span>
         <span class="bulb"></span>
@@ -763,27 +747,27 @@ html, body {
         <span class="bulb"></span>
     </div>
 
-    <!-- Estrellas -->
+    <!-- ESTRELLAS -->
     <div class="star star-one">✦</div>
     <div class="star star-two">✧</div>
     <div class="star star-three">✦</div>
     <div class="star star-four">✧</div>
 
-    <!-- Papá Noel -->
+    <!-- PAPÁ NOEL -->
     <div class="santa">🎅🏻 🛷</div>
 
-    <!-- Árboles -->
+    <!-- ÁRBOLES -->
     <div class="tree tree-left">🎄</div>
     <div class="tree tree-right">🎄</div>
 
-    <!-- Regalos -->
+    <!-- REGALOS -->
     <div class="gifts">🎁 🎁</div>
     <div class="gifts gifts-right">🎁 🎁</div>
 
-    <!-- Nacimiento -->
+    <!-- NACIMIENTO -->
     <div class="nativity">🌟 👼🏻 🐑 🐑</div>
 
-    <!-- Destellos -->
+    <!-- DESTELLOS -->
     <div class="sparkle" style="top:28%;left:7%">✧</div>
     <div class="sparkle" style="top:35%;right:8%">✦</div>
     <div class="sparkle" style="top:70%;left:8%">✧</div>
@@ -791,7 +775,7 @@ html, body {
     <div class="sparkle" style="top:24%;left:22%">✧</div>
     <div class="sparkle" style="top:25%;right:22%">✧</div>
 
-    <!-- Foto y mensaje familiar -->
+    <!-- FOTO Y MENSAJE -->
     <section class="family-card">
 
         <div class="photo-panel">
@@ -808,11 +792,28 @@ html, body {
 
             <h1>A la espera de Navidad</h1>
 
-            <p class="message">
-                Que la magia de esta Navidad ilumine nuestro hogar,
-                llene nuestros corazones de alegría y nos recuerde
-                que el mejor regalo siempre será estar juntos.
-            </p>
+            <div class="message">
+
+                <p>
+                    Que la magia de esta Navidad ilumine nuestro hogar,
+                    llene nuestros corazones de alegría y nos recuerde
+                    que el mejor regalo siempre será estar juntos.
+                </p>
+
+                <p>
+                    Pero, sobre todo, que nunca olvidemos el verdadero
+                    significado de esta celebración:
+                    <strong>esperar con fe y amor el nacimiento de
+                    nuestro Señor Jesucristo</strong>, quien llega al
+                    mundo para regalarnos esperanza, paz y salvación.
+                </p>
+
+                <p>
+                    Que Jesús nazca cada día en nuestros corazones
+                    y que su luz guíe siempre a nuestra familia.
+                </p>
+
+            </div>
 
             <p class="family-name">Familia Saravia</p>
 
@@ -821,6 +822,7 @@ html, body {
             <p class="countdown-title">La Navidad está llegando</p>
 
             <div class="countdown">
+
                 <div class="time-box">
                     <strong id="days">00</strong>
                     <span>DÍAS</span>
@@ -840,15 +842,16 @@ html, body {
                     <strong id="seconds">00</strong>
                     <span>SEG</span>
                 </div>
+
             </div>
 
         </div>
     </section>
 
-    <!-- Nieve -->
+    <!-- NIEVE -->
     <div class="snow-layer" id="snowLayer"></div>
 
-    <!-- Control -->
+    <!-- CONTROL -->
     <button class="snow-control" id="snowControl">
         ❄ Más nieve
     </button>
@@ -856,34 +859,52 @@ html, body {
 </main>
 
 <script>
-/* =========================
-   INGRESO Y MÚSICA
-========================= */
+
+/* INGRESO Y MÚSICA */
 
 const discover = document.getElementById("discover");
 const cover = document.getElementById("cover");
 const mainContent = document.getElementById("mainContent");
 const music = document.getElementById("christmasMusic");
 
+let musicStarted = false;
+
+async function startMusic() {
+    if (musicStarted) return;
+
+    music.volume = 0.8;
+    music.muted = false;
+
+    try {
+        await music.play();
+        musicStarted = true;
+        console.log("Música reproduciéndose correctamente.");
+    } catch (error) {
+        console.error("No se pudo iniciar la música:", error);
+    }
+}
+
 discover.addEventListener("click", async function () {
 
     cover.classList.add("hidden");
     mainContent.classList.add("active");
 
-    music.volume = 0.65;
-
-    try {
-        await music.play();
-    } catch (error) {
-        console.log("El navegador no permitió iniciar el audio:", error);
-    }
+    await startMusic();
 
     createSnow(90);
 });
 
-/* =========================
-   NIEVE ANIMADA
-========================= */
+music.addEventListener("canplay", function () {
+    if (!musicStarted && mainContent.classList.contains("active")) {
+        startMusic();
+    }
+});
+
+music.addEventListener("error", function () {
+    console.error("Error al cargar el archivo MP3.");
+});
+
+/* NIEVE ANIMADA */
 
 const snowLayer = document.getElementById("snowLayer");
 let snowAmount = 90;
@@ -897,14 +918,10 @@ function createSnow(amount) {
         flake.className = "snowflake";
         flake.textContent = Math.random() > 0.5 ? "❄" : "•";
 
-        const size = Math.random() * 10 + 5;
-        const duration = Math.random() * 10 + 8;
-        const delay = Math.random() * 15;
-
         flake.style.left = Math.random() * 100 + "%";
-        flake.style.fontSize = size + "px";
-        flake.style.animationDuration = duration + "s";
-        flake.style.animationDelay = "-" + delay + "s";
+        flake.style.fontSize = (Math.random() * 10 + 5) + "px";
+        flake.style.animationDuration = (Math.random() * 10 + 8) + "s";
+        flake.style.animationDelay = "-" + (Math.random() * 15) + "s";
         flake.style.opacity = Math.random() * 0.65 + 0.25;
 
         snowLayer.appendChild(flake);
@@ -922,51 +939,38 @@ snowControl.addEventListener("click", function () {
         snowAmount === 180 ? "❄ Menos nieve" : "❄ Más nieve";
 });
 
-/* =========================
-   CUENTA REGRESIVA
-========================= */
+/* CUENTA REGRESIVA */
 
 function updateCountdown() {
 
     const christmas = new Date(2026, 11, 25, 0, 0, 0).getTime();
     const now = new Date().getTime();
-
-    let difference = christmas - now;
+    const difference = christmas - now;
 
     if (difference < 0) {
-        document.getElementById("days").textContent = "00";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
+        ["days", "hours", "minutes", "seconds"].forEach(id => {
+            document.getElementById(id).textContent = "00";
+        });
         return;
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
-
     document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
+        String(Math.floor(difference / 86400000)).padStart(2, "0");
 
     document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
+        String(Math.floor((difference / 3600000) % 24)).padStart(2, "0");
 
     document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
+        String(Math.floor((difference / 60000) % 60)).padStart(2, "0");
 
     document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+        String(Math.floor((difference / 1000) % 60)).padStart(2, "0");
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-
-/* =========================
-   INICIAR ESCENARIO
-========================= */
-
 createSnow(90);
+
 </script>
 
 </body>
