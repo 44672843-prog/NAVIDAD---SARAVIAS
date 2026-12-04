@@ -28,7 +28,7 @@ body {
     overflow-x: hidden;
 }
 
-/* ESCENARIO CON LA ILUSTRACIÓN ORIGINAL */
+/* IMAGEN DE PORTADA */
 
 .scene {
     position: fixed;
@@ -47,8 +47,6 @@ body {
     transform: scale(1);
     transition: transform .3s ease;
 }
-
-/* BRILLO CINEMATOGRÁFICO */
 
 .scene::after {
     content: "";
@@ -128,51 +126,45 @@ body {
     }
 }
 
-/* PORTADA TRANSPARENTE */
+/* PORTADA */
 
 .welcome {
     position: fixed;
     inset: 0;
     z-index: 10;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    padding: 0 15px 7vh;
-    background: transparent;
+    pointer-events: none;
     transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
 .welcome.hidden {
     opacity: 0;
     visibility: hidden;
-    pointer-events: none;
 }
 
-/* BOTÓN SUPERPUESTO */
+/* BOTÓN INVISIBLE SOBRE EL BOTÓN DE LA IMAGEN */
 
 .discover {
-    padding: 15px 30px;
-    border: 1px solid #fff2bd;
+    position: absolute;
+    left: 50%;
+    top: 82%;
+    transform: translate(-50%, -50%);
+    width: 230px;
+    height: 55px;
+    padding: 0;
+    border: none;
     border-radius: 50px;
-    background: linear-gradient(135deg, #fff0b4, #d89a37);
-    color: #38210a;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
     cursor: pointer;
-    box-shadow: 0 0 25px #ffda75aa;
-    transition: .3s;
-    animation: buttonGlow 2s infinite alternate;
+    box-shadow: none;
+    pointer-events: auto;
+    animation: none;
 }
 
 .discover:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 40px #ffda75;
-}
-
-@keyframes buttonGlow {
-    from { box-shadow: 0 0 12px #ffda7588; }
-    to { box-shadow: 0 0 30px #ffda75; }
+    transform: translate(-50%, -50%);
+    box-shadow: none;
 }
 
 /* CONTENIDO FAMILIAR */
@@ -266,7 +258,7 @@ body {
     margin-top: 25px;
 }
 
-/* BOTÓN DE MÚSICA */
+/* CONTROL DE MÚSICA */
 
 .music-note {
     position: fixed;
@@ -286,20 +278,17 @@ body {
     display: block;
 }
 
-/* ADAPTACIÓN A CELULARES */
+/* CELULARES */
 
 @media (max-width: 650px) {
     .scene img {
         object-position: center;
     }
 
-    .welcome {
-        padding-bottom: 7vh;
-    }
-
     .discover {
-        padding: 13px 24px;
-        font-size: 13px;
+        top: 82%;
+        width: 190px;
+        height: 48px;
     }
 
     .family-card {
@@ -322,13 +311,13 @@ body {
 
 <body>
 
-<!-- MÚSICA NAVIDEÑA -->
+<!-- MÚSICA -->
 
 <audio id="christmasMusic" loop preload="auto">
     <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
 </audio>
 
-<!-- IMAGEN COMPLETA DE NAVIDAD -->
+<!-- IMAGEN ORIGINAL DE PORTADA -->
 
 <div class="scene">
     <img
@@ -340,7 +329,7 @@ body {
 <div class="stars"></div>
 <div class="snow" id="snow"></div>
 
-<!-- DESTELLOS NAVIDEÑOS -->
+<!-- DESTELLOS -->
 
 <div class="sparkle" style="top:18%;left:15%">✦</div>
 <div class="sparkle" style="top:32%;left:78%;animation-delay:.8s">✧</div>
@@ -348,17 +337,20 @@ body {
 <div class="sparkle" style="top:12%;left:60%;animation-delay:1.6s">✧</div>
 <div class="sparkle" style="top:75%;left:85%;animation-delay:.5s">✦</div>
 
-<!-- PORTADA: SOLO EL BOTÓN -->
+<!-- PORTADA: BOTÓN INVISIBLE SOBRE EL BOTÓN DIBUJADO -->
 
 <section class="welcome" id="welcome">
 
-    <button class="discover" id="discover">
-        DESCUBRIR LA MAGIA ✨
+    <button
+        class="discover"
+        id="discover"
+        aria-label="Descubrir la magia"
+        title="Descubrir la magia">
     </button>
 
 </section>
 
-<!-- PÁGINA FAMILIAR -->
+<!-- CONTENIDO PRINCIPAL -->
 
 <main class="main-content" id="mainContent">
 
@@ -415,7 +407,7 @@ body {
 
 </main>
 
-<!-- CONTROL DE MÚSICA -->
+<!-- BOTÓN PARA CONTROLAR LA MÚSICA -->
 
 <button class="music-note" id="musicToggle">
     ♫ Música
@@ -448,7 +440,7 @@ for (let i = 0; i < 100; i++) {
     snow.appendChild(flake);
 }
 
-/* INICIO DE LA EXPERIENCIA */
+/* INICIAR EXPERIENCIA NAVIDEÑA */
 
 const music = document.getElementById("christmasMusic");
 const welcome = document.getElementById("welcome");
@@ -460,7 +452,7 @@ document.getElementById("discover").addEventListener("click", async () => {
     try {
         await music.play();
     } catch (error) {
-        console.log("El navegador no permitió iniciar la música:", error);
+        console.log("No se pudo iniciar la música:", error);
     }
 
     welcome.classList.add("hidden");
@@ -533,7 +525,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* MOVIMIENTO SUAVE CON EL RATÓN */
+/* MOVIMIENTO SUAVE DE LA PORTADA */
 
 document.addEventListener("mousemove", event => {
 
