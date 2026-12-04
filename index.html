@@ -52,13 +52,8 @@ html, body {
     display: block;
 }
 
-.cover.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-/* Toda la portada es clicable */
+/* La portada completa funciona como botón.
+   El botón dorado ya está dibujado en la imagen. */
 
 .discover {
     position: absolute;
@@ -70,57 +65,18 @@ html, body {
     cursor: pointer;
     z-index: 10;
     -webkit-tap-highlight-color: transparent;
+    outline: none;
 }
 
-/* Botón superpuesto sobre el texto de la imagen */
+.discover:focus-visible {
+    outline: 2px solid rgba(255,223,145,.9);
+    outline-offset: -8px;
+}
 
-.discover-text {
-    position: absolute;
-    left: 79%;
-    top: 73.8%;
-    transform: translate(-50%, -50%);
-    width: min(29%, 390px);
-    padding: 12px 8px;
-    color: #07172d;
-    background: #ffdf00;
-    border: 3px solid #fff;
-    border-radius: 50px;
-    font-family: Arial, sans-serif;
-    font-size: clamp(12px, 1.35vw, 21px);
-    font-weight: 900;
-    letter-spacing: .8px;
-    line-height: 1.25;
-    text-align: center;
-    box-shadow:
-        0 0 0 4px rgba(255,223,0,.3),
-        0 0 20px #fff,
-        0 0 38px #ffdf00,
-        0 7px 20px rgba(0,0,0,.7);
+.cover.hidden {
+    opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    animation: magicBlink 1s infinite;
-}
-
-.discover-text .hand {
-    display: inline-block;
-    animation: handPoint .7s infinite alternate;
-}
-
-@keyframes magicBlink {
-    0%, 100% {
-        opacity: 1;
-        background: #ffdf00;
-        transform: translate(-50%, -50%) scale(1);
-    }
-    50% {
-        opacity: .78;
-        background: #fff;
-        transform: translate(-50%, -50%) scale(1.05);
-    }
-}
-
-@keyframes handPoint {
-    from { transform: translateY(-3px); }
-    to { transform: translateY(5px); }
 }
 
 /* ================= ESCENARIO ================= */
@@ -900,23 +856,13 @@ html, body {
 
     .cover img {
         object-fit: cover;
-        object-position: 70% center;
+        object-position: 78% center;
     }
 
     .discover {
         inset: 0;
         width: 100%;
         height: 100%;
-    }
-
-    .discover-text {
-        left: 50%;
-        top: 73%;
-        width: min(82%, 340px);
-        padding: 12px 7px;
-        font-size: clamp(12px, 3.5vw, 17px);
-        letter-spacing: .5px;
-        border-width: 2px;
     }
 
     .family-card {
@@ -997,31 +943,27 @@ html, body {
     .family-name { margin-top: 4px; }
     .divider { margin: 4px auto; }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- PORTADA DE INGRESO -->
+<!-- PORTADA NAVIDEÑA -->
 <section class="cover" id="cover">
 
     <img
         src="a_magical_winter_night_christmas_scene_highly_det%20(2).png"
-        alt="Portada navideña"
+        alt="A la espera de Navidad en invierno mágico"
     >
 
+    <!-- El botón dorado está dentro de la imagen.
+         Esta capa transparente permite tocarlo sin duplicarlo. -->
     <button
         class="discover"
         id="discover"
-        aria-label="Toca aquí y descubre la magia"
-    >
-        <span class="discover-text">
-            <span class="hand">👇</span>
-            TOCA AQUÍ Y DESCUBRE LA MAGIA
-            <span class="hand">👇</span>
-        </span>
-    </button>
+        aria-label="Descubrir la magia y entrar"
+        title="Descubrir la magia"
+    ></button>
 
 </section>
 
@@ -1216,6 +1158,8 @@ const mainContent = document.getElementById("mainContent");
 const music = document.getElementById("christmasMusic");
 
 let musicStarted = false;
+
+/* INGRESO A LA EXPERIENCIA NAVIDEÑA */
 
 async function startMusic() {
     if (musicStarted) return;
