@@ -14,9 +14,7 @@
     --verde: #087047;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
     min-height: 100%;
@@ -230,6 +228,45 @@ body {
     text-align: center;
     text-shadow: 0 2px 5px #000;
     letter-spacing: .5px;
+}
+
+/* REPRODUCTOR DE MÚSICA */
+
+.reproductor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 16px auto 0;
+    position: relative;
+    z-index: 25;
+}
+
+.boton-musica {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 23px;
+    border: 1px solid #ffdf83;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #b30c1d, #087047);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,.4);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.boton-musica:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 18px rgba(255,223,131,.45);
+}
+
+.icono-musica {
+    font-size: 17px;
 }
 
 /* CONTENIDO CENTRAL */
@@ -480,6 +517,15 @@ body {
         line-height: 1.4;
     }
 
+    .reproductor {
+        margin-top: 13px;
+    }
+
+    .boton-musica {
+        font-size: 11px;
+        padding: 10px 18px;
+    }
+
     .zona {
         flex-direction: column;
         gap: 16px;
@@ -613,6 +659,14 @@ body {
         margin-top: 6px;
     }
 
+    .reproductor {
+        margin-top: 10px;
+    }
+
+    .boton-musica {
+        padding: 9px 20px;
+    }
+
     .zona {
         margin-top: 15px;
     }
@@ -733,6 +787,19 @@ body {
         ✨ La magia de compartir, amar y estar unidos ✨
     </div>
 
+    <!-- REPRODUCTOR DE MÚSICA -->
+    <div class="reproductor">
+        <button class="boton-musica" id="botonMusica" onclick="controlarMusica()">
+            <span class="icono-musica">♫</span>
+            <span id="textoBoton">ESCUCHAR MÚSICA NAVIDEÑA</span>
+        </button>
+
+        <audio id="musicaNavidad" loop preload="metadata">
+            <source src="nra-lab-christmas-640867.mp3" type="audio/mpeg">
+            Tu navegador no admite audio.
+        </audio>
+    </div>
+
     <section class="zona">
 
         <div class="calendario">
@@ -764,6 +831,27 @@ body {
 </main>
 
 <script>
+
+/* CONTROL DE MÚSICA NAVIDEÑA */
+
+function controlarMusica() {
+    const musica = document.getElementById("musicaNavidad");
+    const texto = document.getElementById("textoBoton");
+    const boton = document.getElementById("botonMusica");
+
+    if (musica.paused) {
+        musica.play().then(() => {
+            texto.textContent = "PAUSAR MÚSICA";
+            boton.querySelector(".icono-musica").textContent = "♫";
+        }).catch(() => {
+            texto.textContent = "INTENTAR DE NUEVO";
+            alert("No se pudo reproducir la música. Comprueba que el archivo MP3 esté en la misma carpeta que index.html.");
+        });
+    } else {
+        musica.pause();
+        texto.textContent = "ESCUCHAR MÚSICA NAVIDEÑA";
+    }
+}
 
 /* CUENTA REGRESIVA */
 
