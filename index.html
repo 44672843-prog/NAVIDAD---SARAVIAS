@@ -4,14 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07172d">
 <title>A la espera de Navidad en invierno mágico</title>
 
 <style>
 :root {
-    --gold: #f8d98b;
-    --gold-light: #fff0bd;
-    --blue: #06172d;
-    --ice: #c9f3ff;
+    --oro: #f4d58b;
+    --oro-claro: #fff1c6;
+    --azul: #07172d;
+    --cristal: rgba(12, 37, 66, .76);
 }
 
 * {
@@ -22,543 +23,771 @@ html, body {
     margin: 0;
     min-height: 100%;
     font-family: Georgia, "Times New Roman", serif;
-    background: #06172d;
-    color: white;
+    background: #061326;
+    color: #fff7e8;
+}
+
+body {
     overflow-x: hidden;
 }
 
-/* ================= PRIMERA PANTALLA ================= */
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
 
-.cover {
+/* ================= PORTADA ================= */
+
+#portada {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background:
-        radial-gradient(circle at center, #193b59, #06172d 75%);
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 12px;
-    overflow: hidden;
+    align-items: center;
+    background:
+        radial-gradient(circle at center, #18385a, #061326 75%);
     transition: opacity 1s ease, visibility 1s ease;
+    overflow: hidden;
 }
 
-.cover.hidden {
+#portada.oculta {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
 
-.cover-image {
-    position: absolute;
-    inset: 0;
+.portada-contenedor {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagen-portada {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    object-position: center;
-}
-
-.cover::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        transparent 55%,
-        rgba(1, 12, 28, .28)
-    );
-    pointer-events: none;
-}
-
-/* Botón integrado al estilo de la portada */
-
-.enter-button {
-    position: absolute;
-    z-index: 5;
-    left: 50%;
-    top: 76%;
-    transform: translate(-50%, -50%);
-    width: min(82%, 390px);
-    padding: 15px 18px;
-    border: 2px solid #f8df9c;
-    border-radius: 8px;
-    color: #fff2c8;
-    background:
-        linear-gradient(180deg, #8c5a2b, #4d2c18 55%, #29180f);
-    box-shadow:
-        0 0 0 3px rgba(255, 226, 159, .2),
-        0 0 18px rgba(255, 219, 137, .75),
-        inset 0 1px 5px rgba(255,255,255,.4),
-        inset 0 -5px 10px rgba(0,0,0,.35);
-    font-family: Georgia, serif;
-    font-size: clamp(13px, 3.5vw, 19px);
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    text-shadow: 1px 2px 3px #29180f;
-    cursor: pointer;
-    animation: buttonGlow 1.8s infinite ease-in-out;
-}
-
-.enter-button::before,
-.enter-button::after {
-    content: "✦";
-    color: #ffe7a8;
-    margin: 0 9px;
-}
-
-@keyframes buttonGlow {
-    0%, 100% {
-        box-shadow: 0 0 12px rgba(255,219,137,.55),
-        inset 0 1px 5px rgba(255,255,255,.4);
-    }
-    50% {
-        box-shadow: 0 0 27px rgba(255,230,165,1),
-        inset 0 1px 8px rgba(255,255,255,.65);
-    }
-}
-
-/* ================= SEGUNDA PANTALLA ================= */
-
-#mainContent {
-    display: none;
-    position: relative;
-    min-height: 100vh;
-    overflow: hidden;
-    padding: 35px 15px 65px;
-    background:
-        radial-gradient(ellipse at top, rgba(35,91,130,.65), transparent 55%),
-        linear-gradient(180deg, #071c35 0%, #0b3454 55%, #06172d 100%);
-}
-
-#mainContent.visible {
     display: block;
 }
 
-.background-glow {
-    position: fixed;
+.boton-entrada {
+    position: absolute;
+    left: 50%;
+    bottom: max(7%, 28px);
+    transform: translateX(-50%);
+    width: min(88%, 390px);
+    padding: 15px 18px;
+    border: 1px solid rgba(255, 226, 159, .95);
+    border-radius: 9px;
+    color: #fff1c9;
+    background:
+        linear-gradient(145deg,
+        rgba(91, 52, 25, .94),
+        rgba(31, 25, 31, .96));
+    box-shadow:
+        0 0 12px rgba(255, 211, 126, .5),
+        0 0 32px rgba(255, 211, 126, .25),
+        inset 0 0 12px rgba(255, 231, 173, .15);
+    font-size: clamp(12px, 3.2vw, 17px);
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    text-align: center;
+    animation: brilloBoton 2s infinite ease-in-out;
+    z-index: 5;
+}
+
+.boton-entrada::before,
+.boton-entrada::after {
+    content: "✧";
+    color: var(--oro);
+    margin: 0 9px;
+}
+
+@keyframes brilloBoton {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 211, 126, .35),
+        inset 0 0 10px rgba(255, 231, 173, .1);
+    }
+    50% {
+        box-shadow: 0 0 23px rgba(255, 211, 126, .85),
+        0 0 42px rgba(255, 211, 126, .3),
+        inset 0 0 15px rgba(255, 231, 173, .2);
+    }
+}
+
+/* ================= ESCENA NAVIDEÑA ================= */
+
+#experiencia {
+    display: none;
+    position: relative;
+    min-height: 100vh;
+    padding: 38px 15px 80px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(37, 80, 119, .65), transparent 60%),
+        linear-gradient(180deg, #07172d 0%, #102c4b 52%, #07172d 100%);
+}
+
+#experiencia.visible {
+    display: block;
+    animation: aparecer 1.5s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cielo {
+    position: absolute;
     inset: 0;
+    z-index: -4;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,.12), transparent 2px),
+        radial-gradient(circle at 80% 28%, rgba(255,255,255,.14), transparent 2px),
+        radial-gradient(circle at 55% 8%, rgba(255,255,255,.2), transparent 2px);
+}
+
+.luna {
+    position: absolute;
+    top: 42px;
+    right: 12%;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #fff0c7;
+    box-shadow: 0 0 25px #ffe6a5, 0 0 75px rgba(255,231,173,.5);
+    opacity: .9;
+    z-index: -2;
+}
+
+.luna::after {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    left: 20px;
+    top: -9px;
+    border-radius: 50%;
+    background: #102a47;
+}
+
+/* Árboles */
+
+.arbol {
+    position: absolute;
+    bottom: 65px;
+    width: 0;
+    height: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-bottom: 230px solid #0b493d;
+    filter: drop-shadow(0 0 13px rgba(0,0,0,.35));
+    z-index: -1;
+}
+
+.arbol::before {
+    content: "";
+    position: absolute;
+    top: 65px;
+    left: -95px;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-bottom: 180px solid #0c6048;
+}
+
+.arbol::after {
+    content: "";
+    position: absolute;
+    top: 130px;
+    left: -115px;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-bottom: 155px solid #0a3c34;
+}
+
+.arbol.izquierdo {
+    left: -105px;
+    transform: scale(.95);
+}
+
+.arbol.derecho {
+    right: -105px;
+    transform: scale(.95);
+}
+
+.tronco {
+    position: absolute;
+    bottom: 0;
+    left: -13px;
+    width: 26px;
+    height: 75px;
+    background: linear-gradient(90deg, #49301f, #91613c, #49301f);
+    z-index: -1;
+}
+
+/* Luces de los árboles */
+
+.luces {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
     pointer-events: none;
     background:
-        radial-gradient(circle at 10% 20%, rgba(255,255,255,.12), transparent 18%),
-        radial-gradient(circle at 90% 35%, rgba(173,231,255,.12), transparent 20%);
+        radial-gradient(circle at 9% 67%, #ffe8a3 0 3px, transparent 5px),
+        radial-gradient(circle at 15% 56%, #e5f8ff 0 3px, transparent 5px),
+        radial-gradient(circle at 7% 45%, #ffe8a3 0 3px, transparent 5px),
+        radial-gradient(circle at 91% 65%, #ffe8a3 0 3px, transparent 5px),
+        radial-gradient(circle at 85% 55%, #e5f8ff 0 3px, transparent 5px),
+        radial-gradient(circle at 94% 43%, #ffe8a3 0 3px, transparent 5px);
+    animation: parpadeo 2.5s infinite alternate;
 }
 
-/* Luces navideñas */
-
-.lights {
-    position: absolute;
-    top: 8px;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-    z-index: 4;
-    pointer-events: none;
-}
-
-.light {
-    width: 10px;
-    height: 15px;
-    border-radius: 50%;
-    background: #ffe6a1;
-    box-shadow: 0 0 13px 5px rgba(255,220,130,.8);
-    animation: blink 1.5s infinite alternate;
-}
-
-.light:nth-child(2n) {
-    background: #b7efff;
-    box-shadow: 0 0 13px 5px rgba(157,224,255,.8);
-    animation-delay: .5s;
-}
-
-.light:nth-child(3n) {
-    animation-delay: .9s;
-}
-
-@keyframes blink {
+@keyframes parpadeo {
     from { opacity: .35; }
     to { opacity: 1; }
 }
 
-/* Decoración lateral */
+/* Esferas colgantes */
 
-.side-decoration {
-    position: fixed;
-    bottom: 12%;
-    font-size: clamp(35px, 6vw, 75px);
-    opacity: .85;
-    z-index: 1;
-    filter: drop-shadow(0 0 12px rgba(255,255,255,.45));
-    animation: floatDecoration 4s ease-in-out infinite;
-    pointer-events: none;
+.esfera {
+    position: absolute;
+    top: 0;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    z-index: -1;
+    box-shadow: inset -12px -10px 18px rgba(0,0,0,.3),
+                0 0 22px rgba(255,219,150,.2);
+    animation: balanceo 4s ease-in-out infinite;
 }
 
-.side-left {
-    left: 2%;
+.esfera::before {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 9px;
+    left: 26px;
+    top: -7px;
+    border: 2px solid #d6b56b;
+    background: #b38a48;
 }
 
-.side-right {
-    right: 2%;
-    animation-delay: 1.5s;
+.esfera::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    left: 32px;
+    width: 1px;
+    height: 90px;
+    background: linear-gradient(#b89b65, #f4d58b);
 }
 
-@keyframes floatDecoration {
-    0%, 100% { transform: translateY(0) rotate(-3deg); }
-    50% { transform: translateY(-18px) rotate(3deg); }
+.esfera.roja {
+    left: 9%;
+    background: radial-gradient(circle at 30% 25%, #ffb1a0, #a6192b 55%, #4a0712);
 }
 
-/* Contenido */
+.esfera.dorada {
+    right: 11%;
+    top: 35px;
+    background: radial-gradient(circle at 30% 25%, #fff0b0, #c08b28 55%, #68410d);
+    animation-delay: 1s;
+}
 
-.content {
+.esfera.azul {
+    left: 25%;
+    top: 95px;
+    width: 42px;
+    height: 42px;
+    background: radial-gradient(circle at 30% 25%, #c9f3ff, #28618b 60%, #10263e);
+    animation-delay: 1.7s;
+}
+
+@keyframes balanceo {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(7deg); }
+}
+
+/* Cascanueces decorativos */
+
+.cascanueces {
+    position: absolute;
+    bottom: 95px;
+    width: 48px;
+    height: 115px;
+    z-index: -1;
+    border-radius: 13px 13px 5px 5px;
+    background: linear-gradient(90deg, #7e0c20, #d52c36, #7e0c20);
+    border: 2px solid #e7c36e;
+    box-shadow: 0 0 15px rgba(255,210,120,.18);
+}
+
+.cascanueces::before {
+    content: "";
+    position: absolute;
+    top: -34px;
+    left: 5px;
+    width: 34px;
+    height: 35px;
+    border-radius: 9px 9px 13px 13px;
+    background: linear-gradient(90deg, #b97940, #f4c48c, #a96535);
+    border: 2px solid #e9c675;
+}
+
+.cascanueces::after {
+    content: "✦";
+    position: absolute;
+    top: -54px;
+    left: 12px;
+    font-size: 25px;
+    color: #f5d98c;
+    text-shadow: 0 0 8px #ffdc8a;
+}
+
+.cascanueces.izq {
+    left: 4%;
+}
+
+.cascanueces.der {
+    right: 4%;
+    transform: scaleX(-1);
+}
+
+.cinturon {
+    position: absolute;
+    top: 60px;
+    width: 100%;
+    height: 10px;
+    background: #e5bd62;
+    border-top: 1px solid #fff0bd;
+    border-bottom: 1px solid #9c6b24;
+}
+
+.botas {
+    position: absolute;
+    bottom: -13px;
+    left: 2px;
+    width: 44px;
+    height: 15px;
+    border-radius: 5px;
+    background: #171c29;
+    border: 1px solid #d8b76c;
+}
+
+/* Suelo helado */
+
+.suelo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 95px;
+    z-index: -1;
+    background:
+        linear-gradient(180deg, rgba(215,245,255,.05), rgba(195,235,255,.3)),
+        linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+    border-top: 2px solid rgba(223,247,255,.5);
+    box-shadow: 0 -12px 35px rgba(202,239,255,.13);
+}
+
+.suelo::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    width: 100%;
+    height: 2px;
+    background: rgba(255,255,255,.24);
+    filter: blur(3px);
+}
+
+/* ================= CONTENIDO CENTRAL ================= */
+
+.contenido {
     position: relative;
-    z-index: 5;
+    z-index: 2;
     width: min(100%, 900px);
     margin: 0 auto;
     text-align: center;
 }
 
-.main-title {
-    color: var(--gold-light);
-    font-size: clamp(29px, 5vw, 48px);
-    margin: 25px 0 10px;
+.titulo {
+    margin: 0 auto 10px;
+    color: #ffedbd;
+    font-size: clamp(27px, 5vw, 43px);
+    font-weight: normal;
+    letter-spacing: 2px;
     text-shadow:
-        0 0 8px #f5d98d,
-        0 0 20px rgba(255,218,130,.6),
-        2px 3px 5px #000;
+        0 0 8px rgba(255,220,150,.8),
+        0 0 25px rgba(255,220,150,.35),
+        2px 3px 4px #061326;
 }
 
-.subtitle {
-    color: #d9f3ff;
-    font-size: clamp(16px, 3vw, 21px);
-    margin: 0 auto 25px;
-    text-shadow: 0 2px 5px #001;
+.subtitulo {
+    color: #d8efff;
+    font-size: clamp(13px, 2.5vw, 17px);
+    letter-spacing: 3px;
+    margin: 0 0 28px;
 }
 
-/* Marco de fotografía */
+/* Marco mágico de fotografía */
 
-.photo-frame {
+.marco-foto {
     position: relative;
-    width: min(88%, 560px);
-    margin: 25px auto;
-    padding: 13px;
-    border: 3px solid #f3d78d;
+    width: min(94%, 650px);
+    margin: 0 auto 30px;
+    padding: 12px;
     border-radius: 18px;
-    background: linear-gradient(145deg, #fff0bb, #8b652e, #f8e4a9);
+    background:
+        linear-gradient(135deg,
+        #fff0bd,
+        #9c783c 18%,
+        #f7dfa0 35%,
+        #765321 52%,
+        #f9e6af 72%,
+        #a57c3f);
     box-shadow:
-        0 0 15px rgba(255,224,153,.8),
-        0 0 40px rgba(133,220,255,.4),
-        inset 0 0 12px rgba(255,255,255,.8);
+        0 0 15px rgba(255,222,155,.65),
+        0 0 45px rgba(174,219,255,.25),
+        0 18px 45px rgba(0,0,0,.5);
 }
 
-.photo-frame::before {
-    content: "❄  ✨  ❄  ✨  ❄";
+.marco-foto::before {
+    content: "✧  ❄  ✧";
     position: absolute;
-    top: -23px;
-    left: 0;
-    width: 100%;
-    color: #e4f8ff;
-    font-size: 21px;
-    letter-spacing: 7px;
-    text-shadow: 0 0 10px #b8efff;
+    z-index: 3;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff0bd;
+    font-size: 24px;
+    letter-spacing: 9px;
+    text-shadow: 0 0 12px #fff;
+    white-space: nowrap;
 }
 
-.family-photo {
+.marco-interior {
+    position: relative;
+    padding: 8px;
+    border: 1px solid rgba(255,245,213,.8);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #e4f3ff, #8caec7, #f9e7b8);
+}
+
+.foto-familiar {
     display: block;
     width: 100%;
-    max-height: 570px;
+    max-height: 590px;
     object-fit: contain;
     object-position: center;
-    background: #07172a;
-    border-radius: 9px;
+    border-radius: 5px;
+    background: #07172d;
+    box-shadow: 0 0 20px rgba(4,17,35,.6);
 }
 
-/* Mensaje familiar */
+/* Destellos sobre el marco */
 
-.message {
-    width: min(95%, 760px);
-    margin: 30px auto;
-    padding: 25px 22px;
-    border: 1px solid rgba(255,225,160,.7);
-    border-radius: 18px;
-    background: rgba(3, 20, 39, .76);
-    box-shadow: 0 0 22px rgba(154,222,255,.18);
-    color: #fff4d8;
-    font-size: clamp(16px, 2.5vw, 20px);
-    line-height: 1.8;
+.destello {
+    position: absolute;
+    color: #fff4c8;
+    text-shadow: 0 0 12px #fff, 0 0 25px #fff0ae;
+    animation: destellar 2s infinite ease-in-out;
+    z-index: 4;
+    pointer-events: none;
 }
 
-.message p {
-    margin: 0 0 15px;
-}
-
-.signature {
-    color: #ffe4a0;
+.destello.uno {
+    top: 12%;
+    left: -10px;
     font-size: 23px;
+}
+
+.destello.dos {
+    top: 65%;
+    right: -10px;
+    font-size: 20px;
+    animation-delay: .8s;
+}
+
+.destello.tres {
+    bottom: -10px;
+    left: 20%;
+    font-size: 18px;
+    animation-delay: 1.3s;
+}
+
+@keyframes destellar {
+    0%, 100% { opacity: .35; transform: scale(.7) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.25) rotate(25deg); }
+}
+
+/* ================= MENSAJE FAMILIAR ================= */
+
+.mensaje {
+    position: relative;
+    width: min(94%, 760px);
+    margin: 0 auto 25px;
+    padding: clamp(24px, 5vw, 42px);
+    border: 1px solid rgba(244,213,139,.8);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg,
+        rgba(17,48,78,.93),
+        rgba(5,21,42,.94));
+    box-shadow:
+        0 0 20px rgba(255,218,145,.19),
+        0 0 55px rgba(123,190,237,.13),
+        inset 0 0 28px rgba(190,225,255,.08);
+    backdrop-filter: blur(9px);
+}
+
+.mensaje::before {
+    content: "✧";
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 36px;
+    color: #ffedb7;
+    text-shadow: 0 0 16px #ffe5a2;
+}
+
+.mensaje h2 {
+    color: #ffe6a5;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: normal;
+    margin: 0 0 23px;
+    text-shadow: 0 0 13px rgba(255,215,140,.45);
+}
+
+.mensaje p {
+    color: #f3f6ff;
+    font-size: clamp(15px, 2.4vw, 18px);
+    line-height: 1.85;
+    margin: 0 0 18px;
+    text-align: center;
+}
+
+.mensaje .firma {
+    color: #ffe2a0;
+    font-size: clamp(19px, 3vw, 24px);
     font-style: italic;
-    margin-top: 20px;
+    margin: 26px 0 0;
+    text-shadow: 0 0 12px rgba(255,220,150,.5);
+}
+
+/* Separador */
+
+.separador {
+    color: #f7dda1;
+    letter-spacing: 10px;
+    margin: 15px 0;
+    text-shadow: 0 0 12px #ffe6a8;
 }
 
 /* Cuenta regresiva */
 
-.countdown-title {
-    color: #e6f8ff;
-    font-size: 22px;
-    margin: 35px 0 15px;
+.contador {
+    width: min(94%, 600px);
+    margin: 30px auto 20px;
+    padding: 22px 15px;
+    border: 1px solid rgba(225,204,151,.55);
+    border-radius: 15px;
+    background: rgba(3,17,34,.75);
+    box-shadow: 0 0 25px rgba(178,218,255,.13);
 }
 
-.countdown {
+.contador h3 {
+    margin: 0 0 16px;
+    color: #ffe8b0;
+    font-size: 22px;
+    font-weight: normal;
+}
+
+.tiempo {
     display: flex;
     justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
 }
 
-.time-box {
+.unidad {
     min-width: 75px;
-    padding: 13px 10px;
-    border: 1px solid #f4dc9d;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #173d5c, #071a30);
-    box-shadow: 0 0 15px rgba(182,228,255,.22);
+    padding: 12px 8px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #17395b, #091b32);
+    border: 1px solid rgba(244,213,139,.45);
 }
 
-.time-box strong {
+.unidad strong {
     display: block;
-    color: #ffe6a6;
     font-size: 27px;
+    color: #ffe6a5;
 }
 
-.time-box span {
-    color: #d9f2ff;
-    font-size: 12px;
-}
-
-/* Piso de hielo */
-
-.ice-floor {
-    position: relative;
-    z-index: 2;
-    width: 120%;
-    height: 115px;
-    margin: 55px -10% -65px;
-    background:
-        linear-gradient(180deg,
-            rgba(210,249,255,.05),
-            rgba(170,231,255,.35) 35%,
-            rgba(225,250,255,.8) 70%,
-            rgba(255,255,255,.95));
-    border-radius: 50% 50% 0 0 / 35% 35% 0 0;
-    box-shadow:
-        0 -10px 30px rgba(183,238,255,.35),
-        inset 0 15px 20px rgba(255,255,255,.65);
-}
-
-.ice-floor::before {
-    content: "✧  ❄  ✧     ❄     ✧  ❄  ✧";
-    position: absolute;
-    top: 20px;
-    width: 100%;
-    text-align: center;
-    color: #fff;
-    font-size: 25px;
-    text-shadow: 0 0 10px #73c9f4;
-    letter-spacing: 12px;
-}
-
-/* Esferas navideñas */
-
-.ornament {
-    position: fixed;
-    z-index: 3;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 2px solid rgba(255,255,255,.8);
-    background: radial-gradient(circle at 30% 25%, #fff, #d83c47 25%, #851323 75%);
-    box-shadow: 0 0 18px rgba(255,255,255,.35), inset -5px -7px 10px rgba(0,0,0,.3);
-    pointer-events: none;
-    animation: ornamentFloat 5s ease-in-out infinite;
-}
-
-.ornament::before {
-    content: "";
-    position: absolute;
-    width: 13px;
-    height: 8px;
-    background: #e7c66d;
-    border-radius: 4px 4px 0 0;
-    top: -7px;
-    left: 15px;
-}
-
-.ornament.gold {
-    background: radial-gradient(circle at 30% 25%, #fff8cf, #e8b94b 35%, #94621b 85%);
-}
-
-.ornament.blue {
-    background: radial-gradient(circle at 30% 25%, #fff, #8feaff 30%, #17618d 85%);
-}
-
-.ornament.one { top: 19%; left: 5%; }
-.ornament.two { top: 37%; right: 5%; animation-delay: 1s; }
-.ornament.three { top: 65%; left: 8%; animation-delay: 2s; }
-.ornament.four { top: 75%; right: 8%; animation-delay: 1.5s; }
-
-@keyframes ornamentFloat {
-    0%, 100% { transform: translateY(0) rotate(0); }
-    50% { transform: translateY(17px) rotate(12deg); }
-}
-
-/* Cascanueces y decoración */
-
-.nutcracker {
-    position: fixed;
-    bottom: 45px;
-    z-index: 4;
-    font-size: clamp(55px, 8vw, 95px);
-    filter: drop-shadow(0 0 12px rgba(255,255,255,.4));
-    animation: guardMove 4s ease-in-out infinite;
-    pointer-events: none;
-}
-
-.nutcracker.left {
-    left: 2%;
-}
-
-.nutcracker.right {
-    right: 2%;
-    animation-delay: 1.3s;
-}
-
-@keyframes guardMove {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
-}
-
-.floating-decoration {
-    position: fixed;
-    z-index: 2;
-    pointer-events: none;
-    font-size: 30px;
-    animation: floatAcross 12s linear infinite;
-}
-
-@keyframes floatAcross {
-    from { transform: translateX(-10vw) translateY(0) rotate(0); }
-    to { transform: translateX(110vw) translateY(-50px) rotate(360deg); }
-}
-
-/* Nieve */
-
-.snowflake {
-    position: fixed;
-    top: -30px;
-    z-index: 10;
-    color: white;
-    text-shadow: 0 0 8px #c9f3ff, 0 0 15px #fff;
-    pointer-events: none;
-    animation: snowfall linear forwards;
-}
-
-@keyframes snowfall {
-    to {
-        transform: translateY(110vh) translateX(45px) rotate(360deg);
-        opacity: .15;
-    }
+.unidad span {
+    font-size: 11px;
+    color: #d6eaff;
+    letter-spacing: 1px;
 }
 
 /* Controles */
 
-.controls {
-    position: relative;
-    z-index: 20;
-    margin: 25px auto;
+.controles {
     display: flex;
     justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
+    margin: 25px auto;
 }
 
-.control-button {
-    padding: 11px 18px;
-    border: 1px solid #f6dfa1;
-    border-radius: 25px;
-    background: linear-gradient(145deg, #244e70, #092039);
-    color: #fff0c2;
-    font-family: Georgia, serif;
-    font-size: 15px;
-    cursor: pointer;
-    box-shadow: 0 0 12px rgba(186,230,255,.25);
+.boton-control {
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 1px solid #e6c77e;
+    color: #ffedc0;
+    background: linear-gradient(145deg, #173d5e, #091b31);
+    box-shadow: 0 0 15px rgba(255,218,150,.15);
+    font-size: 14px;
+    transition: .3s;
 }
 
-.control-button:hover {
-    background: linear-gradient(145deg, #38698f, #143552);
+.boton-control:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(255,218,150,.45);
 }
 
-/* Ajustes para celulares */
+/* Nieve */
+
+.copo {
+    position: fixed;
+    top: -20px;
+    z-index: 10;
+    color: white;
+    pointer-events: none;
+    user-select: none;
+    text-shadow: 0 0 8px rgba(255,255,255,.9);
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) translateX(35px) rotate(360deg);
+        opacity: .15;
+    }
+}
+
+.pie {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: rgba(230,241,255,.7);
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+/* ================= MÓVIL ================= */
 
 @media (max-width: 600px) {
-    .cover {
-        padding: 0;
+    #experiencia {
+        padding: 32px 8px 65px;
     }
 
-    .cover-image {
-        object-fit: contain;
+    .titulo {
+        letter-spacing: 1px;
     }
 
-    .enter-button {
-        top: 77%;
-        width: 88%;
-        padding: 12px 8px;
-        font-size: 13px;
-        letter-spacing: .7px;
+    .subtitulo {
+        margin-bottom: 23px;
+        letter-spacing: 2px;
     }
 
-    .enter-button::before,
-    .enter-button::after {
-        margin: 0 3px;
-    }
-
-    #mainContent {
-        padding: 25px 10px 55px;
-    }
-
-    .photo-frame {
-        width: 94%;
+    .marco-foto {
+        width: 96%;
         padding: 8px;
+        margin-bottom: 25px;
     }
 
-    .family-photo {
+    .marco-interior {
+        padding: 5px;
+    }
+
+    .foto-familiar {
         max-height: 65vh;
     }
 
-    .message {
-        padding: 20px 15px;
-        line-height: 1.65;
+    .mensaje {
+        width: 96%;
+        padding: 28px 19px;
     }
 
-    .side-decoration {
-        opacity: .45;
-        bottom: 8%;
+    .mensaje p {
+        line-height: 1.7;
     }
 
-    .nutcracker {
-        font-size: 48px;
-        bottom: 18px;
-        opacity: .85;
+    .arbol {
+        transform: scale(.55);
+        transform-origin: bottom;
     }
 
-    .ornament {
-        width: 34px;
-        height: 34px;
+    .arbol.izquierdo {
+        left: -145px;
     }
 
-    .ornament::before {
-        left: 10px;
+    .arbol.derecho {
+        right: -145px;
+        transform: scale(.55);
     }
 
-    .ice-floor {
-        height: 85px;
+    .cascanueces {
+        transform: scale(.65);
+        transform-origin: bottom;
+    }
+
+    .cascanueces.izq {
+        left: -5px;
+    }
+
+    .cascanueces.der {
+        right: -5px;
+        transform: scale(.65) scaleX(-1);
+    }
+
+    .esfera {
+        transform: scale(.72);
+    }
+
+    .luna {
+        transform: scale(.7);
+        right: 8%;
+    }
+
+    .unidad {
+        min-width: 65px;
+    }
+
+    .unidad strong {
+        font-size: 23px;
+    }
+
+    .boton-entrada {
+        bottom: 5%;
+        width: 88%;
+        padding: 13px 8px;
+        letter-spacing: .8px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .boton-entrada {
+        bottom: 3%;
+        padding: 9px;
     }
 }
 </style>
@@ -566,63 +795,85 @@ html, body {
 
 <body>
 
-<!-- PRIMERA PANTALLA -->
-<section class="cover" id="cover">
-    <img
-        class="cover-image"
-        src="./A%20la%20espera%20de%20Navidad%20en%20invierno%20m%C3%A1gico.png"
-        alt="Portada navideña"
-    >
+<!-- PORTADA -->
 
-    <button class="enter-button" onclick="enterChristmas()">
-        DALE CLICK Y DESCUBRE LA MAGIA
-    </button>
+<section id="portada">
+    <div class="portada-contenedor">
+        <img
+            class="imagen-portada"
+            src="./A%20la%20espera%20de%20Navidad%20en%20invierno%20m%C3%A1gico.png"
+            alt="A la espera de Navidad en invierno mágico"
+        >
+
+        <button class="boton-entrada" onclick="entrarNavidad()">
+            DALE CLICK Y DESCUBRE LA MAGIA
+        </button>
+    </div>
 </section>
 
-<!-- SEGUNDA PANTALLA -->
-<main id="mainContent">
+<!-- ESCENA NAVIDEÑA -->
 
-    <div class="background-glow"></div>
+<main id="experiencia">
 
-    <div class="lights">
-        <span class="light"></span><span class="light"></span>
-        <span class="light"></span><span class="light"></span>
-        <span class="light"></span><span class="light"></span>
-        <span class="light"></span><span class="light"></span>
-        <span class="light"></span><span class="light"></span>
+    <div class="cielo"></div>
+    <div class="luna"></div>
+
+    <div class="arbol izquierdo">
+        <div class="tronco"></div>
     </div>
 
-    <div class="side-decoration side-left">🎄</div>
-    <div class="side-decoration side-right">🎄</div>
+    <div class="arbol derecho">
+        <div class="tronco"></div>
+    </div>
 
-    <div class="ornament one"></div>
-    <div class="ornament gold two"></div>
-    <div class="ornament blue three"></div>
-    <div class="ornament gold four"></div>
+    <div class="luces"></div>
 
-    <div class="nutcracker left">🎅</div>
-    <div class="nutcracker right">🧸</div>
+    <div class="esfera roja"></div>
+    <div class="esfera dorada"></div>
+    <div class="esfera azul"></div>
 
-    <div class="content">
+    <div class="cascanueces izq">
+        <div class="cinturon"></div>
+        <div class="botas"></div>
+    </div>
 
-        <h1 class="main-title">✨ La magia de la Navidad ✨</h1>
+    <div class="cascanueces der">
+        <div class="cinturon"></div>
+        <div class="botas"></div>
+    </div>
 
-        <p class="subtitle">
-            Una Navidad llena de amor, esperanza y unión familiar
-        </p>
+    <div class="suelo"></div>
+
+    <div class="contenido">
+
+        <h1 class="titulo">La magia de nuestra Navidad</h1>
+        <p class="subtitulo">UNA NAVIDAD PARA RECORDAR EN FAMILIA</p>
 
         <!-- FOTOGRAFÍA FAMILIAR -->
-        <div class="photo-frame">
-            <img
-                class="family-photo"
-                id="familyPhoto"
-                src="./WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.jpeg"
-                alt="Familia Saravia"
-            >
+
+        <div class="marco-foto">
+            <span class="destello uno">✧</span>
+            <span class="destello dos">✦</span>
+            <span class="destello tres">✧</span>
+
+            <div class="marco-interior">
+                <img
+                    id="fotoFamiliar"
+                    class="foto-familiar"
+                    src="IMAGEN1.jfif"
+                    alt="Nuestra familia en Navidad"
+                >
+            </div>
         </div>
 
-        <!-- MENSAJE NAVIDEÑO -->
-        <section class="message">
+        <!-- MENSAJE ORIGINAL -->
+
+        <section class="mensaje">
+
+            <h2>Un deseo para nuestra familia</h2>
+
+            <div class="separador">✧ ❄ ✧</div>
+
             <p>
                 Que la magia de esta Navidad ilumine nuestro hogar,
                 llene nuestros corazones de alegría y nos recuerde
@@ -631,216 +882,218 @@ html, body {
 
             <p>
                 Pero, sobre todo, que nunca olvidemos el verdadero
-                significado de esta celebración: esperar con fe y amor
-                el nacimiento de nuestro Señor Jesucristo, quien llega
-                al mundo para regalarnos esperanza, paz y salvación.
+                significado de esta celebración: esperar con fe y
+                amor el nacimiento de nuestro Señor Jesucristo,
+                quien llega al mundo para regalarnos esperanza,
+                paz y salvación.
             </p>
 
             <p>
-                Que Jesús nazca cada día en nuestros corazones y que
-                su luz guíe siempre a nuestra familia.
+                Que Jesús nazca cada día en nuestros corazones y
+                que su luz guíe siempre a nuestra familia.
             </p>
 
-            <div class="signature">
+            <div class="separador">✧ ❄ ✧</div>
+
+            <p class="firma">
                 Con todo nuestro amor,<br>
                 Familia Saravia ❤️
+            </p>
+
+        </section>
+
+        <!-- CUENTA REGRESIVA -->
+
+        <section class="contador">
+            <h3>La Navidad está llegando ✨</h3>
+
+            <div class="tiempo">
+                <div class="unidad">
+                    <strong id="dias">00</strong>
+                    <span>DÍAS</span>
+                </div>
+
+                <div class="unidad">
+                    <strong id="horas">00</strong>
+                    <span>HORAS</span>
+                </div>
+
+                <div class="unidad">
+                    <strong id="minutos">00</strong>
+                    <span>MINUTOS</span>
+                </div>
+
+                <div class="unidad">
+                    <strong id="segundos">00</strong>
+                    <span>SEGUNDOS</span>
+                </div>
             </div>
         </section>
 
-        <h2 class="countdown-title">🎄 Cuenta regresiva para Navidad 🎄</h2>
+        <!-- CONTROLES -->
 
-        <div class="countdown">
-            <div class="time-box">
-                <strong id="days">00</strong>
-                <span>DÍAS</span>
-            </div>
-            <div class="time-box">
-                <strong id="hours">00</strong>
-                <span>HORAS</span>
-            </div>
-            <div class="time-box">
-                <strong id="minutes">00</strong>
-                <span>MINUTOS</span>
-            </div>
-            <div class="time-box">
-                <strong id="seconds">00</strong>
-                <span>SEGUNDOS</span>
-            </div>
-        </div>
-
-        <div class="controls">
-            <button class="control-button" onclick="addSnow()">
+        <div class="controles">
+            <button class="boton-control" onclick="masNieve()">
                 ❄ Más nieve
             </button>
-            <button class="control-button" onclick="toggleMusic()">
-                🎵 Música
+
+            <button class="boton-control" id="botonMusica" onclick="controlarMusica()">
+                ♫ Música
             </button>
         </div>
 
-        <p style="color:#d9efff; margin-top:25px;">
-            ✨ Que la luz de la Navidad permanezca siempre en nuestro hogar ✨
+        <p class="pie">
+            Que la luz de Jesús ilumine siempre nuestro hogar ✨
         </p>
 
     </div>
-
-    <div class="ice-floor"></div>
 </main>
 
-<audio id="christmasMusic" loop>
+<audio id="musicaNavidad" loop preload="metadata">
     <source src="./nra-lab-christmas-640867.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-let snowInterval;
-let musicPlaying = false;
+/* ================= ENTRADA ================= */
 
-/* INGRESAR A LA NAVIDAD */
+function entrarNavidad() {
+    const portada = document.getElementById("portada");
+    const experiencia = document.getElementById("experiencia");
 
-function enterChristmas() {
-    document.getElementById("cover").classList.add("hidden");
-    document.getElementById("mainContent").classList.add("visible");
+    portada.classList.add("oculta");
+    experiencia.classList.add("visible");
 
-    startSnow();
+    document.body.style.overflowX = "hidden";
 
-    const music = document.getElementById("christmasMusic");
-    music.play().then(() => {
-        musicPlaying = true;
+    crearNieve(65);
+
+    const musica = document.getElementById("musicaNavidad");
+    musica.volume = 0.45;
+
+    musica.play().then(() => {
+        document.getElementById("botonMusica").textContent = "♫ Pausar música";
     }).catch(() => {
-        musicPlaying = false;
+        document.getElementById("botonMusica").textContent = "♫ Activar música";
     });
 }
 
-/* NIEVE */
+/* ================= MÚSICA ================= */
 
-function createSnowflake() {
-    const snow = document.createElement("div");
-    snow.className = "snowflake";
+function controlarMusica() {
+    const musica = document.getElementById("musicaNavidad");
+    const boton = document.getElementById("botonMusica");
 
-    const symbols = ["❄", "❅", "❆", "✧", "•"];
-    snow.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-
-    snow.style.left = Math.random() * 100 + "vw";
-    snow.style.fontSize = (10 + Math.random() * 23) + "px";
-    snow.style.opacity = 0.4 + Math.random() * 0.6;
-    snow.style.animationDuration = (4 + Math.random() * 7) + "s";
-
-    document.body.appendChild(snow);
-
-    setTimeout(() => {
-        snow.remove();
-    }, 12000);
-}
-
-function startSnow() {
-    if (snowInterval) clearInterval(snowInterval);
-
-    for (let i = 0; i < 45; i++) {
-        setTimeout(createSnowflake, i * 100);
-    }
-
-    snowInterval = setInterval(() => {
-        createSnowflake();
-    }, 110);
-}
-
-function addSnow() {
-    for (let i = 0; i < 70; i++) {
-        setTimeout(createSnowflake, i * 35);
-    }
-}
-
-/* MÚSICA */
-
-function toggleMusic() {
-    const music = document.getElementById("christmasMusic");
-
-    if (musicPlaying) {
-        music.pause();
-        musicPlaying = false;
-    } else {
-        music.play().then(() => {
-            musicPlaying = true;
+    if (musica.paused) {
+        musica.play().then(() => {
+            boton.textContent = "♫ Pausar música";
         }).catch(() => {
-            alert("No se pudo reproducir la música. Revisa que el archivo esté en GitHub.");
+            boton.textContent = "♫ Activar música";
         });
+    } else {
+        musica.pause();
+        boton.textContent = "♫ Activar música";
     }
 }
 
-/* CUENTA REGRESIVA */
+/* ================= CUENTA REGRESIVA ================= */
 
-function updateCountdown() {
-    const christmas = new Date("December 25, 2026 00:00:00").getTime();
-    const now = new Date().getTime();
-    const distance = christmas - now;
+function actualizarCuenta() {
+    const destino = new Date("2026-12-25T00:00:00").getTime();
+    const ahora = new Date().getTime();
+    const diferencia = destino - ahora;
 
-    if (distance <= 0) {
-        document.getElementById("days").textContent = "00";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
+    if (diferencia <= 0) {
+        document.getElementById("dias").textContent = "00";
+        document.getElementById("horas").textContent = "00";
+        document.getElementById("minutos").textContent = "00";
+        document.getElementById("segundos").textContent = "00";
         return;
     }
 
-    document.getElementById("days").textContent =
-        Math.floor(distance / (1000 * 60 * 60 * 24));
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+    const segundos = Math.floor((diferencia / 1000) % 60);
 
-    document.getElementById("hours").textContent =
-        Math.floor((distance / (1000 * 60 * 60)) % 24);
-
-    document.getElementById("minutes").textContent =
-        Math.floor((distance / (1000 * 60)) % 60);
-
-    document.getElementById("seconds").textContent =
-        Math.floor((distance / 1000) % 60);
+    document.getElementById("dias").textContent = String(dias).padStart(2, "0");
+    document.getElementById("horas").textContent = String(horas).padStart(2, "0");
+    document.getElementById("minutos").textContent = String(minutos).padStart(2, "0");
+    document.getElementById("segundos").textContent = String(segundos).padStart(2, "0");
 }
 
-setInterval(updateCountdown, 1000);
-updateCountdown();
+actualizarCuenta();
+setInterval(actualizarCuenta, 1000);
 
-/* DETALLES NAVIDEÑOS EN MOVIMIENTO */
+/* ================= NIEVE ================= */
 
-function createFloatingDecoration() {
-    const decoration = document.createElement("div");
-    decoration.className = "floating-decoration";
+function crearCopo() {
+    const copo = document.createElement("div");
+    copo.className = "copo";
 
-    const decorations = ["✨", "❄️", "🎄", "🔔", "⭐", "🦌"];
-    decoration.textContent =
-        decorations[Math.floor(Math.random() * decorations.length)];
+    const simbolos = ["❄", "❅", "❆", "✧", "•"];
+    copo.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
 
-    decoration.style.top = (10 + Math.random() * 75) + "vh";
-    decoration.style.animationDuration = (10 + Math.random() * 12) + "s";
+    copo.style.left = Math.random() * 100 + "vw";
+    copo.style.fontSize = (8 + Math.random() * 17) + "px";
+    copo.style.opacity = (0.35 + Math.random() * 0.65).toString();
 
-    document.body.appendChild(decoration);
+    const duracion = 5 + Math.random() * 8;
+    copo.style.animationDuration = duracion + "s";
+
+    document.body.appendChild(copo);
 
     setTimeout(() => {
-        decoration.remove();
-    }, 23000);
+        copo.remove();
+    }, duracion * 1000);
 }
 
-setInterval(() => {
-    if (document.getElementById("mainContent").classList.contains("visible")) {
-        createFloatingDecoration();
+let intervaloNieve = null;
+
+function iniciarNieve() {
+    if (intervaloNieve) return;
+
+    intervaloNieve = setInterval(crearCopo, 180);
+}
+
+function crearNieve(cantidad) {
+    for (let i = 0; i < cantidad; i++) {
+        setTimeout(crearCopo, i * 45);
     }
-}, 1800);
 
-/* FOTO FAMILIAR: PRUEBA EXTENSIONES ALTERNATIVAS */
+    iniciarNieve();
+}
 
-const familyPhoto = document.getElementById("familyPhoto");
-const possiblePhotos = [
-    "./WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.jpg",
-    "./WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.png",
-    "./WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.jfif",
-    "./IMAGEN1.jfif"
+function masNieve() {
+    crearNieve(90);
+}
+
+/* ================= FOTO FAMILIAR ================= */
+
+/* Prueba diferentes extensiones del archivo familiar */
+const foto = document.getElementById("fotoFamiliar");
+
+const posiblesFotos = [
+    "WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.jpeg",
+    "WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.jpg",
+    "WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.png",
+    "WhatsApp%20Image%202026-12-04%20at%204.30.06%20PM.jfif",
+    "IMAGEN1.jfif"
 ];
 
-let photoAttempt = 0;
+let indiceFoto = 0;
 
-familyPhoto.onerror = function() {
-    if (photoAttempt < possiblePhotos.length) {
-        familyPhoto.src = possiblePhotos[photoAttempt];
-        photoAttempt++;
+foto.onerror = function() {
+    indiceFoto++;
+
+    if (indiceFoto < posiblesFotos.length) {
+        foto.src = "./" + posiblesFotos[indiceFoto];
+    } else {
+        foto.alt = "No se encontró la fotografía. Revisa el nombre del archivo en GitHub.";
     }
 };
+
+foto.src = "./" + posiblesFotos[0];
+
 </script>
 
 </body>
